@@ -6,7 +6,7 @@
 A minimalist, in-browser studio calibrated for the Google Pixel 11 Pro lock screen.
 
 [![Live demo](https://img.shields.io/badge/Live_demo-open-621622?style=flat-square)](https://didi-gp.github.io/shibui-calendar/)
-[![Version](https://img.shields.io/badge/version-0.1.1-4C7394?style=flat-square)](https://github.com/didi-gp/shibui-calendar/releases)
+[![Version](https://img.shields.io/badge/version-0.1.2-4C7394?style=flat-square)](https://github.com/didi-gp/shibui-calendar/releases)
 [![License: MIT](https://img.shields.io/badge/license-MIT-6F8C7B?style=flat-square)](LICENSE)
 ![Dependencies: none](https://img.shields.io/badge/dependencies-none-A68E68?style=flat-square)
 ![Languages: 5](https://img.shields.io/badge/languages-EN_·_ES_·_CA_·_DE_·_JA-8E636A?style=flat-square)
@@ -26,7 +26,7 @@ Here, that means seasonal colors, clean editorial typography, no motivational qu
 ## ✨ Features
 
 - 📅 **Accurate 2027 calendars:** weeks start on Monday, and 6-row months (May and August) scale to fit.
-- 🎨 **12 seasonal palettes:** from January's icy slate blue to December's deep wine red.
+- 🎨 **12 seasonal palettes:** rich, cheerful colors on dark backgrounds, from January's winter blue to December's wine red.
 - 🌍 **5 languages:** English, Español, Català, Deutsch, and 日本語, for both the wallpapers and the whole interface.
 - 🌗 **Dark and light studio:** switch with the sun / moon button. Your choice is remembered, and the wallpapers are unaffected.
 - 📱 **Realistic preview:** optional Pixel lock screen overlay and `+10%` system zoom simulator.
@@ -49,18 +49,18 @@ Seasons follow the Northern Hemisphere. Swatches show background, tile, title, a
 
 | Month | Palette | Colors |
 | :--- | :--- | :--- |
-| ❄️ January | Ice blue and cool gray | ![#23323F](https://img.shields.io/badge/-%20-23323F?style=flat-square) ![#1A2631](https://img.shields.io/badge/-%20-1A2631?style=flat-square) ![#F2F6F9](https://img.shields.io/badge/-%20-F2F6F9?style=flat-square) ![#4C7394](https://img.shields.io/badge/-%20-4C7394?style=flat-square) |
-| ❄️ February | Burgundy and dusty rose | ![#4C1E2C](https://img.shields.io/badge/-%20-4C1E2C?style=flat-square) ![#3B1521](https://img.shields.io/badge/-%20-3B1521?style=flat-square) ![#F5E3E8](https://img.shields.io/badge/-%20-F5E3E8?style=flat-square) ![#9B4D66](https://img.shields.io/badge/-%20-9B4D66?style=flat-square) |
-| 🌱 March | Sage green and stone beige | ![#3A4A41](https://img.shields.io/badge/-%20-3A4A41?style=flat-square) ![#2E3C34](https://img.shields.io/badge/-%20-2E3C34?style=flat-square) ![#F3EEE4](https://img.shields.io/badge/-%20-F3EEE4?style=flat-square) ![#6F8C7B](https://img.shields.io/badge/-%20-6F8C7B?style=flat-square) |
-| 🌱 April | Pastel sage and soft pink | ![#DCE4DC](https://img.shields.io/badge/-%20-DCE4DC?style=flat-square) ![#CCD7CD](https://img.shields.io/badge/-%20-CCD7CD?style=flat-square) ![#354239](https://img.shields.io/badge/-%20-354239?style=flat-square) ![#8E636A](https://img.shields.io/badge/-%20-8E636A?style=flat-square) |
-| 🌱 May | Soft olive and cream | ![#525943](https://img.shields.io/badge/-%20-525943?style=flat-square) ![#424835](https://img.shields.io/badge/-%20-424835?style=flat-square) ![#F6F2E8](https://img.shields.io/badge/-%20-F6F2E8?style=flat-square) ![#8B9472](https://img.shields.io/badge/-%20-8B9472?style=flat-square) |
-| ☀️ June | Butter yellow and sand | ![#E9E0C9](https://img.shields.io/badge/-%20-E9E0C9?style=flat-square) ![#DDD2B7](https://img.shields.io/badge/-%20-DDD2B7?style=flat-square) ![#473C2D](https://img.shields.io/badge/-%20-473C2D?style=flat-square) ![#A68E68](https://img.shields.io/badge/-%20-A68E68?style=flat-square) |
-| ☀️ July | Mediterranean blue and off-white | ![#1F445C](https://img.shields.io/badge/-%20-1F445C?style=flat-square) ![#173549](https://img.shields.io/badge/-%20-173549?style=flat-square) ![#F5F3EC](https://img.shields.io/badge/-%20-F5F3EC?style=flat-square) ![#3F7EA6](https://img.shields.io/badge/-%20-3F7EA6?style=flat-square) |
-| ☀️ August | Warm terracotta and soft earth | ![#7B4333](https://img.shields.io/badge/-%20-7B4333?style=flat-square) ![#663527](https://img.shields.io/badge/-%20-663527?style=flat-square) ![#F7ECE3](https://img.shields.io/badge/-%20-F7ECE3?style=flat-square) ![#B86A54](https://img.shields.io/badge/-%20-B86A54?style=flat-square) |
-| 🍂 September | Forest green and soft brown | ![#23372E](https://img.shields.io/badge/-%20-23372E?style=flat-square) ![#1A2B23](https://img.shields.io/badge/-%20-1A2B23?style=flat-square) ![#F2EAE0](https://img.shields.io/badge/-%20-F2EAE0?style=flat-square) ![#4C7362](https://img.shields.io/badge/-%20-4C7362?style=flat-square) |
-| 🍂 October | Burnt orange and muted pumpkin | ![#6D3620](https://img.shields.io/badge/-%20-6D3620?style=flat-square) ![#582A18](https://img.shields.io/badge/-%20-582A18?style=flat-square) ![#F6ECE1](https://img.shields.io/badge/-%20-F6ECE1?style=flat-square) ![#B86542](https://img.shields.io/badge/-%20-B86542?style=flat-square) |
-| 🍂 November | Chocolate, burgundy and toasted beige | ![#362223](https://img.shields.io/badge/-%20-362223?style=flat-square) ![#29191A](https://img.shields.io/badge/-%20-29191A?style=flat-square) ![#EFE5DA](https://img.shields.io/badge/-%20-EFE5DA?style=flat-square) ![#7D5456](https://img.shields.io/badge/-%20-7D5456?style=flat-square) |
-| ❄️ December | Wine red, subtle pine and cream | ![#621622](https://img.shields.io/badge/-%20-621622?style=flat-square) ![#4B101A](https://img.shields.io/badge/-%20-4B101A?style=flat-square) ![#F6F0EB](https://img.shields.io/badge/-%20-F6F0EB?style=flat-square) ![#9E2A3B](https://img.shields.io/badge/-%20-9E2A3B?style=flat-square) |
+| ❄️ January | Winter blue and ice | ![#2F5F96](https://img.shields.io/badge/-%20-2F5F96?style=flat-square) ![#234A78](https://img.shields.io/badge/-%20-234A78?style=flat-square) ![#F4F9FD](https://img.shields.io/badge/-%20-F4F9FD?style=flat-square) ![#5B9BD9](https://img.shields.io/badge/-%20-5B9BD9?style=flat-square) |
+| ❄️ February | Burgundy and dusty rose | ![#8F2A58](https://img.shields.io/badge/-%20-8F2A58?style=flat-square) ![#701E44](https://img.shields.io/badge/-%20-701E44?style=flat-square) ![#FDF0F5](https://img.shields.io/badge/-%20-FDF0F5?style=flat-square) ![#D95C8F](https://img.shields.io/badge/-%20-D95C8F?style=flat-square) |
+| 🌱 March | Sage green and stone beige | ![#2F7048](https://img.shields.io/badge/-%20-2F7048?style=flat-square) ![#235638](https://img.shields.io/badge/-%20-235638?style=flat-square) ![#F7F8EC](https://img.shields.io/badge/-%20-F7F8EC?style=flat-square) ![#7FB886](https://img.shields.io/badge/-%20-7FB886?style=flat-square) |
+| 🌱 April | Jade green and blossom pink | ![#18746A](https://img.shields.io/badge/-%20-18746A?style=flat-square) ![#115A52](https://img.shields.io/badge/-%20-115A52?style=flat-square) ![#FDF1F4](https://img.shields.io/badge/-%20-FDF1F4?style=flat-square) ![#F08FAC](https://img.shields.io/badge/-%20-F08FAC?style=flat-square) |
+| 🌱 May | Soft olive and cream | ![#606C1A](https://img.shields.io/badge/-%20-606C1A?style=flat-square) ![#4B5513](https://img.shields.io/badge/-%20-4B5513?style=flat-square) ![#FBF8E6](https://img.shields.io/badge/-%20-FBF8E6?style=flat-square) ![#A9BC3F](https://img.shields.io/badge/-%20-A9BC3F?style=flat-square) |
+| ☀️ June | Golden honey and butter | ![#A16800](https://img.shields.io/badge/-%20-A16800?style=flat-square) ![#7D5000](https://img.shields.io/badge/-%20-7D5000?style=flat-square) ![#FFFDF6](https://img.shields.io/badge/-%20-FFFDF6?style=flat-square) ![#F2B632](https://img.shields.io/badge/-%20-F2B632?style=flat-square) |
+| ☀️ July | Mediterranean blue and off-white | ![#086C98](https://img.shields.io/badge/-%20-086C98?style=flat-square) ![#065478](https://img.shields.io/badge/-%20-065478?style=flat-square) ![#F8FAF3](https://img.shields.io/badge/-%20-F8FAF3?style=flat-square) ![#2FA9DC](https://img.shields.io/badge/-%20-2FA9DC?style=flat-square) |
+| ☀️ August | Warm terracotta and soft earth | ![#AD4634](https://img.shields.io/badge/-%20-AD4634?style=flat-square) ![#8C3626](https://img.shields.io/badge/-%20-8C3626?style=flat-square) ![#FFF3EB](https://img.shields.io/badge/-%20-FFF3EB?style=flat-square) ![#EC7F63](https://img.shields.io/badge/-%20-EC7F63?style=flat-square) |
+| 🍂 September | Forest green and soft brown | ![#1C6240](https://img.shields.io/badge/-%20-1C6240?style=flat-square) ![#144C31](https://img.shields.io/badge/-%20-144C31?style=flat-square) ![#F6F5E8](https://img.shields.io/badge/-%20-F6F5E8?style=flat-square) ![#46A873](https://img.shields.io/badge/-%20-46A873?style=flat-square) |
+| 🍂 October | Burnt orange and pumpkin | ![#A94E06](https://img.shields.io/badge/-%20-A94E06?style=flat-square) ![#863D03](https://img.shields.io/badge/-%20-863D03?style=flat-square) ![#FFF5E9](https://img.shields.io/badge/-%20-FFF5E9?style=flat-square) ![#F48A33](https://img.shields.io/badge/-%20-F48A33?style=flat-square) |
+| 🍂 November | Chocolate, burgundy and toasted beige | ![#74302F](https://img.shields.io/badge/-%20-74302F?style=flat-square) ![#592322](https://img.shields.io/badge/-%20-592322?style=flat-square) ![#FAEEE1](https://img.shields.io/badge/-%20-FAEEE1?style=flat-square) ![#B8655E](https://img.shields.io/badge/-%20-B8655E?style=flat-square) |
+| ❄️ December | Wine red, subtle pine and cream | ![#92182F](https://img.shields.io/badge/-%20-92182F?style=flat-square) ![#731024](https://img.shields.io/badge/-%20-731024?style=flat-square) ![#FDF3EC](https://img.shields.io/badge/-%20-FDF3EC?style=flat-square) ![#DB3E57](https://img.shields.io/badge/-%20-DB3E57?style=flat-square) |
 
 </details>
 
