@@ -524,7 +524,7 @@
     }
 
     .toggle-btn[aria-checked="true"] .switch-track {
-      background: #e11d48;
+      background: #2ea44f;
     }
 
     .toggle-btn[aria-checked="true"] .switch-thumb {
@@ -1054,6 +1054,17 @@
     <div class="studio-grid">
       <!-- COLUMNA IZQUIERDA: PREVISUALIZACIÓN REALISTA PIXEL 11 PRO -->
       <section class="preview-column" data-i18n-aria-label="previewRegion" aria-label="Wallpaper preview">
+        <div class="preview-toggles">
+          <button type="button" class="toggle-btn" id="lockscreenToggle" role="switch" aria-checked="true">
+            <span data-i18n="lockscreenToggle">Pixel lock screen</span>
+            <span class="switch-track"><span class="switch-thumb"></span></span>
+          </button>
+          <button type="button" class="toggle-btn" id="zoomToggle" role="switch" aria-checked="true">
+            <span data-i18n="zoomToggle">Simulate Pixel zoom (+10%)</span>
+            <span class="switch-track"><span class="switch-thumb"></span></span>
+          </button>
+        </div>
+
         <div class="phone-mockup">
           <div class="phone-camera" aria-hidden="true"></div>
           <div class="phone-screen" id="previewFrame">
@@ -1082,17 +1093,6 @@
         <div class="preview-meta">
           <span class="meta-chip" id="metaResolution">2160 × 4820 px</span>
           <span class="meta-chip" id="metaRows">5 rows · 31 days</span>
-        </div>
-
-        <div class="preview-toggles">
-          <button type="button" class="toggle-btn" id="lockscreenToggle" role="switch" aria-checked="true">
-            <span data-i18n="lockscreenToggle">Pixel lock screen</span>
-            <span class="switch-track"><span class="switch-thumb"></span></span>
-          </button>
-          <button type="button" class="toggle-btn" id="zoomToggle" role="switch" aria-checked="true">
-            <span data-i18n="zoomToggle">Simulate Pixel zoom (+10%)</span>
-            <span class="switch-track"><span class="switch-thumb"></span></span>
-          </button>
         </div>
       </section>
 
@@ -1247,7 +1247,7 @@
 
   <!-- Pie de página discreto (solo interfaz web, nunca en los PNG/ZIP descargados) -->
   <footer class="site-footer" id="siteFooter">
-    Made by <span id="authorSlot">Diana Gallardo</span> · Vibe coded with Google Gemini
+    Made by <span id="authorSlot">Diana Gallardo</span> · First vibe coded with Google Gemini, but then Claude Code stole the keyboard
   </footer>
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
@@ -1405,7 +1405,7 @@
         seasons: ['Winter', 'Spring', 'Summer', 'Autumn'],
         palettes: [
           'Winter blue',
-          'Winter lake teal',
+          'Warm beige',
           'Spring green',
           'Sakura pink',
           'Apricot blossom',
@@ -1466,7 +1466,7 @@
         seasons: ['Invierno', 'Primavera', 'Verano', 'Otoño'],
         palettes: [
           'Azul invierno',
-          'Azul petróleo invernal',
+          'Beige cálido',
           'Verde primavera',
           'Rosa sakura',
           'Flor de albaricoque',
@@ -1527,7 +1527,7 @@
         seasons: ['Hivern', 'Primavera', 'Estiu', 'Tardor'],
         palettes: [
           'Blau hivern',
-          'Blau petroli hivernal',
+          'Beix càlid',
           'Verd primavera',
           'Rosa sakura',
           'Flor d’albercoc',
@@ -1588,7 +1588,7 @@
         seasons: ['Winter', 'Frühling', 'Sommer', 'Herbst'],
         palettes: [
           'Winterblau',
-          'Winterliches Petrol',
+          'Warmes Beige',
           'Frühlingsgrün',
           'Sakura-Rosa',
           'Aprikosenblüte',
@@ -1649,7 +1649,7 @@
         seasons: ['冬', '春', '夏', '秋'],
         palettes: [
           '冬の青',
-          '冬の湖の青緑',
+          '温かなベージュ',
           '春の若緑',
           '桜色',
           '杏色',
@@ -1678,7 +1678,7 @@
         bg: '#2F5F96', tile: '#234A78', text: '#FFFFFF', accent: '#5B9BD9'
       },
       {
-        bg: '#0B5668', tile: '#08414F', text: '#FFFFFF', accent: '#2FA3B8'
+        bg: '#DCC8AA', tile: '#CCB48F', text: '#000000', accent: '#E3C89B'
       },
       {
         bg: '#0A8040', tile: '#076532', text: '#FFFFFF', accent: '#35C673'
