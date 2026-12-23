@@ -48,7 +48,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
-    href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,400;6..96,500&family=Cormorant+Garamond:wght@500;600&family=Inter:wght@400;500;600&family=Noto+Sans+JP:wght@400;500;600&family=Noto+Serif+JP:wght@400;500&family=Playfair+Display:wght@400;500&display=swap"
+    href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,400;6..96,500&family=Cormorant+Garamond:wght@500;600&family=Inter:wght@400;500;600&family=Inter+Tight:wght@500&family=Noto+Sans+JP:wght@400;500;600&family=Noto+Serif+JP:wght@400;500&family=Playfair+Display:wght@400;500&family=Zen+Kaku+Gothic+New:wght@500;700&display=swap"
     rel="stylesheet"
   />
 
@@ -238,8 +238,9 @@
 
     .title-kanji {
       margin-right: 0.36em;
-      font-family: "Noto Serif JP", "Hiragino Mincho ProN", serif;
-      font-weight: 500;
+      /* Tazugane es comercial: se usa si está instalada; Zen Kaku Gothic New es la alternativa libre */
+      font-family: "Tazugane Gothic", "Tazugane Gothic StdN", "Zen Kaku Gothic New", "Hiragino Sans", sans-serif;
+      font-weight: 700;
     }
 
     .studio-subtitle {
@@ -1040,7 +1041,7 @@
           <path d="M20.5 14.2A8.5 8.5 0 0 1 9.8 3.5a8.5 8.5 0 1 0 10.7 10.7z" />
         </svg>
       </button>
-      <h1 class="studio-title"><span class="title-kanji" lang="ja" aria-hidden="true">渋</span>Shibui Calendar</h1>
+      <h1 class="studio-title"><span class="title-kanji" lang="ja" aria-hidden="true">渋い</span>Shibui Calendar</h1>
       <p class="studio-subtitle" data-i18n="subtitle">
         Minimalist 2027 wallpapers inspired by the Japanese aesthetic of shibui: quiet, serene, understated beauty.
       </p>
@@ -1201,10 +1202,11 @@
 
             <div class="control-field">
               <div class="control-field-head">
-                <label for="serifFontSelect" data-i18n="fontLabel">Month typeface (Latin languages)</label>
+                <label for="titleFontSelect" data-i18n="fontLabel">Month typeface</label>
               </div>
-              <select id="serifFontSelect" class="select-input">
-                <option value="Playfair Display" data-i18n="fontDefault" selected>Playfair Display (original)</option>
+              <select id="titleFontSelect" class="select-input">
+                <option value="Inter Tight" data-i18n="fontDefault" selected>Inter Tight (default)</option>
+                <option value="Playfair Display">Playfair Display</option>
                 <option value="Cormorant Garamond">Cormorant Garamond</option>
                 <option value="Bodoni Moda">Bodoni Moda</option>
               </select>
@@ -1293,8 +1295,8 @@
         monthsShort: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'],
         weekdays: ['MON', 'TUE', 'WED', 'THU', 'FRI', 'SAT', 'SUN'],
         weekdaysShortLock: ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'],
-        formatSubtitle: (days, weekends, mm, year) =>
-          `${days} days / ${weekends} weekends · month ${mm} · ${year}`,
+        formatSubtitle: (days, weekends) =>
+          `${days} days / ${weekends} weekends`,
       },
       es: {
         code: 'es',
@@ -1308,8 +1310,8 @@
         monthsShort: ['Ene', 'Feb', 'Mar', 'Abr', 'May', 'Jun', 'Jul', 'Ago', 'Sep', 'Oct', 'Nov', 'Dic'],
         weekdays: ['LUN', 'MAR', 'MIÉ', 'JUE', 'VIE', 'SÁB', 'DOM'],
         weekdaysShortLock: ['Dom', 'Lun', 'Mar', 'Mié', 'Jue', 'Vie', 'Sáb'],
-        formatSubtitle: (days, weekends, mm, year) =>
-          `${days} días / ${weekends} fines de semana · mes ${mm} · ${year}`,
+        formatSubtitle: (days, weekends) =>
+          `${days} días / ${weekends} fines de semana`,
       },
       ca: {
         code: 'ca',
@@ -1323,8 +1325,8 @@
         monthsShort: ['Gen', 'Feb', 'Mar', 'Abr', 'Mai', 'Jun', 'Jul', 'Ago', 'Set', 'Oct', 'Nov', 'Des'],
         weekdays: ['DL', 'DT', 'DC', 'DJ', 'DV', 'DS', 'DG'],
         weekdaysShortLock: ['Dg', 'Dl', 'Dt', 'Dc', 'Dj', 'Dv', 'Ds'],
-        formatSubtitle: (days, weekends, mm, year) =>
-          `${days} dies / ${weekends} caps de setmana · mes ${mm} · ${year}`,
+        formatSubtitle: (days, weekends) =>
+          `${days} dies / ${weekends} caps de setmana`,
       },
       de: {
         code: 'de',
@@ -1338,8 +1340,8 @@
         monthsShort: ['Jan', 'Feb', 'Mär', 'Apr', 'Mai', 'Jun', 'Jul', 'Aug', 'Sep', 'Okt', 'Nov', 'Dez'],
         weekdays: ['MO', 'DI', 'MI', 'DO', 'FR', 'SA', 'SO'],
         weekdaysShortLock: ['So', 'Mo', 'Di', 'Mi', 'Do', 'Fr', 'Sa'],
-        formatSubtitle: (days, weekends, mm, year) =>
-          `${days} Tage / ${weekends} Wochenenden · Monat ${mm} · ${year}`,
+        formatSubtitle: (days, weekends) =>
+          `${days} Tage / ${weekends} Wochenenden`,
       },
       ja: {
         code: 'ja',
@@ -1350,8 +1352,8 @@
         monthsShort: ['1月', '2月', '3月', '4月', '5月', '6月', '7月', '8月', '9月', '10月', '11月', '12月'],
         weekdays: ['月', '火', '水', '木', '金', '土', '日'],
         weekdaysShortLock: ['日', '月', '火', '水', '木', '金', '土'],
-        formatSubtitle: (days, weekends, _mm, year) =>
-          `${days}日間 / 週末${weekends}回 · ${year}年`,
+        formatSubtitle: (days, weekends) =>
+          `${days}日間 / 週末${weekends}回`,
       },
     };
 
@@ -1387,8 +1389,8 @@
         resolutionLabel: 'Export resolution',
         resolution4k: 'Pixel 11 Pro 4K (2160 × 4820 px)',
         resolutionNative: 'Pixel 11 Pro native (1280 × 2856 px)',
-        fontLabel: 'Month typeface (Latin languages)',
-        fontDefault: 'Playfair Display (original)',
+        fontLabel: 'Month typeface',
+        fontDefault: 'Inter Tight (default)',
         marginLabel: 'Safe side margin',
         calendarYLabel: 'Calendar vertical position',
         bottomYLabel: 'Bottom block vertical position',
@@ -1403,16 +1405,16 @@
         seasons: ['Winter', 'Spring', 'Summer', 'Autumn'],
         palettes: [
           'Winter blue and ice',
-          'Burgundy and dusty rose',
+          'Twilight violet and frost',
           'Sage green and stone beige',
-          'Jade green and blossom pink',
+          'Sakura pink and pale petals',
           'Soft olive and cream',
           'Golden honey and butter',
-          'Mediterranean blue and off-white',
-          'Warm terracotta and soft earth',
-          'Forest green and soft brown',
-          'Burnt orange and pumpkin',
-          'Chocolate, burgundy and toasted beige',
+          'Tropical turquoise and sea foam',
+          'Bougainvillea purple and orchid',
+          'Persimmon orange and pumpkin',
+          'Momiji red-orange and maple',
+          'Chestnut brown and toasted beige',
           'Wine red, subtle pine and cream',
         ],
         metaRows: (rows, days) => `${rows} rows · ${days} days`,
@@ -1448,8 +1450,8 @@
         resolutionLabel: 'Resolución de exportación',
         resolution4k: '4K Pixel 11 Pro (2160 × 4820 px)',
         resolutionNative: 'Nativa Pixel 11 Pro (1280 × 2856 px)',
-        fontLabel: 'Tipografía del mes (idiomas latinos)',
-        fontDefault: 'Playfair Display (original)',
+        fontLabel: 'Tipografía del mes',
+        fontDefault: 'Inter Tight (predeterminada)',
         marginLabel: 'Margen lateral de seguridad',
         calendarYLabel: 'Altura del calendario',
         bottomYLabel: 'Altura del bloque inferior',
@@ -1464,16 +1466,16 @@
         seasons: ['Invierno', 'Primavera', 'Verano', 'Otoño'],
         palettes: [
           'Azul invierno y hielo',
-          'Burgundy y rosa empolvado',
+          'Violeta crepúsculo y escarcha',
           'Verde salvia y beige piedra',
-          'Verde jade y rosa flor',
+          'Rosa sakura y pétalos claros',
           'Verde oliva suave y crema',
           'Miel dorada y mantequilla',
-          'Azul mediterráneo y blanco roto',
-          'Terracota cálida y tierra suave',
-          'Verde bosque y marrón suave',
-          'Naranja quemado y calabaza',
-          'Chocolate, burgundy y beige tostado',
+          'Turquesa tropical y espuma de mar',
+          'Púrpura buganvilla y orquídea',
+          'Naranja caqui y calabaza',
+          'Rojo anaranjado momiji y arce',
+          'Marrón castaña y beige tostado',
           'Rojo vino, pino sutil y crema',
         ],
         metaRows: (rows, days) => `${rows} filas · ${days} días`,
@@ -1509,8 +1511,8 @@
         resolutionLabel: "Resolució d'exportació",
         resolution4k: '4K Pixel 11 Pro (2160 × 4820 px)',
         resolutionNative: 'Nativa Pixel 11 Pro (1280 × 2856 px)',
-        fontLabel: 'Tipografia del mes (idiomes llatins)',
-        fontDefault: 'Playfair Display (original)',
+        fontLabel: 'Tipografia del mes',
+        fontDefault: 'Inter Tight (predeterminada)',
         marginLabel: 'Marge lateral de seguretat',
         calendarYLabel: 'Alçada del calendari',
         bottomYLabel: 'Alçada del bloc inferior',
@@ -1525,16 +1527,16 @@
         seasons: ['Hivern', 'Primavera', 'Estiu', 'Tardor'],
         palettes: [
           'Blau hivern i gel',
-          'Borgonya i rosa empolsat',
+          'Violeta crepuscle i gebre',
           'Verd sàlvia i beix pedra',
-          'Verd jade i rosa flor',
+          'Rosa sakura i pètals clars',
           'Verd oliva suau i crema',
           'Mel daurada i mantega',
-          'Blau mediterrani i blanc trencat',
-          'Terracota càlida i terra suau',
-          'Verd bosc i marró suau',
-          'Taronja cremat i carbassa',
-          'Xocolata, borgonya i beix torrat',
+          'Turquesa tropical i escuma de mar',
+          'Porpra buguenvíl·lea i orquídia',
+          'Taronja caqui i carbassa',
+          'Vermell ataronjat momiji i auró',
+          'Marró castanya i beix torrat',
           'Vermell vi, pi subtil i crema',
         ],
         metaRows: (rows, days) => `${rows} files · ${days} dies`,
@@ -1570,8 +1572,8 @@
         resolutionLabel: 'Exportauflösung',
         resolution4k: 'Pixel 11 Pro 4K (2160 × 4820 px)',
         resolutionNative: 'Pixel 11 Pro nativ (1280 × 2856 px)',
-        fontLabel: 'Monatsschrift (lateinische Sprachen)',
-        fontDefault: 'Playfair Display (Original)',
+        fontLabel: 'Schriftart des Monats',
+        fontDefault: 'Inter Tight (Standard)',
         marginLabel: 'Seitlicher Sicherheitsrand',
         calendarYLabel: 'Vertikale Position des Kalenders',
         bottomYLabel: 'Vertikale Position des unteren Blocks',
@@ -1586,16 +1588,16 @@
         seasons: ['Winter', 'Frühling', 'Sommer', 'Herbst'],
         palettes: [
           'Winterblau und Eis',
-          'Burgunder und Altrosa',
+          'Dämmerviolett und Raureif',
           'Salbeigrün und Steinbeige',
-          'Jadegrün und Blütenrosa',
+          'Sakura-Rosa und helle Blütenblätter',
           'Sanftes Olivgrün und Creme',
           'Goldener Honig und Butter',
-          'Mittelmeerblau und Cremeweiß',
-          'Warmes Terrakotta und sanfte Erde',
-          'Waldgrün und sanftes Braun',
-          'Gebranntes Orange und Kürbis',
-          'Schokolade, Burgunder und Röstbeige',
+          'Tropisches Türkis und Meeresschaum',
+          'Bougainvillea-Violett und Orchidee',
+          'Kaki-Orange und Kürbis',
+          'Momiji-Rotorange und Ahorn',
+          'Kastanienbraun und Röstbeige',
           'Weinrot, dezente Kiefer und Creme',
         ],
         metaRows: (rows, days) => `${rows} Zeilen · ${days} Tage`,
@@ -1631,8 +1633,8 @@
         resolutionLabel: '書き出し解像度',
         resolution4k: 'Pixel 11 Pro 4K (2160 × 4820 px)',
         resolutionNative: 'Pixel 11 Pro ネイティブ (1280 × 2856 px)',
-        fontLabel: '月名の書体（欧文のみ）',
-        fontDefault: 'Playfair Display（オリジナル）',
+        fontLabel: '月名の書体',
+        fontDefault: 'Inter Tight（標準）',
         marginLabel: '左右の安全マージン',
         calendarYLabel: 'カレンダーの縦位置',
         bottomYLabel: '下部ブロックの縦位置',
@@ -1647,16 +1649,16 @@
         seasons: ['冬', '春', '夏', '秋'],
         palettes: [
           '冬の青と氷色',
-          'バーガンディとくすみローズ',
+          '夕暮れの紫と霜色',
           'セージグリーンとストーンベージュ',
-          '翡翠色と桜色',
+          '桜色と淡い花びら',
           'やわらかなオリーブとクリーム',
           '黄金色のはちみつとバター色',
-          '地中海ブルーとオフホワイト',
-          '温かなテラコッタとやわらかな土色',
-          'フォレストグリーンとやわらかな茶色',
-          '焦がしオレンジとかぼちゃ色',
-          'チョコレート、バーガンディ、トーストベージュ',
+          '南国のターコイズと波の泡',
+          'ブーゲンビリアの紫と蘭色',
+          '柿色とかぼちゃ色',
+          '紅葉の朱色と楓色',
+          '栗色とトーストベージュ',
           'ワインレッド、ほのかな松葉色、クリーム',
         ],
         metaRows: (rows, days) => `${rows}行 · ${days}日`,
@@ -1676,13 +1678,13 @@
         bg: '#2F5F96', tile: '#234A78', day: '#E8F1FA', weekday: '#C2D9EF', subtitle: '#C8DDF1', title: '#F4F9FD', accent: '#5B9BD9'
       },
       {
-        bg: '#8F2A58', tile: '#701E44', day: '#FBE3EC', weekday: '#F0B9CE', subtitle: '#F2C1D3', title: '#FDF0F5', accent: '#D95C8F'
+        bg: '#5A4896', tile: '#45367A', day: '#ECE8F9', weekday: '#CDC3ED', subtitle: '#D1C8EE', title: '#F7F4FD', accent: '#9D88E0'
       },
       {
         bg: '#2F7048', tile: '#235638', day: '#EEF3E4', weekday: '#D4E6CE', subtitle: '#DBEAD5', title: '#F7F8EC', accent: '#7FB886'
       },
       {
-        bg: '#18746A', tile: '#115A52', day: '#E6F5F0', weekday: '#FCE0E7', subtitle: '#FCE6EC', title: '#FDF1F4', accent: '#F08FAC'
+        bg: '#A9466F', tile: '#883557', day: '#FFE9F1', weekday: '#FFE0EA', subtitle: '#FFE7EF', title: '#FFF6F9', accent: '#F29BBB'
       },
       {
         bg: '#606C1A', tile: '#4B5513', day: '#F5F2DC', weekday: '#E5E7BC', subtitle: '#EAEBC6', title: '#FBF8E6', accent: '#A9BC3F'
@@ -1691,19 +1693,19 @@
         bg: '#A16800', tile: '#7D5000', day: '#FFF6E0', weekday: '#FFFBEE', subtitle: '#FFFBEE', title: '#FFFDF6', accent: '#F2B632'
       },
       {
-        bg: '#086C98', tile: '#065478', day: '#E3F4FB', weekday: '#CAE8F2', subtitle: '#D3ECF3', title: '#F8FAF3', accent: '#2FA9DC'
+        bg: '#00797E', tile: '#005D61', day: '#E0F6F4', weekday: '#DAF4F0', subtitle: '#E6F8F3', title: '#F5FCF8', accent: '#2FC4C0'
       },
       {
-        bg: '#AD4634', tile: '#8C3626', day: '#FDEBE1', weekday: '#FDE0D4', subtitle: '#FDE5DB', title: '#FFF3EB', accent: '#EC7F63'
-      },
-      {
-        bg: '#1C6240', tile: '#144C31', day: '#EAF1E2', weekday: '#CBD6B2', subtitle: '#D1DBBA', title: '#F6F5E8', accent: '#46A873'
+        bg: '#7F2F88', tile: '#63226B', day: '#F7E6F8', weekday: '#E5BDE9', subtitle: '#E5BDE9', title: '#FDF4FC', accent: '#C765D2'
       },
       {
         bg: '#A94E06', tile: '#863D03', day: '#FFEEDC', weekday: '#FEE3C9', subtitle: '#FEE9D3', title: '#FFF5E9', accent: '#F48A33'
       },
       {
-        bg: '#74302F', tile: '#592322', day: '#F5E4D6', weekday: '#DDB7A6', subtitle: '#E1BEAE', title: '#FAEEE1', accent: '#B8655E'
+        bg: '#B5361B', tile: '#902812', day: '#FFEAE0', weekday: '#FDD8C9', subtitle: '#FDDED0', title: '#FFF4EC', accent: '#F26B45'
+      },
+      {
+        bg: '#60391F', tile: '#4A2A15', day: '#F5E6D3', weekday: '#DCC0A0', subtitle: '#DCC0A0', title: '#FBF1E3', accent: '#B07A4A'
       },
       {
         bg: '#92182F', tile: '#731024', day: '#FBE6E3', weekday: '#F3B9BE', subtitle: '#F5C1C5', title: '#FDF3EC', accent: '#DB3E57'
@@ -1716,7 +1718,7 @@
       sideMarginPct: 13.0,
       calendarYPct: 29.0,
       bottomYPct: 78.6,
-      serifFont: 'Playfair Display',
+      titleFont: 'Inter Tight',
     };
 
     const state = {
@@ -1768,7 +1770,7 @@
       ctx.closePath();
     }
 
-    function drawTrackedText(ctx, text, centerX, y, trackingPx) {
+    function drawTrackedText(ctx, text, x, y, trackingPx, align = 'center') {
       const chars = Array.from(text);
       if (chars.length === 0) return;
 
@@ -1780,7 +1782,7 @@
       });
       totalWidth += trackingPx * (chars.length - 1);
 
-      let cursorX = centerX - totalWidth / 2;
+      let cursorX = align === 'left' ? x : x - totalWidth / 2;
       const prevAlign = ctx.textAlign;
       ctx.textAlign = 'left';
 
@@ -1792,15 +1794,17 @@
       ctx.textAlign = prevAlign;
     }
 
-    function getLatinSerifConfig(fontName) {
+    function getTitleFontConfig(fontName) {
       switch (fontName) {
         case 'Cormorant Garamond':
-          return { family: '"Cormorant Garamond", Georgia, serif', scaleX: 0.96, weight: 500, sizeFactor: 0.16 };
+          return { family: '"Cormorant Garamond", Georgia, serif', scaleX: 0.96, weight: 500 };
         case 'Bodoni Moda':
-          return { family: '"Bodoni Moda", Georgia, serif', scaleX: 0.93, weight: 400, sizeFactor: 0.144 };
+          return { family: '"Bodoni Moda", Georgia, serif', scaleX: 0.93, weight: 400 };
         case 'Playfair Display':
+          return { family: '"Playfair Display", Georgia, "Times New Roman", serif', scaleX: 0.94, weight: 400 };
+        case 'Inter Tight':
         default:
-          return { family: '"Playfair Display", Georgia, "Times New Roman", serif', scaleX: 0.94, weight: 400, sizeFactor: 0.148 };
+          return { family: '"Inter Tight", "Helvetica Neue", Arial, sans-serif', scaleX: 1, weight: 500, tracking: -0.045, isSans: true };
       }
     }
 
@@ -1876,55 +1880,58 @@
         ctx.fillText(label, x + cellSize / 2, y + cellSize / 2 + dayFontSize * 0.03);
       }
 
-      // 5. Bloque tipográfico inferior (subtítulo arriba en ~78.6%, mes debajo en ~85.4%)
-      const mm = String(monthIndex + 1).padStart(2, '0');
-      const subtitleText = lang.formatSubtitle(cal.totalDays, cal.weekends, mm, YEAR);
-      const subtitleY = H * (cfg.bottomYPct / 100);
-      const subtitleFontSize = Math.max(9, Math.round(W * 0.0232));
+      // 5. Bloque tipográfico inferior: mes y, debajo, días / fines de semana,
+      //    ambos alineados con el borde izquierdo de la cuadrícula
+      const titleBaselineY = H * ((cfg.bottomYPct + 4.4) / 100);
+      const subtitleY = H * ((cfg.bottomYPct + 7.5) / 100);
 
-      ctx.font = `500 ${subtitleFontSize}px ${sansFont}`;
+      const fontCfg = getTitleFontConfig(cfg.titleFont);
+      let titleFont = fontCfg;
+      if (lang.isJapanese) {
+        titleFont = fontCfg.isSans
+          ? { family: '"Zen Kaku Gothic New", "Hiragino Sans", sans-serif', scaleX: 1, weight: 500, tracking: -0.02 }
+          : { family: '"Noto Serif JP", "Hiragino Mincho ProN", Georgia, serif', scaleX: 1, weight: 400, tracking: 0.03 };
+      }
+      const { family, scaleX, weight, tracking = -0.012 } = titleFont;
+
+      // Mismo tamaño los 12 meses: el nombre más largo del idioma cabe en el ancho de la cuadrícula
+      const refSize = 1000; // grande para medir sin errores de redondeo
+      ctx.font = `${weight} ${refSize}px ${family}`;
+      const widestTitle = Math.max(
+        ...lang.months.map((name) => {
+          const chars = Array.from(name);
+          const glyphs = chars.reduce((sum, ch) => sum + ctx.measureText(ch).width, 0);
+          return (glyphs + tracking * refSize * (chars.length - 1)) * scaleX;
+        })
+      );
+      const titleFontSize = Math.floor(Math.min(W * 0.17, (effectiveGridWidth / widestTitle) * refSize));
+
+      const monthTitle = lang.months[monthIndex];
+      ctx.save();
+      ctx.textAlign = 'left';
+      // Compensa el espacio propio de la primera letra para alinearla ópticamente con la cuadrícula
+      const inkOffset =
+        ((ctx.measureText(Array.from(monthTitle)[0]).actualBoundingBoxLeft || 0) * titleFontSize) / refSize;
+      ctx.font = `${weight} ${titleFontSize}px ${family}`;
+      ctx.textBaseline = 'alphabetic';
+      ctx.translate(startX + inkOffset * scaleX, titleBaselineY);
+      ctx.scale(scaleX, 1);
+      ctx.fillStyle = palette.title;
+      drawTrackedText(ctx, monthTitle, 0, 0, titleFontSize * tracking, 'left');
+      ctx.restore();
+
+      const subtitleFontSize = Math.max(11, Math.round(W * 0.036));
+      ctx.font = `500 ${subtitleFontSize}px ${lang.isJapanese ? sansFont : '"Inter Tight", "Helvetica Neue", Arial, sans-serif'}`;
       ctx.fillStyle = palette.subtitle;
       ctx.textBaseline = 'alphabetic';
       drawTrackedText(
         ctx,
-        subtitleText,
-        W / 2,
+        lang.formatSubtitle(cal.totalDays, cal.weekends),
+        startX,
         subtitleY,
-        lang.isJapanese ? subtitleFontSize * 0.04 : subtitleFontSize * 0.016
+        lang.isJapanese ? 0 : subtitleFontSize * -0.01,
+        'left'
       );
-
-      const monthTitle = lang.months[monthIndex];
-      const titleBaselineY = H * ((cfg.bottomYPct + 6.8) / 100);
-      const maxTitleWidth = W * 0.68;
-
-      const latinCfg = getLatinSerifConfig(cfg.serifFont);
-      const titleScaleX = lang.isJapanese ? 1.0 : latinCfg.scaleX;
-      const titleWeight = lang.isJapanese ? 400 : latinCfg.weight;
-      const titleFontFamily = lang.isJapanese
-        ? '"Noto Serif JP", "Hiragino Mincho ProN", Georgia, serif'
-        : latinCfg.family;
-      let titleFontSize = Math.round(W * (lang.isJapanese ? 0.138 : latinCfg.sizeFactor));
-
-      ctx.font = `${titleWeight} ${titleFontSize}px ${titleFontFamily}`;
-      const measuredVisualWidth = ctx.measureText(monthTitle).width * titleScaleX;
-      if (measuredVisualWidth > maxTitleWidth) {
-        titleFontSize = Math.floor(titleFontSize * (maxTitleWidth / measuredVisualWidth));
-      }
-
-      ctx.save();
-      ctx.translate(W / 2, titleBaselineY);
-      ctx.scale(titleScaleX, 1);
-      ctx.font = `${titleWeight} ${titleFontSize}px ${titleFontFamily}`;
-      ctx.fillStyle = palette.title;
-      ctx.textBaseline = 'alphabetic';
-      drawTrackedText(
-        ctx,
-        monthTitle,
-        0,
-        0,
-        lang.isJapanese ? titleFontSize * 0.03 : titleFontSize * -0.012
-      );
-      ctx.restore();
     }
 
     /* ==========================================================================
@@ -2120,7 +2127,7 @@
     const fallbackMeta = document.getElementById('fallbackMeta');
     const fallbackImage = document.getElementById('fallbackImage');
     const resolutionSelect = document.getElementById('resolutionSelect');
-    const serifFontSelect = document.getElementById('serifFontSelect');
+    const titleFontSelect = document.getElementById('titleFontSelect');
     const marginSlider = document.getElementById('marginSlider');
     const marginValue = document.getElementById('marginValue');
     const calendarYSlider = document.getElementById('calendarYSlider');
@@ -2471,9 +2478,10 @@
       syncUI();
     });
 
-    serifFontSelect.addEventListener('change', (e) => {
-      state.serifFont = e.target.value;
+    titleFontSelect.addEventListener('change', (e) => {
+      state.titleFont = e.target.value;
       renderPreview();
+      waitForFontsSilently();
     });
 
     marginSlider.addEventListener('input', (e) => {
@@ -2497,7 +2505,7 @@
     resetSettingsBtn.addEventListener('click', () => {
       Object.assign(state, DEFAULTS);
       resolutionSelect.value = `${DEFAULTS.width}x${DEFAULTS.height}`;
-      serifFontSelect.value = DEFAULTS.serifFont;
+      titleFontSelect.value = DEFAULTS.titleFont;
       marginSlider.value = String(DEFAULTS.sideMarginPct);
       marginValue.textContent = `${DEFAULTS.sideMarginPct.toFixed(1)}%`;
       calendarYSlider.value = String(DEFAULTS.calendarYPct);
