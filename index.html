@@ -1,0 +1,2057 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Shibui Calendar — 2027 Minimalist 4K Wallpapers</title>
+
+  <!-- Metadatos SEO, tema y vistas previas para compartir el enlace -->
+  <meta
+    name="description"
+    content="Shibui Calendar: estudio minimalista de fondos de pantalla de calendario 2027 en PNG 4K sin pérdida para Google Pixel 11 Pro, inspirado en la estética japonesa shibui. 12 paletas estacionales, 5 idiomas y descarga en ZIP."
+  />
+  <meta name="theme-color" content="#0a0a0c" />
+
+  <!-- Open Graph -->
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Shibui Calendar — 2027 Minimalist 4K Wallpapers" />
+  <meta
+    property="og:description"
+    content="Crea y descarga los 12 fondos de pantalla minimalistas de 2027 en PNG 4K (2160 × 4820 px) con paletas estacionales, 5 idiomas y estética shibui."
+  />
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:title" content="Shibui Calendar — 2027 Minimalist 4K Wallpapers" />
+  <meta
+    name="twitter:description"
+    content="12 fondos de pantalla minimalistas de calendario 2027 en PNG 4K sin pérdida para Google Pixel 11 Pro."
+  />
+
+  <!-- Favicon SVG minimalista en línea (granate #621622 con retícula de puntos crema) -->
+  <link
+    rel="icon"
+    type="image/svg+xml"
+    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23621622'/%3E%3Cg fill='%23F6F0EB'%3E%3Ccircle cx='20' cy='20' r='3.5'/%3E%3Ccircle cx='32' cy='20' r='3.5'/%3E%3Ccircle cx='44' cy='20' r='3.5'/%3E%3Ccircle cx='20' cy='32' r='3.5'/%3E%3Ccircle cx='32' cy='32' r='3.5'/%3E%3Ccircle cx='44' cy='32' r='3.5'/%3E%3Ccircle cx='20' cy='44' r='3.5'/%3E%3Ccircle cx='32' cy='44' r='3.5'/%3E%3Ccircle cx='44' cy='44' r='3.5' opacity='0.45'/%3E%3C/g%3E%3C/svg%3E"
+  />
+
+  <!-- Google Fonts por HTTPS (carga no bloqueante, incluye soporte japonés y variantes serif) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,400;6..96,500&family=Cormorant+Garamond:wght@500;600&family=Inter:wght@400;500;600&family=Noto+Sans+JP:wght@400;500;600&family=Noto+Serif+JP:wght@400;500&family=Playfair+Display:wght@400;500&display=swap"
+    rel="stylesheet"
+  />
+
+  <style>
+    /* ==========================================================================
+       1. VARIABLES DE DISEÑO Y RESET MINIMALISTA
+       ========================================================================== */
+    :root {
+      --bg-page: #0a0a0c;
+      --bg-surface: #121216;
+      --bg-surface-2: #19191f;
+      --border-subtle: rgba(255, 255, 255, 0.08);
+      --border-strong: rgba(255, 255, 255, 0.16);
+      --text-main: #f4f4f6;
+      --text-muted: #9b9ba6;
+      --text-dim: #6f6f7b;
+      --accent: #621622;
+      --accent-soft: rgba(98, 22, 34, 0.28);
+      --radius-lg: 22px;
+      --radius-md: 14px;
+      --radius-sm: 10px;
+      --font-sans: "Inter", "Noto Sans JP", system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background-color: var(--bg-page);
+      color: var(--text-main);
+      font-family: var(--font-sans);
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    button, select, input {
+      font-family: inherit;
+      color: inherit;
+    }
+
+    button {
+      cursor: pointer;
+      border: none;
+      background: none;
+      padding: 0;
+    }
+
+    /* ==========================================================================
+       2. LAYOUT PRINCIPAL (RESPONSIVE: 1 COLUMNA MÓVIL / 2 COLUMNAS DESKTOP)
+       ========================================================================== */
+    .studio-shell {
+      width: 100%;
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 20px 16px 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+    }
+
+    .studio-header {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      text-align: center;
+      align-items: center;
+    }
+
+    .badge-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 13px;
+      border-radius: 999px;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--text-muted);
+    }
+
+    .badge-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--accent);
+      box-shadow: 0 0 10px var(--accent);
+      transition: background-color 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .studio-title {
+      margin: 4px 0 0;
+      font-size: clamp(22px, 3vw, 30px);
+      font-weight: 600;
+      letter-spacing: -0.02em;
+      color: #ffffff;
+    }
+
+    .studio-subtitle {
+      margin: 0;
+      font-size: 13.5px;
+      color: var(--text-muted);
+    }
+
+    .studio-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 24px;
+      align-items: start;
+    }
+
+    @media (min-width: 880px) {
+      .studio-shell {
+        padding: 32px 28px 28px;
+        gap: 30px;
+      }
+      .studio-header {
+        text-align: left;
+        align-items: flex-start;
+      }
+      .studio-grid {
+        grid-template-columns: minmax(300px, 360px) 1fr;
+        gap: 36px;
+      }
+      .preview-column {
+        position: sticky;
+        top: 24px;
+      }
+    }
+
+    /* ==========================================================================
+       3. COLUMNA DE PREVISUALIZACIÓN (MOCKUP PIXEL 11 PRO)
+       ========================================================================== */
+    .preview-column {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .phone-mockup {
+      position: relative;
+      width: 100%;
+      max-width: 296px;
+      padding: 9px;
+      border-radius: 40px;
+      background: linear-gradient(160deg, #27272e 0%, #141418 100%);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      box-shadow:
+        0 26px 60px rgba(0, 0, 0, 0.65),
+        0 0 0 1px rgba(0, 0, 0, 0.8),
+        0 0 80px -24px var(--accent-soft);
+      transition: box-shadow 0.35s ease;
+    }
+
+    .phone-camera {
+      position: absolute;
+      top: 17px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: #050507;
+      box-shadow: inset 0 0 2px rgba(255, 255, 255, 0.22);
+      z-index: 30;
+      pointer-events: none;
+    }
+
+    .phone-screen {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 2160 / 4820;
+      border-radius: 32px;
+      overflow: hidden;
+      background: #1b1b20;
+    }
+
+    #previewCanvas {
+      display: block;
+      width: 100%;
+      height: 100%;
+      transform-origin: center center;
+      transition: transform 0.22s ease;
+    }
+
+    #previewCanvas.zoom-pixel {
+      transform: scale(1.1);
+    }
+
+    /* Simulador visual de pantalla de bloqueo Pixel (solo vista previa, nunca se exporta) */
+    .lockscreen-overlay {
+      position: absolute;
+      inset: 0;
+      z-index: 20;
+      pointer-events: none;
+      user-select: none;
+      transition: opacity 0.2s ease, color 0.25s ease;
+      color: rgba(255, 255, 255, 0.94);
+    }
+
+    .lockscreen-overlay.is-hidden {
+      opacity: 0;
+    }
+
+    .lockscreen-overlay.is-dark-ink {
+      color: rgba(28, 30, 32, 0.9);
+    }
+
+    .ls-statusbar {
+      position: absolute;
+      top: 3.1%;
+      left: 7.5%;
+      right: 7.5%;
+      transform: translateY(-50%);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 8px;
+      font-weight: 600;
+      opacity: 0.88;
+    }
+
+    .ls-battery {
+      display: inline-block;
+      padding: 0.5px 4px;
+      border-radius: 3px;
+      background: currentColor;
+      font-size: 7px;
+      line-height: 1.2;
+    }
+
+    .ls-battery span {
+      color: #111114;
+    }
+
+    .lockscreen-overlay.is-dark-ink .ls-battery span {
+      color: #f4f4f6;
+    }
+
+    .ls-clock {
+      position: absolute;
+      top: 11.2%;
+      left: 7.5%;
+      font-size: 38px;
+      font-weight: 400;
+      line-height: 1;
+      letter-spacing: -0.03em;
+    }
+
+    .ls-date {
+      position: absolute;
+      top: 22.3%;
+      left: 7.5%;
+      font-size: 11px;
+      font-weight: 600;
+      line-height: 1;
+      letter-spacing: -0.01em;
+    }
+
+    .ls-fingerprint {
+      position: absolute;
+      left: 50%;
+      top: 73%;
+      transform: translate(-50%, -50%);
+      height: 8%;
+      aspect-ratio: 1 / 1;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.9);
+      color: #141418;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.28);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .lockscreen-overlay.is-dark-ink .ls-fingerprint {
+      background: rgba(28, 30, 32, 0.88);
+      color: #f6f6f8;
+    }
+
+    .ls-fingerprint svg {
+      width: 48%;
+      height: 48%;
+    }
+
+    .ls-face-text {
+      position: absolute;
+      left: 0;
+      right: 0;
+      top: 93.5%;
+      transform: translateY(-50%);
+      text-align: center;
+      font-size: 8.5px;
+      font-weight: 600;
+      opacity: 0.92;
+    }
+
+    .ls-home-bar {
+      position: absolute;
+      left: 50%;
+      top: 98.5%;
+      transform: translate(-50%, -50%);
+      width: 30%;
+      height: 3px;
+      border-radius: 999px;
+      background: currentColor;
+      opacity: 0.82;
+    }
+
+    .preview-meta {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 8px;
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    .meta-chip {
+      padding: 5px 11px;
+      border-radius: 999px;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+    }
+
+    .preview-toggles {
+      width: 100%;
+      max-width: 296px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .toggle-btn {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 10px 14px;
+      border-radius: var(--radius-md);
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      font-size: 12.5px;
+      font-weight: 500;
+      color: var(--text-main);
+      transition: border-color 0.2s ease, background-color 0.2s ease;
+    }
+
+    .toggle-btn:hover {
+      border-color: var(--border-strong);
+      background: var(--bg-surface-2);
+    }
+
+    .switch-track {
+      position: relative;
+      width: 34px;
+      height: 19px;
+      border-radius: 999px;
+      background: #2f2f38;
+      transition: background-color 0.2s ease;
+      flex-shrink: 0;
+    }
+
+    .switch-thumb {
+      position: absolute;
+      top: 2.5px;
+      left: 2.5px;
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      background: #ffffff;
+      transition: transform 0.2s ease;
+    }
+
+    .toggle-btn[aria-checked="true"] .switch-track {
+      background: #e11d48;
+    }
+
+    .toggle-btn[aria-checked="true"] .switch-thumb {
+      transform: translateX(15px);
+    }
+
+    /* ==========================================================================
+       4. PANEL DE CONTROL (DERECHA EN DESKTOP / ABAJO EN MÓVIL)
+       ========================================================================== */
+    .controls-column {
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .panel-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .panel-heading-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .panel-label {
+      font-size: 12px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--text-muted);
+      margin: 0;
+    }
+
+    /* Navegación Anterior / Siguiente */
+    .month-nav-group {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .nav-icon-btn {
+      width: 32px;
+      height: 32px;
+      border-radius: 10px;
+      background: var(--bg-surface-2);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-main);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: border-color 0.18s ease, background-color 0.18s ease, transform 0.12s ease;
+    }
+
+    .nav-icon-btn:hover {
+      border-color: var(--border-strong);
+      background: #22222a;
+    }
+
+    .nav-icon-btn:active {
+      transform: scale(0.95);
+    }
+
+    /* Cuadrícula de 12 meses */
+    .months-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+    }
+
+    @media (min-width: 520px) {
+      .months-grid {
+        grid-template-columns: repeat(4, 1fr);
+      }
+    }
+
+    .month-btn {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 4px;
+      padding: 10px 11px;
+      border-radius: var(--radius-md);
+      background: var(--bg-surface-2);
+      border: 1px solid var(--border-subtle);
+      text-align: left;
+      transition: border-color 0.18s ease, background-color 0.18s ease, transform 0.12s ease;
+    }
+
+    .month-btn:hover {
+      border-color: var(--border-strong);
+      background: #202028;
+    }
+
+    .month-btn:active {
+      transform: scale(0.98);
+    }
+
+    .month-btn.is-active {
+      background: #23232c;
+      border-color: rgba(255, 255, 255, 0.45);
+      box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.18);
+    }
+
+    .month-btn-top {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 11px;
+      color: var(--text-dim);
+      font-weight: 600;
+    }
+
+    .month-swatch-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+    }
+
+    .month-btn-name {
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--text-main);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      max-width: 100%;
+    }
+
+    /* Selector de idioma en pastillas */
+    .lang-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .lang-pill {
+      padding: 8px 14px;
+      border-radius: 999px;
+      background: var(--bg-surface-2);
+      border: 1px solid var(--border-subtle);
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--text-muted);
+      transition: all 0.18s ease;
+    }
+
+    .lang-pill:hover {
+      color: var(--text-main);
+      border-color: var(--border-strong);
+    }
+
+    .lang-pill.is-active {
+      background: #ffffff;
+      color: #0d0d10;
+      border-color: #ffffff;
+      font-weight: 600;
+    }
+
+    /* Tarjeta de paleta estacional */
+    .palette-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .palette-info {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .palette-name {
+      font-size: 14px;
+      font-weight: 600;
+      color: #ffffff;
+    }
+
+    .palette-season {
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    .swatches-group {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .swatch-item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .swatch-circle {
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      box-shadow: inset 0 1px 2px rgba(255, 255, 255, 0.12);
+    }
+
+    .swatch-hex {
+      font-size: 9.5px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      color: var(--text-dim);
+    }
+
+    /* Botones de descarga */
+    .actions-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .btn-primary {
+      width: 100%;
+      padding: 14px 18px;
+      border-radius: var(--radius-md);
+      background: #ffffff;
+      color: #0b0b0e;
+      font-size: 14.5px;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      transition: background-color 0.18s ease, transform 0.12s ease, opacity 0.18s ease;
+    }
+
+    .btn-primary:hover:not(:disabled) {
+      background: #e9e9ee;
+    }
+
+    .btn-primary:active:not(:disabled) {
+      transform: scale(0.99);
+    }
+
+    .btn-primary:disabled {
+      opacity: 0.6;
+      cursor: wait;
+    }
+
+    .btn-secondary {
+      width: 100%;
+      padding: 13px 18px;
+      border-radius: var(--radius-md);
+      background: var(--bg-surface-2);
+      border: 1px solid var(--border-strong);
+      color: var(--text-main);
+      font-size: 14px;
+      font-weight: 500;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      transition: background-color 0.18s ease, border-color 0.18s ease, transform 0.12s ease, opacity 0.18s ease;
+    }
+
+    .btn-secondary:hover:not(:disabled) {
+      background: #23232c;
+      border-color: rgba(255, 255, 255, 0.28);
+    }
+
+    .btn-secondary:active:not(:disabled) {
+      transform: scale(0.99);
+    }
+
+    .btn-secondary:disabled {
+      opacity: 0.6;
+      cursor: wait;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    /* Barra de progreso ZIP */
+    .zip-progress-wrap {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      padding: 10px 12px;
+      border-radius: var(--radius-sm);
+      background: var(--bg-surface-2);
+      border: 1px solid var(--border-subtle);
+    }
+
+    .zip-progress-text {
+      display: flex;
+      justify-content: space-between;
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    .zip-progress-bar-bg {
+      width: 100%;
+      height: 6px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.08);
+      overflow: hidden;
+    }
+
+    .zip-progress-bar-fill {
+      width: 0%;
+      height: 100%;
+      border-radius: 999px;
+      background: #ffffff;
+      transition: width 0.2s ease;
+    }
+
+    /* Respaldo móvil */
+    .mobile-fallback {
+      padding: 14px;
+      border-radius: var(--radius-md);
+      background: var(--bg-surface-2);
+      border: 1px solid var(--border-subtle);
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .mobile-fallback p {
+      margin: 0;
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    .mobile-fallback img {
+      max-height: 210px;
+      width: auto;
+      border-radius: 12px;
+      border: 1px solid var(--border-strong);
+    }
+
+    /* Acordeón de Ajustes finos */
+    details.settings-accordion {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+    }
+
+    details.settings-accordion summary {
+      list-style: none;
+      cursor: pointer;
+      padding: 15px 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 13.5px;
+      font-weight: 500;
+      color: var(--text-muted);
+      user-select: none;
+    }
+
+    details.settings-accordion summary::-webkit-details-marker {
+      display: none;
+    }
+
+    details.settings-accordion summary:hover {
+      color: var(--text-main);
+    }
+
+    .chevron-icon {
+      transition: transform 0.2s ease;
+    }
+
+    details.settings-accordion[open] .chevron-icon {
+      transform: rotate(180deg);
+    }
+
+    .settings-body {
+      padding: 4px 18px 18px;
+      border-top: 1px solid var(--border-subtle);
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .control-field {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .control-field-head {
+      display: flex;
+      justify-content: space-between;
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    .control-value {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      color: var(--text-main);
+    }
+
+    .select-input {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: var(--radius-sm);
+      background: var(--bg-page);
+      border: 1px solid var(--border-subtle);
+      font-size: 13.5px;
+      color: var(--text-main);
+    }
+
+    input[type="range"] {
+      width: 100%;
+      accent-color: #ffffff;
+      cursor: pointer;
+    }
+
+    .btn-reset {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: var(--radius-sm);
+      background: var(--bg-surface-2);
+      border: 1px solid var(--border-subtle);
+      font-size: 12.5px;
+      font-weight: 500;
+      color: var(--text-muted);
+      transition: color 0.18s ease, border-color 0.18s ease;
+    }
+
+    .btn-reset:hover {
+      color: var(--text-main);
+      border-color: var(--border-strong);
+    }
+
+    /* ==========================================================================
+       5. PIE DE PÁGINA MINIMALISTA (ATRIBUCIÓN ÚNICAMENTE EN LA INTERFAZ WEB)
+       ========================================================================== */
+    .site-footer {
+      width: 100%;
+      max-width: 1120px;
+      margin: 18px auto 0;
+      padding: 20px 16px 34px;
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+      text-align: center;
+      font-size: 0.78rem;
+      font-weight: 400;
+      letter-spacing: 0.02em;
+      color: rgba(255, 255, 255, 0.5);
+    }
+
+    .site-footer a {
+      color: rgba(255, 255, 255, 0.78);
+      text-decoration: none;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.22);
+      padding-bottom: 1px;
+      transition: color 0.2s ease, border-color 0.2s ease;
+    }
+
+    .site-footer a:hover {
+      color: #ffffff;
+      border-bottom-color: rgba(255, 255, 255, 0.65);
+    }
+
+    /* Toast discreto sin alert() */
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%) translateY(8px);
+      max-width: 90vw;
+      padding: 10px 16px;
+      border-radius: 12px;
+      background: #1c1c22;
+      border: 1px solid var(--border-strong);
+      color: #ffffff;
+      font-size: 12.5px;
+      box-shadow: 0 14px 32px rgba(0, 0, 0, 0.5);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease, transform 0.2s ease;
+      z-index: 100;
+      text-align: center;
+    }
+
+    .toast.is-visible {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+  </style>
+</head>
+<body>
+  <main class="studio-shell">
+    <!-- Encabezado editorial -->
+    <header class="studio-header">
+      <div class="badge-pill">
+        <span class="badge-dot" id="headerAccentDot"></span>
+        <span>Shibui (渋い) · Colección 2027 · PNG 4K para Pixel 11 Pro</span>
+      </div>
+      <h1 class="studio-title">Shibui Calendar</h1>
+      <p class="studio-subtitle">
+        Fondos de pantalla minimalistas de 2027 inspirados en la estética japonesa shibui: belleza discreta, serena y sin estridencias.
+      </p>
+    </header>
+
+    <div class="studio-grid">
+      <!-- COLUMNA IZQUIERDA: PREVISUALIZACIÓN REALISTA PIXEL 11 PRO -->
+      <section class="preview-column" aria-label="Previsualización del fondo de pantalla">
+        <div class="phone-mockup">
+          <div class="phone-camera" aria-hidden="true"></div>
+          <div class="phone-screen" id="previewFrame">
+            <!-- Canvas ágil para vista previa en tiempo real -->
+            <canvas id="previewCanvas" width="540" height="1205" class="zoom-pixel"></canvas>
+
+            <!-- Simulador de pantalla de bloqueo Pixel (solo vista previa, nunca en exportación) -->
+            <div class="lockscreen-overlay" id="lockscreenOverlay" aria-hidden="true">
+              <div class="ls-statusbar">
+                <span>5G</span>
+                <div class="ls-battery"><span>84</span></div>
+              </div>
+              <div class="ls-clock">09 41</div>
+              <div class="ls-date" id="lsDateLabel">Vie, 1 ene</div>
+              <div class="ls-fingerprint">
+                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M8 11V7a4 4 0 118 0m-4 8v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2z" />
+                </svg>
+              </div>
+              <div class="ls-face-text">Desbloqueado con la cara</div>
+              <div class="ls-home-bar"></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="preview-meta">
+          <span class="meta-chip" id="metaResolution">2160 × 4820 px</span>
+          <span class="meta-chip" id="metaRows">5 filas · 31 días</span>
+        </div>
+
+        <div class="preview-toggles">
+          <button type="button" class="toggle-btn" id="lockscreenToggle" role="switch" aria-checked="true">
+            <span>Pantalla de bloqueo Pixel</span>
+            <span class="switch-track"><span class="switch-thumb"></span></span>
+          </button>
+          <button type="button" class="toggle-btn" id="zoomToggle" role="switch" aria-checked="true">
+            <span>Simular zoom Pixel (+10%)</span>
+            <span class="switch-track"><span class="switch-thumb"></span></span>
+          </button>
+        </div>
+      </section>
+
+      <!-- COLUMNA DERECHA: CONTROLES DE PERSONALIZACIÓN Y DESCARGA -->
+      <section class="controls-column" aria-label="Personalización y descarga">
+        <!-- 1. Selector de mes (cuadrícula + Anterior/Siguiente) -->
+        <div class="panel-card">
+          <div class="panel-heading-row">
+            <h2 class="panel-label">Mes de 2027</h2>
+            <div class="month-nav-group">
+              <button type="button" class="nav-icon-btn" id="prevMonthBtn" aria-label="Mes anterior" title="Mes anterior (←)">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7" />
+                </svg>
+              </button>
+              <button type="button" class="nav-icon-btn" id="nextMonthBtn" aria-label="Mes siguiente" title="Mes siguiente (→)">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
+                </svg>
+              </button>
+            </div>
+          </div>
+          <div class="months-grid" id="monthsGrid"></div>
+        </div>
+
+        <!-- 2. Selector de idioma -->
+        <div class="panel-card">
+          <h2 class="panel-label">Idioma del calendario</h2>
+          <div class="lang-pills" id="langPills"></div>
+        </div>
+
+        <!-- 3. Paleta estacional del mes activo -->
+        <div class="panel-card">
+          <h2 class="panel-label">Paleta estacional</h2>
+          <div class="palette-row">
+            <div class="palette-info">
+              <span class="palette-name" id="paletteName">Azul hielo y gris frío</span>
+              <span class="palette-season" id="paletteSeason">Invierno · Enero</span>
+            </div>
+            <div class="swatches-group" id="paletteSwatches"></div>
+          </div>
+        </div>
+
+        <!-- 4. Descarga individual PNG 4K y colección completa ZIP -->
+        <div class="panel-card">
+          <h2 class="panel-label">Exportación sin pérdida</h2>
+          <div class="actions-stack">
+            <button type="button" class="btn-primary" id="downloadSingleBtn">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v2a2 2 0 002 2h12a2 2 0 002-2v-2M7 10l5 5m0 0l5-5m-5 5V3" />
+              </svg>
+              <span id="downloadSingleText">Descargar PNG 4K</span>
+            </button>
+
+            <button type="button" class="btn-secondary" id="downloadZipBtn">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4" />
+              </svg>
+              <span id="downloadZipText">Descargar los 12 meses (.ZIP)</span>
+            </button>
+
+            <button type="button" class="btn-secondary hidden" id="shareBtn">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M8.684 13.342C8.886 12.938 9 12.482 9 12c0-.482-.114-.938-.316-1.342m0 2.684a3 3 0 110-2.684m0 2.684l6.632 3.316m-6.632-6l6.632-3.316m0 0a3 3 0 105.367-2.684 3 3 0 00-5.367 2.684zm0 9.316a3 3 0 105.368 2.684 3 3 0 00-5.368-2.684z" />
+              </svg>
+              <span>Guardar / Compartir en Fotos</span>
+            </button>
+
+            <!-- Barra de progreso para la generación del ZIP -->
+            <div class="zip-progress-wrap hidden" id="zipProgressWrap">
+              <div class="zip-progress-text">
+                <span id="zipProgressLabel">Generando 1 / 12...</span>
+                <span id="zipProgressPct">0%</span>
+              </div>
+              <div class="zip-progress-bar-bg">
+                <div class="zip-progress-bar-fill" id="zipProgressFill"></div>
+              </div>
+            </div>
+
+            <!-- Respaldo móvil (mantener pulsado si el navegador restringe descargas directas) -->
+            <div class="mobile-fallback hidden" id="mobileFallbackBox">
+              <p id="fallbackMeta">PNG generado. Si no se descargó automáticamente, mantén pulsada la imagen para guardarla.</p>
+              <img id="fallbackImage" alt="Fondo de pantalla PNG generado" />
+            </div>
+          </div>
+        </div>
+
+        <!-- 5. Ajustes finos (acordeón cerrado por defecto) -->
+        <details class="settings-accordion" id="settingsAccordion">
+          <summary>
+            <span>Ajustes finos (opcional)</span>
+            <svg class="chevron-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+            </svg>
+          </summary>
+          <div class="settings-body">
+            <div class="control-field">
+              <div class="control-field-head">
+                <label for="resolutionSelect">Resolución de exportación</label>
+              </div>
+              <select id="resolutionSelect" class="select-input">
+                <option value="2160x4820" selected>4K Pixel 11 Pro (2160 × 4820 px)</option>
+                <option value="1280x2856">Nativa Pixel 11 Pro (1280 × 2856 px)</option>
+              </select>
+            </div>
+
+            <div class="control-field">
+              <div class="control-field-head">
+                <label for="serifFontSelect">Tipografía del mes (idiomas latinos)</label>
+              </div>
+              <select id="serifFontSelect" class="select-input">
+                <option value="Playfair Display" selected>Playfair Display (original)</option>
+                <option value="Cormorant Garamond">Cormorant Garamond</option>
+                <option value="Bodoni Moda">Bodoni Moda</option>
+              </select>
+            </div>
+
+            <div class="control-field">
+              <div class="control-field-head">
+                <label for="marginSlider">Margen lateral de seguridad</label>
+                <span class="control-value" id="marginValue">13.0%</span>
+              </div>
+              <input id="marginSlider" type="range" min="8" max="18" step="0.5" value="13" />
+            </div>
+
+            <div class="control-field">
+              <div class="control-field-head">
+                <label for="calendarYSlider">Altura del calendario</label>
+                <span class="control-value" id="calendarYValue">29.0%</span>
+              </div>
+              <input id="calendarYSlider" type="range" min="24" max="35" step="0.5" value="29" />
+            </div>
+
+            <div class="control-field">
+              <div class="control-field-head">
+                <label for="bottomYSlider">Altura del bloque inferior</label>
+                <span class="control-value" id="bottomYValue">78.6%</span>
+              </div>
+              <input id="bottomYSlider" type="range" min="74" max="85" step="0.2" value="78.6" />
+            </div>
+
+            <button type="button" class="btn-reset" id="resetSettingsBtn">
+              Restablecer calibración Pixel 11 Pro
+            </button>
+          </div>
+        </details>
+      </section>
+    </div>
+  </main>
+
+  <!-- Pie de página discreto (solo interfaz web, nunca en los PNG/ZIP descargados) -->
+  <footer class="site-footer" id="siteFooter">
+    Made by <span id="authorSlot">Diana Gallardo</span> · Vibe coded with Google Gemini
+  </footer>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    /* ==========================================================================
+       0. CONFIGURACIÓN DE AUTORÍA EN GITHUB PAGES
+       ========================================================================== */
+    const GITHUB_USERNAME = ""; // Opcional: pon aquí tu usuario si usas dominio propio
+
+    function initAuthorAttribution() {
+      const slot = document.getElementById('authorSlot');
+      if (!slot) return;
+
+      let resolvedUser = GITHUB_USERNAME.trim();
+      if (!resolvedUser && window.location.hostname.endsWith('.github.io')) {
+        resolvedUser = window.location.hostname.split('.')[0];
+      }
+
+      if (resolvedUser) {
+        const link = document.createElement('a');
+        link.href = `https://github.com/${encodeURIComponent(resolvedUser)}`;
+        link.target = '_blank';
+        link.rel = 'noopener noreferrer';
+        link.textContent = 'Diana Gallardo';
+        slot.replaceWith(link);
+      }
+    }
+
+    /* ==========================================================================
+       1. DATOS MAESTROS: IDIOMAS, PALETAS ESTACIONALES 2027 Y CONFIGURACIÓN
+       ========================================================================== */
+    const YEAR = 2027;
+
+    const LANGUAGES = {
+      es: {
+        code: 'es',
+        label: 'Español',
+        fileTag: 'Espanol',
+        isJapanese: false,
+        months: [
+          'Enero.', 'Febrero.', 'Marzo.', 'Abril.', 'Mayo.', 'Junio.',
+          'Julio.', 'Agosto.', 'Septiembre.', 'Octubre.', 'Noviembre.', 'Diciembre.'
+        ],
+        monthsShort: ['Ene', 'Feb', 'Mar', 'Abr', 'May', 'Jun', 'Jul', 'Ago', 'Sep', 'Oct', 'Nov', 'Dic'],
+        weekdays: ['LUN', 'MAR', 'MIÉ', 'JUE', 'VIE', 'SÁB', 'DOM'],
+        weekdaysShortLock: ['Dom', 'Lun', 'Mar', 'Mié', 'Jue', 'Vie', 'Sáb'],
+        formatSubtitle: (days, weekends, mm, year) =>
+          `${days} días / ${weekends} fines de semana · mes ${mm} · ${year}`,
+      },
+      en: {
+        code: 'en',
+        label: 'English',
+        fileTag: 'English',
+        isJapanese: false,
+        months: [
+          'January.', 'February.', 'March.', 'April.', 'May.', 'June.',
+          'July.', 'August.', 'September.', 'October.', 'November.', 'December.'
+        ],
+        monthsShort: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'],
+        weekdays: ['MON', 'TUE', 'WED', 'THU', 'FRI', 'SAT', 'SUN'],
+        weekdaysShortLock: ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'],
+        formatSubtitle: (days, weekends, mm, year) =>
+          `${days} days / ${weekends} weekends · month ${mm} · ${year}`,
+      },
+      ca: {
+        code: 'ca',
+        label: 'Català',
+        fileTag: 'Catala',
+        isJapanese: false,
+        months: [
+          'Gener.', 'Febrer.', 'Març.', 'Abril.', 'Maig.', 'Juny.',
+          'Juliol.', 'Agost.', 'Setembre.', 'Octubre.', 'Novembre.', 'Desembre.'
+        ],
+        monthsShort: ['Gen', 'Feb', 'Mar', 'Abr', 'Mai', 'Jun', 'Jul', 'Ago', 'Set', 'Oct', 'Nov', 'Des'],
+        weekdays: ['DL', 'DT', 'DC', 'DJ', 'DV', 'DS', 'DG'],
+        weekdaysShortLock: ['Dg', 'Dl', 'Dt', 'Dc', 'Dj', 'Dv', 'Ds'],
+        formatSubtitle: (days, weekends, mm, year) =>
+          `${days} dies / ${weekends} caps de setmana · mes ${mm} · ${year}`,
+      },
+      de: {
+        code: 'de',
+        label: 'Deutsch',
+        fileTag: 'Deutsch',
+        isJapanese: false,
+        months: [
+          'Januar.', 'Februar.', 'März.', 'April.', 'Mai.', 'Juni.',
+          'Juli.', 'August.', 'September.', 'Oktober.', 'November.', 'Dezember.'
+        ],
+        monthsShort: ['Jan', 'Feb', 'Mär', 'Apr', 'Mai', 'Jun', 'Jul', 'Aug', 'Sep', 'Okt', 'Nov', 'Dez'],
+        weekdays: ['MO', 'DI', 'MI', 'DO', 'FR', 'SA', 'SO'],
+        weekdaysShortLock: ['So', 'Mo', 'Di', 'Mi', 'Do', 'Fr', 'Sa'],
+        formatSubtitle: (days, weekends, mm, year) =>
+          `${days} Tage / ${weekends} Wochenenden · Monat ${mm} · ${year}`,
+      },
+      ja: {
+        code: 'ja',
+        label: '日本語',
+        fileTag: 'Japanese',
+        isJapanese: true,
+        months: ['1月', '2月', '3月', '4月', '5月', '6月', '7月', '8月', '9月', '10月', '11月', '12月'],
+        monthsShort: ['1月', '2月', '3月', '4月', '5月', '6月', '7月', '8月', '9月', '10月', '11月', '12月'],
+        weekdays: ['月', '火', '水', '木', '金', '土', '日'],
+        weekdaysShortLock: ['日', '月', '火', '水', '木', '金', '土'],
+        formatSubtitle: (days, weekends, _mm, year) =>
+          `${days}日間 / 週末${weekends}回 · ${year}年`,
+      },
+    };
+
+    /**
+     * 12 paletas estacionales (Hemisferio norte / España), discretas y coherentes
+     */
+    const PALETTES = [
+      {
+        name: 'Azul hielo y gris frío',
+        season: 'Invierno · Enero',
+        bg: '#23323F', tile: '#1A2631', day: '#E4ECF2', weekday: '#9AB0C1', subtitle: '#A5B9C9', title: '#F2F6F9', accent: '#4C7394'
+      },
+      {
+        name: 'Burgundy y rosa empolvado',
+        season: 'Invierno · Febrero',
+        bg: '#4C1E2C', tile: '#3B1521', day: '#EBD4DA', weekday: '#C297A4', subtitle: '#CCA3AF', title: '#F5E3E8', accent: '#9B4D66'
+      },
+      {
+        name: 'Verde salvia y beige piedra',
+        season: 'Primavera · Marzo',
+        bg: '#3A4A41', tile: '#2E3C34', day: '#E6E2D8', weekday: '#AEBCAF', subtitle: '#B8C5B8', title: '#F3EEE4', accent: '#6F8C7B'
+      },
+      {
+        name: 'Verde pastel salvia y rosa suave',
+        season: 'Primavera · Abril',
+        bg: '#DCE4DC', tile: '#CCD7CD', day: '#2E3A32', weekday: '#8E636A', subtitle: '#8E636A', title: '#354239', accent: '#8E636A'
+      },
+      {
+        name: 'Verde oliva suave y crema',
+        season: 'Primavera · Mayo',
+        bg: '#525943', tile: '#424835', day: '#ECE7DA', weekday: '#C4C1AE', subtitle: '#CDC9B6', title: '#F6F2E8', accent: '#8B9472'
+      },
+      {
+        name: 'Amarillo mantequilla y arena',
+        season: 'Verano · Junio',
+        bg: '#E9E0C9', tile: '#DDD2B7', day: '#3F3629', weekday: '#8A7961', subtitle: '#82715A', title: '#473C2D', accent: '#A68E68'
+      },
+      {
+        name: 'Azul mediterráneo y blanco roto',
+        season: 'Verano · Julio',
+        bg: '#1F445C', tile: '#173549', day: '#E7ECEF', weekday: '#9AB6C7', subtitle: '#A4BFCF', title: '#F5F3EC', accent: '#3F7EA6'
+      },
+      {
+        name: 'Terracota cálida y tierra suave',
+        season: 'Verano · Agosto',
+        bg: '#7B4333', tile: '#663527', day: '#EFE0D6', weekday: '#D2B2A4', subtitle: '#D8BAAC', title: '#F7ECE3', accent: '#B86A54'
+      },
+      {
+        name: 'Verde bosque y marrón suave',
+        season: 'Otoño · Septiembre',
+        bg: '#23372E', tile: '#1A2B23', day: '#E5DDD0', weekday: '#B0A492', subtitle: '#B8AC9A', title: '#F2EAE0', accent: '#4C7362'
+      },
+      {
+        name: 'Naranja quemado y calabaza sobrio',
+        season: 'Otoño · Octubre',
+        bg: '#6D3620', tile: '#582A18', day: '#ECE0D3', weekday: '#CFA890', subtitle: '#D5B19A', title: '#F6ECE1', accent: '#B86542'
+      },
+      {
+        name: 'Chocolate, burgundy y beige tostado',
+        season: 'Otoño · Noviembre',
+        bg: '#362223', tile: '#29191A', day: '#E2D6CA', weekday: '#B39D97', subtitle: '#BBA6A0', title: '#EFE5DA', accent: '#7D5456'
+      },
+      {
+        name: 'Rojo vino, pino sutil y crema',
+        season: 'Invierno · Diciembre',
+        bg: '#621622', tile: '#4B101A', day: '#ECE4DF', weekday: '#C7ABB0', subtitle: '#CEB4B9', title: '#F6F0EB', accent: '#9E2A3B'
+      },
+    ];
+
+    const DEFAULTS = {
+      width: 2160,
+      height: 4820,
+      sideMarginPct: 13.0,
+      calendarYPct: 29.0,
+      bottomYPct: 78.6,
+      serifFont: 'Playfair Display',
+    };
+
+    const state = {
+      monthIndex: 0, // 0 = Enero 2027 ... 11 = Diciembre 2027
+      lang: 'es',
+      showLockscreen: true,
+      simulateZoom: true,
+      ...DEFAULTS,
+    };
+
+    /* ==========================================================================
+       2. CÁLCULO EXACTO DEL CALENDARIO (JAVASCRIPT PURO, LUNES PRIMER DÍA)
+       ========================================================================== */
+    function getMonthCalendarData(year, monthIndex) {
+      const firstDate = new Date(year, monthIndex, 1);
+      const totalDays = new Date(year, monthIndex + 1, 0).getDate();
+      const startCol = (firstDate.getDay() + 6) % 7; // 0 = Lunes ... 6 = Domingo
+      const rows = Math.ceil((startCol + totalDays) / 7);
+
+      let weekends = 0;
+      for (let d = 1; d <= totalDays; d++) {
+        if (new Date(year, monthIndex, d).getDay() === 6 && d + 1 <= totalDays) {
+          weekends++;
+        }
+      }
+
+      return { year, monthIndex, totalDays, startCol, rows, weekends, firstWeekdayJs: firstDate.getDay() };
+    }
+
+    function isLightHex(hex) {
+      const clean = hex.replace('#', '');
+      const r = parseInt(clean.substring(0, 2), 16);
+      const g = parseInt(clean.substring(2, 4), 16);
+      const b = parseInt(clean.substring(4, 6), 16);
+      return (0.299 * r + 0.587 * g + 0.114 * b) / 255 > 0.62;
+    }
+
+    /* ==========================================================================
+       3. MOTOR DE RENDERIZADO CANVAS 2D (VISTA PREVIA Y PNG 4K SIN PÉRDIDA)
+       ========================================================================== */
+    function drawRoundedRect(ctx, x, y, w, h, r) {
+      const radius = Math.min(r, w / 2, h / 2);
+      ctx.beginPath();
+      ctx.moveTo(x + radius, y);
+      ctx.arcTo(x + w, y, x + w, y + h, radius);
+      ctx.arcTo(x + w, y + h, x, y + h, radius);
+      ctx.arcTo(x, y + h, x, y, radius);
+      ctx.arcTo(x, y, x + w, y, radius);
+      ctx.closePath();
+    }
+
+    function drawTrackedText(ctx, text, centerX, y, trackingPx) {
+      const chars = Array.from(text);
+      if (chars.length === 0) return;
+
+      let totalWidth = 0;
+      const widths = chars.map((ch) => {
+        const w = ctx.measureText(ch).width;
+        totalWidth += w;
+        return w;
+      });
+      totalWidth += trackingPx * (chars.length - 1);
+
+      let cursorX = centerX - totalWidth / 2;
+      const prevAlign = ctx.textAlign;
+      ctx.textAlign = 'left';
+
+      for (let i = 0; i < chars.length; i++) {
+        ctx.fillText(chars[i], cursorX, y);
+        cursorX += widths[i] + trackingPx;
+      }
+
+      ctx.textAlign = prevAlign;
+    }
+
+    function getLatinSerifConfig(fontName) {
+      switch (fontName) {
+        case 'Cormorant Garamond':
+          return { family: '"Cormorant Garamond", Georgia, serif', scaleX: 0.96, weight: 500, sizeFactor: 0.16 };
+        case 'Bodoni Moda':
+          return { family: '"Bodoni Moda", Georgia, serif', scaleX: 0.93, weight: 400, sizeFactor: 0.144 };
+        case 'Playfair Display':
+        default:
+          return { family: '"Playfair Display", Georgia, "Times New Roman", serif', scaleX: 0.94, weight: 400, sizeFactor: 0.148 };
+      }
+    }
+
+    function drawWallpaper(ctx, W, H, monthIndex, langCode, cfg) {
+      const palette = PALETTES[monthIndex];
+      const lang = LANGUAGES[langCode];
+      const cal = getMonthCalendarData(YEAR, monthIndex);
+
+      ctx.imageSmoothingEnabled = true;
+      ctx.imageSmoothingQuality = 'high';
+
+      // 1. Fondo mate sólido a sangre
+      ctx.fillStyle = palette.bg;
+      ctx.fillRect(0, 0, W, H);
+
+      // 2. Geometría de cuadrícula con márgenes laterales de seguridad (13% por defecto)
+      const marginX = W * (cfg.sideMarginPct / 100);
+      const gridWidth = W - marginX * 2;
+      let cellSize = gridWidth / 7.84;
+      let gap = cellSize * 0.14;
+
+      const weekdayY = H * (cfg.calendarYPct / 100);
+      const gridStartY = weekdayY + H * 0.024;
+
+      // Adaptación automática para meses de 6 filas (Mayo y Agosto 2027)
+      const maxGridBottomY = H * 0.655;
+      const currentGridHeight = cal.rows * cellSize + (cal.rows - 1) * gap;
+      if (gridStartY + currentGridHeight > maxGridBottomY) {
+        const scaleFactor = (maxGridBottomY - gridStartY) / currentGridHeight;
+        cellSize = cellSize * scaleFactor;
+        gap = cellSize * 0.14;
+      }
+
+      const effectiveGridWidth = 7 * cellSize + 6 * gap;
+      const startX = (W - effectiveGridWidth) / 2;
+      const cornerRadius = cellSize * 0.18;
+
+      // 3. Cabecera de días de la semana (lunes primero)
+      const sansFont = lang.isJapanese
+        ? '"Noto Sans JP", "Inter", system-ui, sans-serif'
+        : '"Inter", system-ui, -apple-system, sans-serif';
+
+      const weekdayFontSize = Math.max(9, Math.round(cellSize * (lang.isJapanese ? 0.22 : 0.195)));
+      ctx.font = `600 ${weekdayFontSize}px ${sansFont}`;
+      ctx.fillStyle = palette.weekday;
+      ctx.textBaseline = 'alphabetic';
+
+      for (let col = 0; col < 7; col++) {
+        const colCenterX = startX + col * (cellSize + gap) + cellSize / 2;
+        drawTrackedText(ctx, lang.weekdays[col], colCenterX, weekdayY, lang.isJapanese ? 0 : weekdayFontSize * 0.06);
+      }
+
+      // 4. Casillas cuadradas 1:1 y días de dos dígitos (01..31)
+      const dayFontSize = Math.max(11, Math.round(cellSize * 0.395));
+
+      for (let day = 1; day <= cal.totalDays; day++) {
+        const idx = cal.startCol + (day - 1);
+        const row = Math.floor(idx / 7);
+        const col = idx % 7;
+
+        const x = startX + col * (cellSize + gap);
+        const y = gridStartY + row * (cellSize + gap);
+
+        drawRoundedRect(ctx, x, y, cellSize, cellSize, cornerRadius);
+        ctx.fillStyle = palette.tile;
+        ctx.fill();
+
+        const label = String(day).padStart(2, '0');
+        ctx.font = `500 ${dayFontSize}px "Inter", system-ui, -apple-system, sans-serif`;
+        ctx.fillStyle = palette.day;
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        ctx.fillText(label, x + cellSize / 2, y + cellSize / 2 + dayFontSize * 0.03);
+      }
+
+      // 5. Bloque tipográfico inferior (subtítulo arriba en ~78.6%, mes debajo en ~85.4%)
+      const mm = String(monthIndex + 1).padStart(2, '0');
+      const subtitleText = lang.formatSubtitle(cal.totalDays, cal.weekends, mm, YEAR);
+      const subtitleY = H * (cfg.bottomYPct / 100);
+      const subtitleFontSize = Math.max(9, Math.round(W * 0.0232));
+
+      ctx.font = `500 ${subtitleFontSize}px ${sansFont}`;
+      ctx.fillStyle = palette.subtitle;
+      ctx.textBaseline = 'alphabetic';
+      drawTrackedText(
+        ctx,
+        subtitleText,
+        W / 2,
+        subtitleY,
+        lang.isJapanese ? subtitleFontSize * 0.04 : subtitleFontSize * 0.016
+      );
+
+      const monthTitle = lang.months[monthIndex];
+      const titleBaselineY = H * ((cfg.bottomYPct + 6.8) / 100);
+      const maxTitleWidth = W * 0.68;
+
+      const latinCfg = getLatinSerifConfig(cfg.serifFont);
+      const titleScaleX = lang.isJapanese ? 1.0 : latinCfg.scaleX;
+      const titleWeight = lang.isJapanese ? 400 : latinCfg.weight;
+      const titleFontFamily = lang.isJapanese
+        ? '"Noto Serif JP", "Hiragino Mincho ProN", Georgia, serif'
+        : latinCfg.family;
+      let titleFontSize = Math.round(W * (lang.isJapanese ? 0.138 : latinCfg.sizeFactor));
+
+      ctx.font = `${titleWeight} ${titleFontSize}px ${titleFontFamily}`;
+      const measuredVisualWidth = ctx.measureText(monthTitle).width * titleScaleX;
+      if (measuredVisualWidth > maxTitleWidth) {
+        titleFontSize = Math.floor(titleFontSize * (maxTitleWidth / measuredVisualWidth));
+      }
+
+      ctx.save();
+      ctx.translate(W / 2, titleBaselineY);
+      ctx.scale(titleScaleX, 1);
+      ctx.font = `${titleWeight} ${titleFontSize}px ${titleFontFamily}`;
+      ctx.fillStyle = palette.title;
+      ctx.textBaseline = 'alphabetic';
+      drawTrackedText(
+        ctx,
+        monthTitle,
+        0,
+        0,
+        lang.isJapanese ? titleFontSize * 0.03 : titleFontSize * -0.012
+      );
+      ctx.restore();
+    }
+
+    /* ==========================================================================
+       4. GENERADOR ZIP NATIVO EN JAVASCRIPT PURO (STORE + CRC32 + UTF-8)
+       ========================================================================== */
+    const CRC32_TABLE = (() => {
+      const table = new Uint32Array(256);
+      for (let i = 0; i < 256; i++) {
+        let c = i;
+        for (let k = 0; k < 8; k++) {
+          c = (c & 1) ? (0xedb88320 ^ (c >>> 1)) : (c >>> 1);
+        }
+        table[i] = c >>> 0;
+      }
+      return table;
+    })();
+
+    function crc32(bytes) {
+      let crc = 0xffffffff;
+      for (let i = 0; i < bytes.length; i++) {
+        crc = CRC32_TABLE[(crc ^ bytes[i]) & 0xff] ^ (crc >>> 8);
+      }
+      return (crc ^ 0xffffffff) >>> 0;
+    }
+
+    function createZipBlob(files) {
+      const encoder = new TextEncoder();
+      const localParts = [];
+      const centralParts = [];
+      let offset = 0;
+
+      for (const file of files) {
+        const nameBytes = encoder.encode(file.name);
+        const data = file.data;
+        const crc = crc32(data);
+        const size = data.length;
+
+        const localHeader = new ArrayBuffer(30);
+        const lv = new DataView(localHeader);
+        lv.setUint32(0, 0x04034b50, true);
+        lv.setUint16(4, 20, true);
+        lv.setUint16(6, 0x0800, true);
+        lv.setUint16(8, 0, true);
+        lv.setUint16(10, 0, true);
+        lv.setUint16(12, 0x5421, true);
+        lv.setUint32(14, crc, true);
+        lv.setUint32(18, size, true);
+        lv.setUint32(22, size, true);
+        lv.setUint16(26, nameBytes.length, true);
+        lv.setUint16(28, 0, true);
+
+        localParts.push(new Uint8Array(localHeader), nameBytes, data);
+
+        const centralHeader = new ArrayBuffer(46);
+        const cv = new DataView(centralHeader);
+        cv.setUint32(0, 0x02014b50, true);
+        cv.setUint16(4, 20, true);
+        cv.setUint16(6, 20, true);
+        cv.setUint16(8, 0x0800, true);
+        cv.setUint16(10, 0, true);
+        cv.setUint16(12, 0, true);
+        cv.setUint16(14, 0x5421, true);
+        cv.setUint32(16, crc, true);
+        cv.setUint32(20, size, true);
+        cv.setUint32(24, size, true);
+        cv.setUint16(28, nameBytes.length, true);
+        cv.setUint16(30, 0, true);
+        cv.setUint16(32, 0, true);
+        cv.setUint16(34, 0, true);
+        cv.setUint16(36, 0, true);
+        cv.setUint32(38, 0, true);
+        cv.setUint32(42, offset, true);
+
+        centralParts.push(new Uint8Array(centralHeader), nameBytes);
+        offset += 30 + nameBytes.length + size;
+      }
+
+      const centralSize = centralParts.reduce((acc, arr) => acc + arr.length, 0);
+
+      const eocd = new ArrayBuffer(22);
+      const ev = new DataView(eocd);
+      ev.setUint32(0, 0x06054b50, true);
+      ev.setUint16(4, 0, true);
+      ev.setUint16(6, 0, true);
+      ev.setUint16(8, files.length, true);
+      ev.setUint16(10, files.length, true);
+      ev.setUint32(12, centralSize, true);
+      ev.setUint32(16, offset, true);
+      ev.setUint16(20, 0, true);
+
+      return new Blob([...localParts, ...centralParts, new Uint8Array(eocd)], {
+        type: 'application/zip',
+      });
+    }
+
+    /* ==========================================================================
+       5. EXPORTACIÓN PNG Y NOMBRES DE ARCHIVO
+       ========================================================================== */
+    function buildFilename(monthIndex, langCode) {
+      const lang = LANGUAGES[langCode];
+      const mm = String(monthIndex + 1).padStart(2, '0');
+      const rawMonth = lang.months[monthIndex].replace(/\.$/, '');
+      return `${YEAR}-${mm}-${rawMonth}-${lang.fileTag}.png`;
+    }
+
+    function dataURLToBlob(dataUrl) {
+      const parts = dataUrl.split(',');
+      const mime = parts[0].match(/:(.*?);/)[1];
+      const binary = atob(parts[1]);
+      const bytes = new Uint8Array(binary.length);
+      for (let i = 0; i < binary.length; i++) {
+        bytes[i] = binary.charCodeAt(i);
+      }
+      return new Blob([bytes], { type: mime });
+    }
+
+    async function renderMonthToPNGBlob(monthIndex, langCode) {
+      const offscreen = document.createElement('canvas');
+      offscreen.width = state.width;
+      offscreen.height = state.height;
+
+      const ctx = offscreen.getContext('2d', { alpha: false });
+      if (!ctx) throw new Error('No se pudo inicializar Canvas 2D.');
+
+      drawWallpaper(ctx, state.width, state.height, monthIndex, langCode, state);
+
+      let blob = null;
+      if (typeof offscreen.toBlob === 'function') {
+        blob = await new Promise((resolve) => {
+          try {
+            offscreen.toBlob((res) => resolve(res || null), 'image/png');
+          } catch (_) {
+            resolve(null);
+          }
+        });
+      }
+
+      if (!blob) {
+        blob = dataURLToBlob(offscreen.toDataURL('image/png'));
+      }
+
+      offscreen.width = 0;
+      offscreen.height = 0;
+      return blob;
+    }
+
+    function triggerDownload(blob, filename) {
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = filename;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      setTimeout(() => URL.revokeObjectURL(url), 15000);
+    }
+
+    function formatFileSize(bytes) {
+      if (!bytes) return '';
+      if (bytes >= 1024 * 1024) {
+        return (bytes / (1024 * 1024)).toFixed(2).replace('.', ',') + ' MB';
+      }
+      return Math.round(bytes / 1024) + ' kB';
+    }
+
+    /* ==========================================================================
+       6. INTERFAZ DE USUARIO Y SINCRONIZACIÓN EN TIEMPO REAL
+       ========================================================================== */
+    const previewCanvas = document.getElementById('previewCanvas');
+    const lockscreenOverlay = document.getElementById('lockscreenOverlay');
+    const lsDateLabel = document.getElementById('lsDateLabel');
+    const metaResolution = document.getElementById('metaResolution');
+    const metaRows = document.getElementById('metaRows');
+    const lockscreenToggle = document.getElementById('lockscreenToggle');
+    const zoomToggle = document.getElementById('zoomToggle');
+    const monthsGrid = document.getElementById('monthsGrid');
+    const langPills = document.getElementById('langPills');
+    const prevMonthBtn = document.getElementById('prevMonthBtn');
+    const nextMonthBtn = document.getElementById('nextMonthBtn');
+    const paletteName = document.getElementById('paletteName');
+    const paletteSeason = document.getElementById('paletteSeason');
+    const paletteSwatches = document.getElementById('paletteSwatches');
+    const downloadSingleBtn = document.getElementById('downloadSingleBtn');
+    const downloadSingleText = document.getElementById('downloadSingleText');
+    const downloadZipBtn = document.getElementById('downloadZipBtn');
+    const shareBtn = document.getElementById('shareBtn');
+    const zipProgressWrap = document.getElementById('zipProgressWrap');
+    const zipProgressLabel = document.getElementById('zipProgressLabel');
+    const zipProgressPct = document.getElementById('zipProgressPct');
+    const zipProgressFill = document.getElementById('zipProgressFill');
+    const mobileFallbackBox = document.getElementById('mobileFallbackBox');
+    const fallbackMeta = document.getElementById('fallbackMeta');
+    const fallbackImage = document.getElementById('fallbackImage');
+    const resolutionSelect = document.getElementById('resolutionSelect');
+    const serifFontSelect = document.getElementById('serifFontSelect');
+    const marginSlider = document.getElementById('marginSlider');
+    const marginValue = document.getElementById('marginValue');
+    const calendarYSlider = document.getElementById('calendarYSlider');
+    const calendarYValue = document.getElementById('calendarYValue');
+    const bottomYSlider = document.getElementById('bottomYSlider');
+    const bottomYValue = document.getElementById('bottomYValue');
+    const resetSettingsBtn = document.getElementById('resetSettingsBtn');
+    const toastEl = document.getElementById('toast');
+
+    let lastSingleBlob = null;
+    let lastSingleFilename = '';
+    let lastFallbackUrl = null;
+    let toastTimer = null;
+
+    function showToast(msg) {
+      toastEl.textContent = msg;
+      toastEl.classList.add('is-visible');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => toastEl.classList.remove('is-visible'), 2800);
+    }
+
+    function buildMonthButtons() {
+      const lang = LANGUAGES[state.lang];
+      monthsGrid.innerHTML = '';
+
+      for (let i = 0; i < 12; i++) {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'month-btn' + (i === state.monthIndex ? ' is-active' : '');
+        btn.dataset.month = String(i);
+
+        const mm = String(i + 1).padStart(2, '0');
+        btn.innerHTML = `
+          <span class="month-btn-top">
+            <span>${mm}</span>
+            <span class="month-swatch-dot" style="background:${PALETTES[i].bg}"></span>
+          </span>
+          <span class="month-btn-name">${lang.monthsShort[i]}</span>
+        `;
+
+        btn.addEventListener('click', () => {
+          state.monthIndex = i;
+          syncUI();
+        });
+
+        monthsGrid.appendChild(btn);
+      }
+    }
+
+    function buildLangPills() {
+      langPills.innerHTML = '';
+      Object.values(LANGUAGES).forEach((lang) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'lang-pill' + (lang.code === state.lang ? ' is-active' : '');
+        btn.textContent = lang.label;
+        btn.addEventListener('click', () => {
+          state.lang = lang.code;
+          buildLangPills();
+          buildMonthButtons();
+          syncUI();
+        });
+        langPills.appendChild(btn);
+      });
+    }
+
+    function updatePaletteCard() {
+      const p = PALETTES[state.monthIndex];
+      paletteName.textContent = p.name;
+      paletteSeason.textContent = p.season;
+
+      document.documentElement.style.setProperty('--accent', p.accent);
+      document.documentElement.style.setProperty('--accent-soft', p.bg);
+
+      const swatches = [
+        { label: 'Fondo', hex: p.bg },
+        { label: 'Casilla', hex: p.tile },
+        { label: 'Texto', hex: p.title },
+        { label: 'Secundario', hex: p.weekday },
+      ];
+
+      paletteSwatches.innerHTML = swatches
+        .map(
+          (s) => `
+          <div class="swatch-item" title="${s.label}: ${s.hex}">
+            <span class="swatch-circle" style="background:${s.hex}"></span>
+            <span class="swatch-hex">${s.hex}</span>
+          </div>`
+        )
+        .join('');
+    }
+
+    function renderPreview() {
+      const previewW = 540;
+      const previewH = Math.round(previewW * (state.height / state.width));
+      if (previewCanvas.width !== previewW || previewCanvas.height !== previewH) {
+        previewCanvas.width = previewW;
+        previewCanvas.height = previewH;
+      }
+
+      const ctx = previewCanvas.getContext('2d', { alpha: false });
+      if (!ctx) return;
+      drawWallpaper(ctx, previewW, previewH, state.monthIndex, state.lang, state);
+    }
+
+    function syncUI() {
+      const cal = getMonthCalendarData(YEAR, state.monthIndex);
+      const lang = LANGUAGES[state.lang];
+      const palette = PALETTES[state.monthIndex];
+
+      monthsGrid.querySelectorAll('.month-btn').forEach((btn) => {
+        btn.classList.toggle('is-active', Number(btn.dataset.month) === state.monthIndex);
+      });
+
+      updatePaletteCard();
+
+      lockscreenOverlay.classList.toggle('is-dark-ink', isLightHex(palette.bg));
+      lockscreenOverlay.classList.toggle('is-hidden', !state.showLockscreen);
+      previewCanvas.classList.toggle('zoom-pixel', state.simulateZoom);
+
+      const dayName = lang.weekdaysShortLock[cal.firstWeekdayJs];
+      const monthShort = lang.monthsShort[state.monthIndex].toLowerCase();
+      lsDateLabel.textContent = lang.isJapanese
+        ? `${state.monthIndex + 1}月1日 (${dayName})`
+        : `${dayName}, 1 ${monthShort}`;
+
+      const resTag = state.width >= 2160 ? '4K' : 'Nativa';
+      metaResolution.textContent = `${state.width} × ${state.height} px`;
+      metaRows.textContent = `${cal.rows} filas · ${cal.totalDays} días`;
+      downloadSingleText.textContent = `Descargar PNG ${resTag} (${lang.months[state.monthIndex].replace(/\.$/, '')})`;
+
+      renderPreview();
+    }
+
+    /* ==========================================================================
+       7. MANEJADORES DE DESCARGA (PNG INDIVIDUAL + ZIP 12 MESES)
+       ========================================================================== */
+    async function handleDownloadSingle() {
+      downloadSingleBtn.disabled = true;
+      const prevText = downloadSingleText.textContent;
+      downloadSingleText.textContent = 'Generando PNG...';
+
+      try {
+        await new Promise((r) => setTimeout(r, 30));
+        const blob = await renderMonthToPNGBlob(state.monthIndex, state.lang);
+        const filename = buildFilename(state.monthIndex, state.lang);
+
+        lastSingleBlob = blob;
+        lastSingleFilename = filename;
+
+        triggerDownload(blob, filename);
+
+        if (lastFallbackUrl) URL.revokeObjectURL(lastFallbackUrl);
+        lastFallbackUrl = URL.createObjectURL(blob);
+        fallbackImage.src = lastFallbackUrl;
+        fallbackMeta.textContent = `${filename} · ${state.width} × ${state.height} px (${formatFileSize(blob.size)})`;
+        mobileFallbackBox.classList.remove('hidden');
+
+        try {
+          if (navigator.share && navigator.canShare && typeof File !== 'undefined') {
+            const testFile = new File([blob], filename, { type: 'image/png' });
+            if (navigator.canShare({ files: [testFile] })) {
+              shareBtn.classList.remove('hidden');
+            }
+          }
+        } catch (_) {}
+
+        showToast(`Descargado: ${filename}`);
+      } catch (err) {
+        console.error(err);
+        showToast('Error al generar el PNG. Prueba con resolución Nativa.');
+      } finally {
+        downloadSingleBtn.disabled = false;
+        downloadSingleText.textContent = prevText;
+      }
+    }
+
+    async function handleDownloadZip() {
+      downloadZipBtn.disabled = true;
+      downloadSingleBtn.disabled = true;
+      zipProgressWrap.classList.remove('hidden');
+      zipProgressFill.style.width = '0%';
+
+      try {
+        const files = [];
+        for (let m = 0; m < 12; m++) {
+          const pct = Math.round(((m + 1) / 12) * 100);
+          zipProgressLabel.textContent = `Generando ${m + 1} / 12...`;
+          zipProgressPct.textContent = `${pct}%`;
+          zipProgressFill.style.width = `${pct}%`;
+
+          await new Promise((r) => setTimeout(r, 35));
+
+          const blob = await renderMonthToPNGBlob(m, state.lang);
+          const buffer = await blob.arrayBuffer();
+          files.push({
+            name: buildFilename(m, state.lang),
+            data: new Uint8Array(buffer),
+          });
+        }
+
+        zipProgressLabel.textContent = 'Empaquetando archivo .ZIP...';
+        await new Promise((r) => setTimeout(r, 30));
+
+        const zipBlob = createZipBlob(files);
+        const zipName = `shibui-calendar-${YEAR}-${LANGUAGES[state.lang].fileTag}.zip`;
+        triggerDownload(zipBlob, zipName);
+        showToast(`ZIP listo (${formatFileSize(zipBlob.size)}): 12 meses de ${YEAR}`);
+      } catch (err) {
+        console.error(err);
+        showToast('Error al generar el ZIP. Prueba en resolución Nativa.');
+      } finally {
+        downloadZipBtn.disabled = false;
+        downloadSingleBtn.disabled = false;
+        setTimeout(() => zipProgressWrap.classList.add('hidden'), 1800);
+      }
+    }
+
+    async function handleShare() {
+      if (!lastSingleBlob) return;
+      try {
+        const file = new File([lastSingleBlob], lastSingleFilename, { type: 'image/png' });
+        await navigator.share({ title: lastSingleFilename, files: [file] });
+      } catch (err) {
+        if (err && err.name !== 'AbortError') {
+          showToast('No se pudo abrir el menú de compartir.');
+        }
+      }
+    }
+
+    /* ==========================================================================
+       8. EVENTOS Y ARRANQUE NO BLOQUEANTE
+       ========================================================================== */
+    prevMonthBtn.addEventListener('click', () => {
+      state.monthIndex = (state.monthIndex + 11) % 12;
+      syncUI();
+    });
+
+    nextMonthBtn.addEventListener('click', () => {
+      state.monthIndex = (state.monthIndex + 1) % 12;
+      syncUI();
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (e.target.tagName === 'INPUT' || e.target.tagName === 'SELECT') return;
+      if (e.key === 'ArrowLeft') {
+        state.monthIndex = (state.monthIndex + 11) % 12;
+        syncUI();
+      } else if (e.key === 'ArrowRight') {
+        state.monthIndex = (state.monthIndex + 1) % 12;
+        syncUI();
+      }
+    });
+
+    lockscreenToggle.addEventListener('click', () => {
+      state.showLockscreen = !state.showLockscreen;
+      lockscreenToggle.setAttribute('aria-checked', String(state.showLockscreen));
+      syncUI();
+    });
+
+    zoomToggle.addEventListener('click', () => {
+      state.simulateZoom = !state.simulateZoom;
+      zoomToggle.setAttribute('aria-checked', String(state.simulateZoom));
+      syncUI();
+    });
+
+    downloadSingleBtn.addEventListener('click', handleDownloadSingle);
+    downloadZipBtn.addEventListener('click', handleDownloadZip);
+    shareBtn.addEventListener('click', handleShare);
+
+    resolutionSelect.addEventListener('change', (e) => {
+      const [w, h] = e.target.value.split('x').map(Number);
+      state.width = w;
+      state.height = h;
+      syncUI();
+    });
+
+    serifFontSelect.addEventListener('change', (e) => {
+      state.serifFont = e.target.value;
+      renderPreview();
+    });
+
+    marginSlider.addEventListener('input', (e) => {
+      state.sideMarginPct = parseFloat(e.target.value);
+      marginValue.textContent = `${state.sideMarginPct.toFixed(1)}%`;
+      renderPreview();
+    });
+
+    calendarYSlider.addEventListener('input', (e) => {
+      state.calendarYPct = parseFloat(e.target.value);
+      calendarYValue.textContent = `${state.calendarYPct.toFixed(1)}%`;
+      renderPreview();
+    });
+
+    bottomYSlider.addEventListener('input', (e) => {
+      state.bottomYPct = parseFloat(e.target.value);
+      bottomYValue.textContent = `${state.bottomYPct.toFixed(1)}%`;
+      renderPreview();
+    });
+
+    resetSettingsBtn.addEventListener('click', () => {
+      Object.assign(state, DEFAULTS);
+      resolutionSelect.value = `${DEFAULTS.width}x${DEFAULTS.height}`;
+      serifFontSelect.value = DEFAULTS.serifFont;
+      marginSlider.value = String(DEFAULTS.sideMarginPct);
+      marginValue.textContent = `${DEFAULTS.sideMarginPct.toFixed(1)}%`;
+      calendarYSlider.value = String(DEFAULTS.calendarYPct);
+      calendarYValue.textContent = `${DEFAULTS.calendarYPct.toFixed(1)}%`;
+      bottomYSlider.value = String(DEFAULTS.bottomYPct);
+      bottomYValue.textContent = `${DEFAULTS.bottomYPct.toFixed(1)}%`;
+      syncUI();
+      showToast('Calibración Pixel 11 Pro restablecida');
+    });
+
+    async function waitForFontsSilently() {
+      if (!document.fonts || !document.fonts.ready) return;
+      try {
+        await Promise.race([
+          document.fonts.ready,
+          new Promise((resolve) => setTimeout(resolve, 2500)),
+        ]);
+        renderPreview();
+      } catch (_) {}
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      initAuthorAttribution();
+      buildLangPills();
+      buildMonthButtons();
+      syncUI();
+      waitForFontsSilently();
+    });
+  </script>
+</body>
+</html>
