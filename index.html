@@ -171,7 +171,7 @@
       gap: 6px;
       text-align: center;
       align-items: center;
-      padding-top: 48px; /* reserva la esquina del botón de tema en móvil */
+      padding-top: 8px; /* alinea el título con el botón de tema en móvil */
     }
 
     /* Botón sol / luna: muestra el tema al que se cambiará */
@@ -209,6 +209,7 @@
       display: inline-flex;
       align-items: center;
       gap: 8px;
+      margin-top: 8px;
       padding: 6px 13px;
       border-radius: 999px;
       background: var(--bg-surface);
@@ -233,6 +234,12 @@
       font-weight: 600;
       letter-spacing: -0.02em;
       color: var(--text-strong);
+    }
+
+    .title-kanji {
+      margin-right: 0.36em;
+      font-family: "Noto Serif JP", "Hiragino Mincho ProN", serif;
+      font-weight: 500;
     }
 
     .studio-subtitle {
@@ -1033,14 +1040,14 @@
           <path d="M20.5 14.2A8.5 8.5 0 0 1 9.8 3.5a8.5 8.5 0 1 0 10.7 10.7z" />
         </svg>
       </button>
+      <h1 class="studio-title"><span class="title-kanji" lang="ja" aria-hidden="true">渋</span>Shibui Calendar</h1>
+      <p class="studio-subtitle" data-i18n="subtitle">
+        Minimalist 2027 wallpapers inspired by the Japanese aesthetic of shibui: quiet, serene, understated beauty.
+      </p>
       <div class="badge-pill">
         <span class="badge-dot" id="headerAccentDot"></span>
         <span data-i18n="badge">Shibui (渋い) · 2027 Collection · 4K PNG for Pixel 11 Pro</span>
       </div>
-      <h1 class="studio-title">Shibui Calendar</h1>
-      <p class="studio-subtitle" data-i18n="subtitle">
-        Minimalist 2027 wallpapers inspired by the Japanese aesthetic of shibui: quiet, serene, understated beauty.
-      </p>
     </header>
 
     <div class="studio-grid">
@@ -1090,7 +1097,13 @@
 
       <!-- COLUMNA DERECHA: CONTROLES DE PERSONALIZACIÓN Y DESCARGA -->
       <section class="controls-column" data-i18n-aria-label="controlsRegion" aria-label="Customization and download">
-        <!-- 1. Selector de mes (cuadrícula + Anterior/Siguiente) -->
+        <!-- 1. Selector de idioma -->
+        <div class="panel-card">
+          <h2 class="panel-label" data-i18n="languageHeading">Language</h2>
+          <div class="lang-pills" id="langPills"></div>
+        </div>
+
+        <!-- 2. Selector de mes (cuadrícula + Anterior/Siguiente) -->
         <div class="panel-card">
           <div class="panel-heading-row">
             <h2 class="panel-label" data-i18n="monthHeading">Month of 2027</h2>
@@ -1110,18 +1123,12 @@
           <div class="months-grid" id="monthsGrid"></div>
         </div>
 
-        <!-- 2. Selector de idioma -->
-        <div class="panel-card">
-          <h2 class="panel-label" data-i18n="languageHeading">Language</h2>
-          <div class="lang-pills" id="langPills"></div>
-        </div>
-
         <!-- 3. Paleta estacional del mes activo -->
         <div class="panel-card">
           <h2 class="panel-label" data-i18n="paletteHeading">Seasonal palette</h2>
           <div class="palette-row">
             <div class="palette-info">
-              <span class="palette-name" id="paletteName">Ice blue and cool gray</span>
+              <span class="palette-name" id="paletteName">Winter blue and ice</span>
               <span class="palette-season" id="paletteSeason">Winter · January</span>
             </div>
             <div class="swatches-group" id="paletteSwatches"></div>
@@ -1395,16 +1402,16 @@
         swatches: ['Background', 'Tile', 'Text', 'Secondary'],
         seasons: ['Winter', 'Spring', 'Summer', 'Autumn'],
         palettes: [
-          'Ice blue and cool gray',
+          'Winter blue and ice',
           'Burgundy and dusty rose',
           'Sage green and stone beige',
-          'Pastel sage and soft pink',
+          'Jade green and blossom pink',
           'Soft olive and cream',
-          'Butter yellow and sand',
+          'Golden honey and butter',
           'Mediterranean blue and off-white',
           'Warm terracotta and soft earth',
           'Forest green and soft brown',
-          'Burnt orange and muted pumpkin',
+          'Burnt orange and pumpkin',
           'Chocolate, burgundy and toasted beige',
           'Wine red, subtle pine and cream',
         ],
@@ -1456,16 +1463,16 @@
         swatches: ['Fondo', 'Casilla', 'Texto', 'Secundario'],
         seasons: ['Invierno', 'Primavera', 'Verano', 'Otoño'],
         palettes: [
-          'Azul hielo y gris frío',
+          'Azul invierno y hielo',
           'Burgundy y rosa empolvado',
           'Verde salvia y beige piedra',
-          'Verde pastel salvia y rosa suave',
+          'Verde jade y rosa flor',
           'Verde oliva suave y crema',
-          'Amarillo mantequilla y arena',
+          'Miel dorada y mantequilla',
           'Azul mediterráneo y blanco roto',
           'Terracota cálida y tierra suave',
           'Verde bosque y marrón suave',
-          'Naranja quemado y calabaza sobrio',
+          'Naranja quemado y calabaza',
           'Chocolate, burgundy y beige tostado',
           'Rojo vino, pino sutil y crema',
         ],
@@ -1517,16 +1524,16 @@
         swatches: ['Fons', 'Casella', 'Text', 'Secundari'],
         seasons: ['Hivern', 'Primavera', 'Estiu', 'Tardor'],
         palettes: [
-          'Blau gel i gris fred',
+          'Blau hivern i gel',
           'Borgonya i rosa empolsat',
           'Verd sàlvia i beix pedra',
-          'Verd pastel sàlvia i rosa suau',
+          'Verd jade i rosa flor',
           'Verd oliva suau i crema',
-          'Groc mantega i sorra',
+          'Mel daurada i mantega',
           'Blau mediterrani i blanc trencat',
           'Terracota càlida i terra suau',
           'Verd bosc i marró suau',
-          'Taronja cremat i carbassa sobri',
+          'Taronja cremat i carbassa',
           'Xocolata, borgonya i beix torrat',
           'Vermell vi, pi subtil i crema',
         ],
@@ -1578,16 +1585,16 @@
         swatches: ['Hintergrund', 'Kachel', 'Text', 'Sekundär'],
         seasons: ['Winter', 'Frühling', 'Sommer', 'Herbst'],
         palettes: [
-          'Eisblau und kühles Grau',
+          'Winterblau und Eis',
           'Burgunder und Altrosa',
           'Salbeigrün und Steinbeige',
-          'Pastellsalbei und zartes Rosa',
+          'Jadegrün und Blütenrosa',
           'Sanftes Olivgrün und Creme',
-          'Buttergelb und Sand',
+          'Goldener Honig und Butter',
           'Mittelmeerblau und Cremeweiß',
           'Warmes Terrakotta und sanfte Erde',
           'Waldgrün und sanftes Braun',
-          'Gebranntes Orange und gedämpfter Kürbis',
+          'Gebranntes Orange und Kürbis',
           'Schokolade, Burgunder und Röstbeige',
           'Weinrot, dezente Kiefer und Creme',
         ],
@@ -1639,16 +1646,16 @@
         swatches: ['背景', 'マス', '文字', '補助'],
         seasons: ['冬', '春', '夏', '秋'],
         palettes: [
-          '氷の青と冷たい灰色',
+          '冬の青と氷色',
           'バーガンディとくすみローズ',
           'セージグリーンとストーンベージュ',
-          '淡いセージとやわらかなピンク',
+          '翡翠色と桜色',
           'やわらかなオリーブとクリーム',
-          'バターイエローと砂色',
+          '黄金色のはちみつとバター色',
           '地中海ブルーとオフホワイト',
           '温かなテラコッタとやわらかな土色',
           'フォレストグリーンとやわらかな茶色',
-          '焦がしオレンジと落ち着いたかぼちゃ色',
+          '焦がしオレンジとかぼちゃ色',
           'チョコレート、バーガンディ、トーストベージュ',
           'ワインレッド、ほのかな松葉色、クリーム',
         ],
@@ -1661,45 +1668,45 @@
     };
 
     /**
-     * 12 paletas estacionales (Hemisferio norte / España), discretas y coherentes.
+     * 12 paletas estacionales (Hemisferio norte / España): vivas sin llegar a neón y siempre de fondo oscuro.
      * Sus nombres traducidos están en UI_STRINGS[idioma].palettes
      */
     const PALETTES = [
       {
-        bg: '#23323F', tile: '#1A2631', day: '#E4ECF2', weekday: '#9AB0C1', subtitle: '#A5B9C9', title: '#F2F6F9', accent: '#4C7394'
+        bg: '#2F5F96', tile: '#234A78', day: '#E8F1FA', weekday: '#C2D9EF', subtitle: '#C8DDF1', title: '#F4F9FD', accent: '#5B9BD9'
       },
       {
-        bg: '#4C1E2C', tile: '#3B1521', day: '#EBD4DA', weekday: '#C297A4', subtitle: '#CCA3AF', title: '#F5E3E8', accent: '#9B4D66'
+        bg: '#8F2A58', tile: '#701E44', day: '#FBE3EC', weekday: '#F0B9CE', subtitle: '#F2C1D3', title: '#FDF0F5', accent: '#D95C8F'
       },
       {
-        bg: '#3A4A41', tile: '#2E3C34', day: '#E6E2D8', weekday: '#AEBCAF', subtitle: '#B8C5B8', title: '#F3EEE4', accent: '#6F8C7B'
+        bg: '#2F7048', tile: '#235638', day: '#EEF3E4', weekday: '#D4E6CE', subtitle: '#DBEAD5', title: '#F7F8EC', accent: '#7FB886'
       },
       {
-        bg: '#DCE4DC', tile: '#CCD7CD', day: '#2E3A32', weekday: '#8E636A', subtitle: '#8E636A', title: '#354239', accent: '#8E636A'
+        bg: '#18746A', tile: '#115A52', day: '#E6F5F0', weekday: '#FCE0E7', subtitle: '#FCE6EC', title: '#FDF1F4', accent: '#F08FAC'
       },
       {
-        bg: '#525943', tile: '#424835', day: '#ECE7DA', weekday: '#C4C1AE', subtitle: '#CDC9B6', title: '#F6F2E8', accent: '#8B9472'
+        bg: '#606C1A', tile: '#4B5513', day: '#F5F2DC', weekday: '#E5E7BC', subtitle: '#EAEBC6', title: '#FBF8E6', accent: '#A9BC3F'
       },
       {
-        bg: '#E9E0C9', tile: '#DDD2B7', day: '#3F3629', weekday: '#8A7961', subtitle: '#82715A', title: '#473C2D', accent: '#A68E68'
+        bg: '#A16800', tile: '#7D5000', day: '#FFF6E0', weekday: '#FFFBEE', subtitle: '#FFFBEE', title: '#FFFDF6', accent: '#F2B632'
       },
       {
-        bg: '#1F445C', tile: '#173549', day: '#E7ECEF', weekday: '#9AB6C7', subtitle: '#A4BFCF', title: '#F5F3EC', accent: '#3F7EA6'
+        bg: '#086C98', tile: '#065478', day: '#E3F4FB', weekday: '#CAE8F2', subtitle: '#D3ECF3', title: '#F8FAF3', accent: '#2FA9DC'
       },
       {
-        bg: '#7B4333', tile: '#663527', day: '#EFE0D6', weekday: '#D2B2A4', subtitle: '#D8BAAC', title: '#F7ECE3', accent: '#B86A54'
+        bg: '#AD4634', tile: '#8C3626', day: '#FDEBE1', weekday: '#FDE0D4', subtitle: '#FDE5DB', title: '#FFF3EB', accent: '#EC7F63'
       },
       {
-        bg: '#23372E', tile: '#1A2B23', day: '#E5DDD0', weekday: '#B0A492', subtitle: '#B8AC9A', title: '#F2EAE0', accent: '#4C7362'
+        bg: '#1C6240', tile: '#144C31', day: '#EAF1E2', weekday: '#CBD6B2', subtitle: '#D1DBBA', title: '#F6F5E8', accent: '#46A873'
       },
       {
-        bg: '#6D3620', tile: '#582A18', day: '#ECE0D3', weekday: '#CFA890', subtitle: '#D5B19A', title: '#F6ECE1', accent: '#B86542'
+        bg: '#A94E06', tile: '#863D03', day: '#FFEEDC', weekday: '#FEE3C9', subtitle: '#FEE9D3', title: '#FFF5E9', accent: '#F48A33'
       },
       {
-        bg: '#362223', tile: '#29191A', day: '#E2D6CA', weekday: '#B39D97', subtitle: '#BBA6A0', title: '#EFE5DA', accent: '#7D5456'
+        bg: '#74302F', tile: '#592322', day: '#F5E4D6', weekday: '#DDB7A6', subtitle: '#E1BEAE', title: '#FAEEE1', accent: '#B8655E'
       },
       {
-        bg: '#621622', tile: '#4B101A', day: '#ECE4DF', weekday: '#C7ABB0', subtitle: '#CEB4B9', title: '#F6F0EB', accent: '#9E2A3B'
+        bg: '#92182F', tile: '#731024', day: '#FBE6E3', weekday: '#F3B9BE', subtitle: '#F5C1C5', title: '#FDF3EC', accent: '#DB3E57'
       },
     ];
 
