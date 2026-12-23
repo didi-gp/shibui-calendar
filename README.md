@@ -6,7 +6,7 @@
 A minimalist, in-browser studio calibrated for the Google Pixel 11 Pro lock screen.
 
 [![Live demo](https://img.shields.io/badge/Live_demo-open-621622?style=flat-square)](https://didi-gp.github.io/shibui-calendar/)
-[![Version](https://img.shields.io/badge/version-0.1.3-4C7394?style=flat-square)](https://github.com/didi-gp/shibui-calendar/releases)
+[![Version](https://img.shields.io/badge/version-0.1.4-4C7394?style=flat-square)](https://github.com/didi-gp/shibui-calendar/releases)
 [![License: MIT](https://img.shields.io/badge/license-MIT-6F8C7B?style=flat-square)](LICENSE)
 ![Dependencies: none](https://img.shields.io/badge/dependencies-none-A68E68?style=flat-square)
 ![Languages: 5](https://img.shields.io/badge/languages-EN_·_ES_·_CA_·_DE_·_JA-8E636A?style=flat-square)
@@ -50,7 +50,7 @@ Seasons follow the Northern Hemisphere. Swatches show background, tile, and text
 | Month | Palette | Colors |
 | :--- | :--- | :--- |
 | ❄️ January | Winter blue | ![#2F5F96](https://img.shields.io/badge/-%20-2F5F96?style=flat-square) ![#234A78](https://img.shields.io/badge/-%20-234A78?style=flat-square) ![#FFFFFF](https://img.shields.io/badge/-%20-FFFFFF?style=flat-square) |
-| ❄️ February | Winter lake teal | ![#0B5668](https://img.shields.io/badge/-%20-0B5668?style=flat-square) ![#08414F](https://img.shields.io/badge/-%20-08414F?style=flat-square) ![#FFFFFF](https://img.shields.io/badge/-%20-FFFFFF?style=flat-square) |
+| ❄️ February | Warm beige | ![#DCC8AA](https://img.shields.io/badge/-%20-DCC8AA?style=flat-square) ![#CCB48F](https://img.shields.io/badge/-%20-CCB48F?style=flat-square) ![#000000](https://img.shields.io/badge/-%20-000000?style=flat-square) |
 | 🌱 March | Spring green | ![#0A8040](https://img.shields.io/badge/-%20-0A8040?style=flat-square) ![#076532](https://img.shields.io/badge/-%20-076532?style=flat-square) ![#FFFFFF](https://img.shields.io/badge/-%20-FFFFFF?style=flat-square) |
 | 🌱 April | Sakura pink | ![#FA93D3](https://img.shields.io/badge/-%20-FA93D3?style=flat-square) ![#F07CC4](https://img.shields.io/badge/-%20-F07CC4?style=flat-square) ![#000000](https://img.shields.io/badge/-%20-000000?style=flat-square) |
 | 🌱 May | Apricot blossom | ![#FFAA85](https://img.shields.io/badge/-%20-FFAA85?style=flat-square) ![#F9946A](https://img.shields.io/badge/-%20-F9946A?style=flat-square) ![#000000](https://img.shields.io/badge/-%20-000000?style=flat-square) |
@@ -107,7 +107,7 @@ Then open `index.html` in your browser.
 
 ## 🤍 Credits
 
-Made by [Diana Gallardo](https://github.com/didi-gp) · Vibe coded with Google Gemini
+Made by [Diana Gallardo](https://github.com/didi-gp) · First vibe coded with Google Gemini, but then Claude Code stole the keyboard
 
 ## 📄 License
 
