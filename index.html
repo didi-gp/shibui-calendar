@@ -8,7 +8,7 @@
   <!-- Metadatos SEO, tema y vistas previas para compartir el enlace -->
   <meta
     name="description"
-    content="Shibui Calendar: a minimalist studio for 2027 calendar wallpapers in lossless 4K PNG for Google Pixel 11 Pro, inspired by the Japanese aesthetic of shibui. 12 seasonal palettes, 5 languages and ZIP download."
+    content="Shibui Calendar: a minimalist studio for 2027 calendar wallpapers in lossless 4K PNG for Android and iPhone, inspired by the Japanese aesthetic of shibui. 12 seasonal palettes, 5 languages and ZIP download."
   />
   <meta name="theme-color" content="#0a0a0c" />
 
@@ -34,7 +34,7 @@
   <meta name="twitter:title" content="Shibui Calendar — 2027 Minimalist 4K Wallpapers" />
   <meta
     name="twitter:description"
-    content="12 minimalist 2027 calendar wallpapers in lossless 4K PNG for Google Pixel 11 Pro."
+    content="12 minimalist 2027 calendar wallpapers in lossless 4K PNG for Android and iPhone."
   />
 
   <!-- Favicon SVG minimalista en línea (granate #621622 con retícula de puntos crema) -->
@@ -220,6 +220,7 @@
     }
 
     .badge-dot {
+      flex-shrink: 0;
       width: 8px;
       height: 8px;
       border-radius: 50%;
@@ -278,7 +279,7 @@
     }
 
     /* ==========================================================================
-       3. COLUMNA DE PREVISUALIZACIÓN (MOCKUP PIXEL 11 PRO)
+       3. COLUMNA DE PREVISUALIZACIÓN (MOCKUP DE MÓVIL)
        ========================================================================== */
     .preview-column {
       display: flex;
@@ -333,11 +334,11 @@
       transition: transform 0.22s ease;
     }
 
-    #previewCanvas.zoom-pixel {
+    #previewCanvas.zoom-android {
       transform: scale(1.1);
     }
 
-    /* Simulador visual de pantalla de bloqueo Pixel (solo vista previa, nunca se exporta) */
+    /* Simulador visual de pantalla de bloqueo Android (solo vista previa, nunca se exporta) */
     .lockscreen-overlay {
       position: absolute;
       inset: 0;
@@ -747,6 +748,61 @@
       color: var(--text-dim);
     }
 
+    /* Color del texto del fondo de pantalla: blanco o negro */
+    .text-color-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px 12px;
+      padding-top: 14px;
+      border-top: 1px solid var(--border-subtle);
+    }
+
+    .text-color-label {
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--text-main);
+    }
+
+    .text-color-options {
+      display: inline-flex;
+      gap: 4px;
+      padding: 4px;
+      border-radius: 999px;
+      background: var(--bg-surface-2);
+      border: 1px solid var(--border-subtle);
+    }
+
+    .text-color-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 7px 14px 7px 10px;
+      border-radius: 999px;
+      font-size: 12.5px;
+      font-weight: 500;
+      color: var(--text-muted);
+      transition: color 0.18s ease, background-color 0.18s ease;
+    }
+
+    .text-color-btn:hover {
+      color: var(--text-main);
+    }
+
+    .text-color-btn.is-active {
+      background: var(--solid-bg);
+      color: var(--solid-text);
+      font-weight: 600;
+    }
+
+    .text-color-dot {
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      border: 1px solid rgba(128, 128, 128, 0.7);
+    }
+
     /* Botones de descarga */
     .actions-stack {
       display: flex;
@@ -1047,20 +1103,20 @@
       </p>
       <div class="badge-pill">
         <span class="badge-dot" id="headerAccentDot"></span>
-        <span data-i18n="badge">Shibui (渋い) · 2027 Collection · 4K PNG for Pixel 11 Pro</span>
+        <span data-i18n="badge">Shibui (渋い) · 2027 Collection · 4K PNG for Android and iPhone</span>
       </div>
     </header>
 
     <div class="studio-grid">
-      <!-- COLUMNA IZQUIERDA: PREVISUALIZACIÓN REALISTA PIXEL 11 PRO -->
+      <!-- COLUMNA IZQUIERDA: PREVISUALIZACIÓN REALISTA -->
       <section class="preview-column" data-i18n-aria-label="previewRegion" aria-label="Wallpaper preview">
         <div class="preview-toggles">
           <button type="button" class="toggle-btn" id="lockscreenToggle" role="switch" aria-checked="true">
-            <span data-i18n="lockscreenToggle">Pixel lock screen</span>
+            <span data-i18n="lockscreenToggle">Android lock screen</span>
             <span class="switch-track"><span class="switch-thumb"></span></span>
           </button>
           <button type="button" class="toggle-btn" id="zoomToggle" role="switch" aria-checked="true">
-            <span data-i18n="zoomToggle">Simulate Pixel zoom (+10%)</span>
+            <span data-i18n="zoomToggle">Simulate Android zoom (+10%)</span>
             <span class="switch-track"><span class="switch-thumb"></span></span>
           </button>
         </div>
@@ -1069,9 +1125,9 @@
           <div class="phone-camera" aria-hidden="true"></div>
           <div class="phone-screen" id="previewFrame">
             <!-- Canvas ágil para vista previa en tiempo real -->
-            <canvas id="previewCanvas" width="540" height="1205" class="zoom-pixel"></canvas>
+            <canvas id="previewCanvas" width="540" height="1205" class="zoom-android"></canvas>
 
-            <!-- Simulador de pantalla de bloqueo Pixel (solo vista previa, nunca en exportación) -->
+            <!-- Simulador de pantalla de bloqueo Android (solo vista previa, nunca en exportación) -->
             <div class="lockscreen-overlay" id="lockscreenOverlay" aria-hidden="true">
               <div class="ls-statusbar">
                 <span>5G</span>
@@ -1134,6 +1190,19 @@
             </div>
             <div class="swatches-group" id="paletteSwatches"></div>
           </div>
+          <div class="text-color-row">
+            <span class="text-color-label" id="textColorLabel" data-i18n="textColorLabel">Text color</span>
+            <div class="text-color-options" id="textColorOptions" role="group" aria-labelledby="textColorLabel">
+              <button type="button" class="text-color-btn is-active" data-text-color="white" aria-pressed="true">
+                <span class="text-color-dot" style="background:#FFFFFF"></span>
+                <span data-i18n="textWhite">White</span>
+              </button>
+              <button type="button" class="text-color-btn" data-text-color="black" aria-pressed="false">
+                <span class="text-color-dot" style="background:#000000"></span>
+                <span data-i18n="textBlack">Black</span>
+              </button>
+            </div>
+          </div>
         </div>
 
         <!-- 4. Descarga individual PNG 4K y colección completa ZIP -->
@@ -1195,8 +1264,8 @@
                 <label for="resolutionSelect" data-i18n="resolutionLabel">Export resolution</label>
               </div>
               <select id="resolutionSelect" class="select-input">
-                <option value="2160x4820" data-i18n="resolution4k" selected>Pixel 11 Pro 4K (2160 × 4820 px)</option>
-                <option value="1280x2856" data-i18n="resolutionNative">Pixel 11 Pro native (1280 × 2856 px)</option>
+                <option value="2160x4820" data-i18n="resolution4k" selected>4K (2160 × 4820 px)</option>
+                <option value="1280x2856" data-i18n="resolutionNative">Standard (1280 × 2856 px)</option>
               </select>
             </div>
 
@@ -1237,7 +1306,7 @@
             </div>
 
             <button type="button" class="btn-reset" id="resetSettingsBtn" data-i18n="reset">
-              Reset Pixel 11 Pro calibration
+              Reset fine-tuning
             </button>
           </div>
         </details>
@@ -1364,15 +1433,15 @@
     const UI_STRINGS = {
       en: {
         docTitle: 'Shibui Calendar — 2027 Minimalist 4K Wallpapers',
-        badge: 'Shibui (渋い) · 2027 Collection · 4K PNG for Pixel 11 Pro',
+        badge: 'Shibui (渋い) · 2027 Collection · 4K PNG for Android and iPhone',
         subtitle: 'Minimalist 2027 wallpapers inspired by the Japanese aesthetic of shibui: quiet, serene, understated beauty.',
         themeToLight: 'Switch to light mode',
         themeToDark: 'Switch to dark mode',
         previewRegion: 'Wallpaper preview',
         controlsRegion: 'Customization and download',
         faceUnlock: 'Unlocked by face',
-        lockscreenToggle: 'Pixel lock screen',
-        zoomToggle: 'Simulate Pixel zoom (+10%)',
+        lockscreenToggle: 'Android lock screen',
+        zoomToggle: 'Simulate Android zoom (+10%)',
         monthHeading: 'Month of 2027',
         prevMonth: 'Previous month',
         prevMonthHint: 'Previous month (←)',
@@ -1380,6 +1449,9 @@
         nextMonthHint: 'Next month (→)',
         languageHeading: 'Language',
         paletteHeading: 'Seasonal palette',
+        textColorLabel: 'Text color',
+        textWhite: 'White',
+        textBlack: 'Black',
         exportHeading: 'Lossless export',
         downloadZip: 'Download all 12 months (.ZIP)',
         share: 'Save / Share to Photos',
@@ -1387,19 +1459,19 @@
         fallbackAlt: 'Generated PNG wallpaper',
         settingsHeading: 'Fine-tuning (optional)',
         resolutionLabel: 'Export resolution',
-        resolution4k: 'Pixel 11 Pro 4K (2160 × 4820 px)',
-        resolutionNative: 'Pixel 11 Pro native (1280 × 2856 px)',
+        resolution4k: '4K (2160 × 4820 px)',
+        resolutionNative: 'Standard (1280 × 2856 px)',
         fontLabel: 'Month typeface',
         fontDefault: 'Inter Tight (default)',
         marginLabel: 'Safe side margin',
         calendarYLabel: 'Calendar vertical position',
         bottomYLabel: 'Bottom block vertical position',
-        reset: 'Reset Pixel 11 Pro calibration',
-        resetDone: 'Pixel 11 Pro calibration restored',
+        reset: 'Reset fine-tuning',
+        resetDone: 'Default settings restored',
         generatingPng: 'Generating PNG...',
         packingZip: 'Packing .ZIP file...',
-        errorPng: 'Could not generate the PNG. Try the native resolution.',
-        errorZip: 'Could not generate the ZIP. Try the native resolution.',
+        errorPng: 'Could not generate the PNG. Try the standard resolution.',
+        errorZip: 'Could not generate the ZIP. Try the standard resolution.',
         errorShare: 'Could not open the share menu.',
         swatches: ['Background', 'Tile', 'Text'],
         seasons: ['Winter', 'Spring', 'Summer', 'Autumn'],
@@ -1418,22 +1490,22 @@
           'Wine red',
         ],
         metaRows: (rows, days) => `${rows} rows · ${days} days`,
-        downloadSingle: (is4K, month) => `Download ${is4K ? '4K' : 'native'} PNG (${month})`,
+        downloadSingle: (is4K, month) => `Download ${is4K ? '4K' : 'standard'} PNG (${month})`,
         generatingZip: (n) => `Generating ${n} / 12...`,
         downloaded: (name) => `Downloaded: ${name}`,
         zipReady: (size) => `ZIP ready (${size}): 12 months of ${YEAR}`,
       },
       es: {
         docTitle: 'Shibui Calendar — Fondos de pantalla minimalistas 4K 2027',
-        badge: 'Shibui (渋い) · Colección 2027 · PNG 4K para Pixel 11 Pro',
+        badge: 'Shibui (渋い) · Colección 2027 · PNG 4K para Android y iPhone',
         subtitle: 'Fondos de pantalla minimalistas de 2027 inspirados en la estética japonesa shibui: belleza discreta, serena y sin estridencias.',
         themeToLight: 'Cambiar a modo claro',
         themeToDark: 'Cambiar a modo oscuro',
         previewRegion: 'Previsualización del fondo de pantalla',
         controlsRegion: 'Personalización y descarga',
         faceUnlock: 'Desbloqueado con la cara',
-        lockscreenToggle: 'Pantalla de bloqueo Pixel',
-        zoomToggle: 'Simular zoom Pixel (+10%)',
+        lockscreenToggle: 'Pantalla de bloqueo Android',
+        zoomToggle: 'Simular zoom Android (+10%)',
         monthHeading: 'Mes de 2027',
         prevMonth: 'Mes anterior',
         prevMonthHint: 'Mes anterior (←)',
@@ -1441,6 +1513,9 @@
         nextMonthHint: 'Mes siguiente (→)',
         languageHeading: 'Idioma',
         paletteHeading: 'Paleta estacional',
+        textColorLabel: 'Color del texto',
+        textWhite: 'Blanco',
+        textBlack: 'Negro',
         exportHeading: 'Exportación sin pérdida',
         downloadZip: 'Descargar los 12 meses (.ZIP)',
         share: 'Guardar / Compartir en Fotos',
@@ -1448,19 +1523,19 @@
         fallbackAlt: 'Fondo de pantalla PNG generado',
         settingsHeading: 'Ajustes finos (opcional)',
         resolutionLabel: 'Resolución de exportación',
-        resolution4k: '4K Pixel 11 Pro (2160 × 4820 px)',
-        resolutionNative: 'Nativa Pixel 11 Pro (1280 × 2856 px)',
+        resolution4k: '4K (2160 × 4820 px)',
+        resolutionNative: 'Estándar (1280 × 2856 px)',
         fontLabel: 'Tipografía del mes',
         fontDefault: 'Inter Tight (predeterminada)',
         marginLabel: 'Margen lateral de seguridad',
         calendarYLabel: 'Altura del calendario',
         bottomYLabel: 'Altura del bloque inferior',
-        reset: 'Restablecer calibración Pixel 11 Pro',
-        resetDone: 'Calibración Pixel 11 Pro restablecida',
+        reset: 'Restablecer ajustes finos',
+        resetDone: 'Ajustes predeterminados restablecidos',
         generatingPng: 'Generando PNG...',
         packingZip: 'Empaquetando archivo .ZIP...',
-        errorPng: 'Error al generar el PNG. Prueba con resolución nativa.',
-        errorZip: 'Error al generar el ZIP. Prueba con resolución nativa.',
+        errorPng: 'Error al generar el PNG. Prueba con resolución estándar.',
+        errorZip: 'Error al generar el ZIP. Prueba con resolución estándar.',
         errorShare: 'No se pudo abrir el menú de compartir.',
         swatches: ['Fondo', 'Casilla', 'Texto'],
         seasons: ['Invierno', 'Primavera', 'Verano', 'Otoño'],
@@ -1479,22 +1554,22 @@
           'Rojo vino',
         ],
         metaRows: (rows, days) => `${rows} filas · ${days} días`,
-        downloadSingle: (is4K, month) => `Descargar PNG ${is4K ? '4K' : 'nativo'} (${month})`,
+        downloadSingle: (is4K, month) => `Descargar PNG ${is4K ? '4K' : 'estándar'} (${month})`,
         generatingZip: (n) => `Generando ${n} / 12...`,
         downloaded: (name) => `Descargado: ${name}`,
         zipReady: (size) => `ZIP listo (${size}): 12 meses de ${YEAR}`,
       },
       ca: {
         docTitle: 'Shibui Calendar — Fons de pantalla minimalistes 4K 2027',
-        badge: 'Shibui (渋い) · Col·lecció 2027 · PNG 4K per a Pixel 11 Pro',
+        badge: 'Shibui (渋い) · Col·lecció 2027 · PNG 4K per a Android i iPhone',
         subtitle: "Fons de pantalla minimalistes del 2027 inspirats en l'estètica japonesa shibui: bellesa discreta, serena i sense estridències.",
         themeToLight: 'Canvia al mode clar',
         themeToDark: 'Canvia al mode fosc',
         previewRegion: 'Previsualització del fons de pantalla',
         controlsRegion: 'Personalització i baixada',
         faceUnlock: 'Desbloquejat amb la cara',
-        lockscreenToggle: 'Pantalla de bloqueig Pixel',
-        zoomToggle: 'Simula el zoom Pixel (+10%)',
+        lockscreenToggle: 'Pantalla de bloqueig Android',
+        zoomToggle: 'Simula el zoom Android (+10%)',
         monthHeading: 'Mes del 2027',
         prevMonth: 'Mes anterior',
         prevMonthHint: 'Mes anterior (←)',
@@ -1502,6 +1577,9 @@
         nextMonthHint: 'Mes següent (→)',
         languageHeading: 'Idioma',
         paletteHeading: 'Paleta estacional',
+        textColorLabel: 'Color del text',
+        textWhite: 'Blanc',
+        textBlack: 'Negre',
         exportHeading: 'Exportació sense pèrdua',
         downloadZip: 'Baixa els 12 mesos (.ZIP)',
         share: 'Desa / Comparteix a Fotos',
@@ -1509,19 +1587,19 @@
         fallbackAlt: 'Fons de pantalla PNG generat',
         settingsHeading: 'Ajustos fins (opcional)',
         resolutionLabel: "Resolució d'exportació",
-        resolution4k: '4K Pixel 11 Pro (2160 × 4820 px)',
-        resolutionNative: 'Nativa Pixel 11 Pro (1280 × 2856 px)',
+        resolution4k: '4K (2160 × 4820 px)',
+        resolutionNative: 'Estàndard (1280 × 2856 px)',
         fontLabel: 'Tipografia del mes',
         fontDefault: 'Inter Tight (predeterminada)',
         marginLabel: 'Marge lateral de seguretat',
         calendarYLabel: 'Alçada del calendari',
         bottomYLabel: 'Alçada del bloc inferior',
-        reset: 'Restableix el calibratge Pixel 11 Pro',
-        resetDone: 'Calibratge Pixel 11 Pro restablert',
+        reset: 'Restableix els ajustos fins',
+        resetDone: 'Ajustos predeterminats restablerts',
         generatingPng: 'Generant PNG...',
         packingZip: 'Empaquetant el fitxer .ZIP...',
-        errorPng: 'Error en generar el PNG. Prova amb la resolució nativa.',
-        errorZip: 'Error en generar el ZIP. Prova amb la resolució nativa.',
+        errorPng: 'Error en generar el PNG. Prova amb la resolució estàndard.',
+        errorZip: 'Error en generar el ZIP. Prova amb la resolució estàndard.',
         errorShare: "No s'ha pogut obrir el menú de compartir.",
         swatches: ['Fons', 'Casella', 'Text'],
         seasons: ['Hivern', 'Primavera', 'Estiu', 'Tardor'],
@@ -1547,15 +1625,15 @@
       },
       de: {
         docTitle: 'Shibui Calendar — Minimalistische 4K-Hintergrundbilder 2027',
-        badge: 'Shibui (渋い) · Kollektion 2027 · 4K-PNG für Pixel 11 Pro',
+        badge: 'Shibui (渋い) · Kollektion 2027 · 4K-PNG für Android und iPhone',
         subtitle: 'Minimalistische Hintergrundbilder für 2027, inspiriert von der japanischen Ästhetik des Shibui: stille, zurückhaltende Schönheit.',
         themeToLight: 'Zum hellen Modus wechseln',
         themeToDark: 'Zum dunklen Modus wechseln',
         previewRegion: 'Vorschau des Hintergrundbilds',
         controlsRegion: 'Anpassung und Download',
         faceUnlock: 'Per Gesicht entsperrt',
-        lockscreenToggle: 'Pixel-Sperrbildschirm',
-        zoomToggle: 'Pixel-Zoom simulieren (+10 %)',
+        lockscreenToggle: 'Android-Sperrbildschirm',
+        zoomToggle: 'Android-Zoom simulieren (+10 %)',
         monthHeading: 'Monat 2027',
         prevMonth: 'Vorheriger Monat',
         prevMonthHint: 'Vorheriger Monat (←)',
@@ -1563,6 +1641,9 @@
         nextMonthHint: 'Nächster Monat (→)',
         languageHeading: 'Sprache',
         paletteHeading: 'Saisonale Farbpalette',
+        textColorLabel: 'Textfarbe',
+        textWhite: 'Weiß',
+        textBlack: 'Schwarz',
         exportHeading: 'Verlustfreier Export',
         downloadZip: 'Alle 12 Monate herunterladen (.ZIP)',
         share: 'In Fotos speichern / teilen',
@@ -1570,19 +1651,19 @@
         fallbackAlt: 'Erzeugtes PNG-Hintergrundbild',
         settingsHeading: 'Feinabstimmung (optional)',
         resolutionLabel: 'Exportauflösung',
-        resolution4k: 'Pixel 11 Pro 4K (2160 × 4820 px)',
-        resolutionNative: 'Pixel 11 Pro nativ (1280 × 2856 px)',
+        resolution4k: '4K (2160 × 4820 px)',
+        resolutionNative: 'Standard (1280 × 2856 px)',
         fontLabel: 'Schriftart des Monats',
         fontDefault: 'Inter Tight (Standard)',
         marginLabel: 'Seitlicher Sicherheitsrand',
         calendarYLabel: 'Vertikale Position des Kalenders',
         bottomYLabel: 'Vertikale Position des unteren Blocks',
-        reset: 'Pixel-11-Pro-Kalibrierung zurücksetzen',
-        resetDone: 'Pixel-11-Pro-Kalibrierung zurückgesetzt',
+        reset: 'Feinabstimmung zurücksetzen',
+        resetDone: 'Standardeinstellungen wiederhergestellt',
         generatingPng: 'PNG wird erstellt...',
         packingZip: 'ZIP-Datei wird gepackt...',
-        errorPng: 'PNG konnte nicht erstellt werden. Versuche die native Auflösung.',
-        errorZip: 'ZIP konnte nicht erstellt werden. Versuche die native Auflösung.',
+        errorPng: 'PNG konnte nicht erstellt werden. Versuche die Standardauflösung.',
+        errorZip: 'ZIP konnte nicht erstellt werden. Versuche die Standardauflösung.',
         errorShare: 'Das Teilen-Menü konnte nicht geöffnet werden.',
         swatches: ['Hintergrund', 'Kachel', 'Text'],
         seasons: ['Winter', 'Frühling', 'Sommer', 'Herbst'],
@@ -1601,22 +1682,22 @@
           'Weinrot',
         ],
         metaRows: (rows, days) => `${rows} Zeilen · ${days} Tage`,
-        downloadSingle: (is4K, month) => `${is4K ? '4K-PNG' : 'Natives PNG'} herunterladen (${month})`,
+        downloadSingle: (is4K, month) => `${is4K ? '4K-PNG' : 'Standard-PNG'} herunterladen (${month})`,
         generatingZip: (n) => `${n} / 12 wird erstellt...`,
         downloaded: (name) => `Heruntergeladen: ${name}`,
         zipReady: (size) => `ZIP fertig (${size}): 12 Monate ${YEAR}`,
       },
       ja: {
         docTitle: 'Shibui Calendar — 2027年ミニマル4K壁紙',
-        badge: 'Shibui（渋い）· 2027年コレクション · Pixel 11 Pro用 4K PNG',
+        badge: 'Shibui（渋い）· 2027年コレクション · Android・iPhone用 4K PNG',
         subtitle: '日本の美意識「渋い」に着想を得た、2027年のミニマルなカレンダー壁紙。控えめで静かな美しさを。',
         themeToLight: 'ライトモードに切り替え',
         themeToDark: 'ダークモードに切り替え',
         previewRegion: '壁紙のプレビュー',
         controlsRegion: 'カスタマイズとダウンロード',
         faceUnlock: '顔認証でロック解除しました',
-        lockscreenToggle: 'Pixelのロック画面',
-        zoomToggle: 'Pixelのズームを再現 (+10%)',
+        lockscreenToggle: 'Androidのロック画面',
+        zoomToggle: 'Androidのズームを再現 (+10%)',
         monthHeading: '2027年の月',
         prevMonth: '前の月',
         prevMonthHint: '前の月 (←)',
@@ -1624,6 +1705,9 @@
         nextMonthHint: '次の月 (→)',
         languageHeading: '言語',
         paletteHeading: '季節の配色',
+        textColorLabel: '文字の色',
+        textWhite: '白',
+        textBlack: '黒',
         exportHeading: 'ロスレス書き出し',
         downloadZip: '12か月分をまとめてダウンロード (.ZIP)',
         share: '写真に保存 / 共有',
@@ -1631,19 +1715,19 @@
         fallbackAlt: '生成されたPNG壁紙',
         settingsHeading: '微調整（任意）',
         resolutionLabel: '書き出し解像度',
-        resolution4k: 'Pixel 11 Pro 4K (2160 × 4820 px)',
-        resolutionNative: 'Pixel 11 Pro ネイティブ (1280 × 2856 px)',
+        resolution4k: '4K (2160 × 4820 px)',
+        resolutionNative: '標準 (1280 × 2856 px)',
         fontLabel: '月名の書体',
         fontDefault: 'Inter Tight（標準）',
         marginLabel: '左右の安全マージン',
         calendarYLabel: 'カレンダーの縦位置',
         bottomYLabel: '下部ブロックの縦位置',
-        reset: 'Pixel 11 Proの調整値に戻す',
-        resetDone: 'Pixel 11 Proの調整値に戻しました',
+        reset: '微調整をリセット',
+        resetDone: '初期設定に戻しました',
         generatingPng: 'PNGを生成中...',
         packingZip: 'ZIPファイルを作成中...',
-        errorPng: 'PNGを生成できませんでした。ネイティブ解像度をお試しください。',
-        errorZip: 'ZIPを生成できませんでした。ネイティブ解像度をお試しください。',
+        errorPng: 'PNGを生成できませんでした。標準解像度をお試しください。',
+        errorZip: 'ZIPを生成できませんでした。標準解像度をお試しください。',
         errorShare: '共有メニューを開けませんでした。',
         swatches: ['背景', 'マス', '文字'],
         seasons: ['冬', '春', '夏', '秋'],
@@ -1662,7 +1746,7 @@
           'ワインレッド',
         ],
         metaRows: (rows, days) => `${rows}行 · ${days}日`,
-        downloadSingle: (is4K, month) => `${is4K ? '4K' : 'ネイティブ'} PNGをダウンロード (${month})`,
+        downloadSingle: (is4K, month) => `${is4K ? '4K' : '標準'} PNGをダウンロード (${month})`,
         generatingZip: (n) => `生成中 ${n} / 12...`,
         downloaded: (name) => `ダウンロード完了: ${name}`,
         zipReady: (size) => `ZIPの準備ができました (${size}): ${YEAR}年の12か月分`,
@@ -1675,42 +1759,45 @@
      */
     const PALETTES = [
       {
-        bg: '#2F5F96', tile: '#234A78', text: '#FFFFFF', accent: '#5B9BD9'
+        bg: '#2F5F96', tile: '#234A78', accent: '#5B9BD9'
       },
       {
-        bg: '#DCC8AA', tile: '#CCB48F', text: '#FFFFFF', accent: '#E3C89B'
+        bg: '#DCC8AA', tile: '#CCB48F', accent: '#E3C89B'
       },
       {
-        bg: '#0A8040', tile: '#076532', text: '#FFFFFF', accent: '#35C673'
+        bg: '#0A8040', tile: '#076532', accent: '#35C673'
       },
       {
-        bg: '#FA93D3', tile: '#F07CC4', text: '#FFFFFF', accent: '#FF85DB'
+        bg: '#FA93D3', tile: '#F07CC4', accent: '#FF85DB'
       },
       {
-        bg: '#FFAA85', tile: '#F9946A', text: '#FFFFFF', accent: '#FF9A70'
+        bg: '#FFAA85', tile: '#F9946A', accent: '#FF9A70'
       },
       {
-        bg: '#FFBF1F', tile: '#F2AB00', text: '#FFFFFF', accent: '#FFC83D'
+        bg: '#FFBF1F', tile: '#F2AB00', accent: '#FFC83D'
       },
       {
-        bg: '#45B8F2', tile: '#2BA5E3', text: '#FFFFFF', accent: '#45B8F2'
+        bg: '#45B8F2', tile: '#2BA5E3', accent: '#45B8F2'
       },
       {
-        bg: '#FF6673', tile: '#F04D5D', text: '#FFFFFF', accent: '#FF6673'
+        bg: '#FF6673', tile: '#F04D5D', accent: '#FF6673'
       },
       {
-        bg: '#1D2C5E', tile: '#142047', text: '#FFFFFF', accent: '#6C84E8'
+        bg: '#1D2C5E', tile: '#142047', accent: '#6C84E8'
       },
       {
-        bg: '#B5361B', tile: '#902812', text: '#FFFFFF', accent: '#F26B45'
+        bg: '#B5361B', tile: '#902812', accent: '#F26B45'
       },
       {
-        bg: '#60391F', tile: '#4A2A15', text: '#FFFFFF', accent: '#B07A4A'
+        bg: '#60391F', tile: '#4A2A15', accent: '#B07A4A'
       },
       {
-        bg: '#92182F', tile: '#731024', text: '#FFFFFF', accent: '#DB3E57'
+        bg: '#92182F', tile: '#731024', accent: '#DB3E57'
       },
     ];
+
+    // Color de todo el texto del fondo de pantalla (elección global para los 12 meses)
+    const TEXT_COLORS = { white: '#FFFFFF', black: '#000000' };
 
     const DEFAULTS = {
       width: 2160,
@@ -1726,6 +1813,7 @@
       lang: 'en',
       showLockscreen: true,
       simulateZoom: true,
+      textColor: 'white',
       ...DEFAULTS,
     };
 
@@ -1746,14 +1834,6 @@
       }
 
       return { year, monthIndex, totalDays, startCol, rows, weekends, firstWeekdayJs: firstDate.getDay() };
-    }
-
-    function isLightHex(hex) {
-      const clean = hex.replace('#', '');
-      const r = parseInt(clean.substring(0, 2), 16);
-      const g = parseInt(clean.substring(2, 4), 16);
-      const b = parseInt(clean.substring(4, 6), 16);
-      return (0.299 * r + 0.587 * g + 0.114 * b) / 255 > 0.62;
     }
 
     /* ==========================================================================
@@ -1810,6 +1890,7 @@
 
     function drawWallpaper(ctx, W, H, monthIndex, langCode, cfg) {
       const palette = PALETTES[monthIndex];
+      const textHex = TEXT_COLORS[cfg.textColor] || TEXT_COLORS.white;
       const lang = LANGUAGES[langCode];
       const cal = getMonthCalendarData(YEAR, monthIndex);
 
@@ -1849,7 +1930,7 @@
 
       const weekdayFontSize = Math.max(9, Math.round(cellSize * (lang.isJapanese ? 0.22 : 0.195)));
       ctx.font = `600 ${weekdayFontSize}px ${sansFont}`;
-      ctx.fillStyle = palette.text;
+      ctx.fillStyle = textHex;
       ctx.textBaseline = 'alphabetic';
 
       for (let col = 0; col < 7; col++) {
@@ -1874,7 +1955,7 @@
 
         const label = String(day).padStart(2, '0');
         ctx.font = `500 ${dayFontSize}px "Inter", system-ui, -apple-system, sans-serif`;
-        ctx.fillStyle = palette.text;
+        ctx.fillStyle = textHex;
         ctx.textAlign = 'center';
         ctx.textBaseline = 'middle';
         ctx.fillText(label, x + cellSize / 2, y + cellSize / 2 + dayFontSize * 0.03);
@@ -1916,13 +1997,13 @@
       ctx.textBaseline = 'alphabetic';
       ctx.translate(startX + inkOffset * scaleX, titleBaselineY);
       ctx.scale(scaleX, 1);
-      ctx.fillStyle = palette.text;
+      ctx.fillStyle = textHex;
       drawTrackedText(ctx, monthTitle, 0, 0, titleFontSize * tracking, 'left');
       ctx.restore();
 
       const subtitleFontSize = Math.max(11, Math.round(W * 0.036));
       ctx.font = `500 ${subtitleFontSize}px ${lang.isJapanese ? sansFont : '"Inter Tight", "Helvetica Neue", Arial, sans-serif'}`;
-      ctx.fillStyle = palette.text;
+      ctx.fillStyle = textHex;
       ctx.textBaseline = 'alphabetic';
       drawTrackedText(
         ctx,
@@ -2048,15 +2129,15 @@
       return new Blob([bytes], { type: mime });
     }
 
-    async function renderMonthToPNGBlob(monthIndex, langCode) {
+    async function renderMonthToPNGBlob(monthIndex, langCode, cfg) {
       const offscreen = document.createElement('canvas');
-      offscreen.width = state.width;
-      offscreen.height = state.height;
+      offscreen.width = cfg.width;
+      offscreen.height = cfg.height;
 
       const ctx = offscreen.getContext('2d', { alpha: false });
       if (!ctx) throw new Error('No se pudo inicializar Canvas 2D.');
 
-      drawWallpaper(ctx, state.width, state.height, monthIndex, langCode, state);
+      drawWallpaper(ctx, cfg.width, cfg.height, monthIndex, langCode, cfg);
 
       let blob = null;
       if (typeof offscreen.toBlob === 'function') {
@@ -2114,6 +2195,7 @@
     const nextMonthBtn = document.getElementById('nextMonthBtn');
     const paletteName = document.getElementById('paletteName');
     const paletteSeason = document.getElementById('paletteSeason');
+    const textColorOptions = document.getElementById('textColorOptions');
     const paletteSwatches = document.getElementById('paletteSwatches');
     const downloadSingleBtn = document.getElementById('downloadSingleBtn');
     const downloadSingleText = document.getElementById('downloadSingleText');
@@ -2267,7 +2349,7 @@
       const swatches = [
         { label: t.swatches[0], hex: p.bg },
         { label: t.swatches[1], hex: p.tile },
-        { label: t.swatches[2], hex: p.text },
+        { label: t.swatches[2], hex: TEXT_COLORS[state.textColor] },
       ];
 
       paletteSwatches.innerHTML = swatches
@@ -2303,17 +2385,21 @@
     function syncUI() {
       const cal = getMonthCalendarData(YEAR, state.monthIndex);
       const lang = LANGUAGES[state.lang];
-      const palette = PALETTES[state.monthIndex];
 
       monthsGrid.querySelectorAll('.month-btn').forEach((btn) => {
         btn.classList.toggle('is-active', Number(btn.dataset.month) === state.monthIndex);
       });
 
       updatePaletteCard();
+      textColorOptions.querySelectorAll('.text-color-btn').forEach((btn) => {
+        const isActive = btn.dataset.textColor === state.textColor;
+        btn.classList.toggle('is-active', isActive);
+        btn.setAttribute('aria-pressed', String(isActive));
+      });
 
-      lockscreenOverlay.classList.toggle('is-dark-ink', !isLightHex(palette.text));
+      lockscreenOverlay.classList.toggle('is-dark-ink', state.textColor === 'black');
       lockscreenOverlay.classList.toggle('is-hidden', !state.showLockscreen);
-      previewCanvas.classList.toggle('zoom-pixel', state.simulateZoom);
+      previewCanvas.classList.toggle('zoom-android', state.simulateZoom);
 
       const dayName = lang.weekdaysShortLock[cal.firstWeekdayJs];
       const monthAbbr = lang.monthsShort[state.monthIndex];
@@ -2333,14 +2419,15 @@
        7. MANEJADORES DE DESCARGA (PNG INDIVIDUAL + ZIP 12 MESES)
        ========================================================================== */
     async function handleDownloadSingle() {
-      const { monthIndex, lang: langCode } = state; // Fijos aunque cambien durante la exportación
+      const cfg = { ...state }; // Ajustes fijos aunque cambien durante la exportación
+      const { monthIndex, lang: langCode } = cfg;
       downloadSingleBtn.disabled = true;
       isGeneratingPng = true;
       updateDownloadLabel();
 
       try {
         await new Promise((r) => setTimeout(r, 30));
-        const blob = await renderMonthToPNGBlob(monthIndex, langCode);
+        const blob = await renderMonthToPNGBlob(monthIndex, langCode, cfg);
         const filename = buildFilename(monthIndex, langCode);
 
         lastSingleBlob = blob;
@@ -2351,7 +2438,7 @@
         if (lastFallbackUrl) URL.revokeObjectURL(lastFallbackUrl);
         lastFallbackUrl = URL.createObjectURL(blob);
         fallbackImage.src = lastFallbackUrl;
-        fallbackMeta.textContent = `${filename} · ${state.width} × ${state.height} px (${formatFileSize(blob.size)})`;
+        fallbackMeta.textContent = `${filename} · ${cfg.width} × ${cfg.height} px (${formatFileSize(blob.size)})`;
         mobileFallbackBox.classList.remove('hidden');
 
         try {
@@ -2375,7 +2462,8 @@
     }
 
     async function handleDownloadZip() {
-      const langCode = state.lang; // Fijo durante todo el ZIP aunque se cambie el idioma
+      const cfg = { ...state }; // Ajustes fijos durante todo el ZIP aunque se cambien
+      const langCode = cfg.lang;
       downloadZipBtn.disabled = true;
       downloadSingleBtn.disabled = true;
       zipProgressWrap.classList.remove('hidden');
@@ -2391,7 +2479,7 @@
 
           await new Promise((r) => setTimeout(r, 35));
 
-          const blob = await renderMonthToPNGBlob(m, langCode);
+          const blob = await renderMonthToPNGBlob(m, langCode, cfg);
           const buffer = await blob.arrayBuffer();
           files.push({
             name: buildFilename(m, langCode),
@@ -2463,6 +2551,13 @@
     zoomToggle.addEventListener('click', () => {
       state.simulateZoom = !state.simulateZoom;
       zoomToggle.setAttribute('aria-checked', String(state.simulateZoom));
+      syncUI();
+    });
+
+    textColorOptions.addEventListener('click', (e) => {
+      const btn = e.target.closest('.text-color-btn');
+      if (!btn) return;
+      state.textColor = btn.dataset.textColor;
       syncUI();
     });
 
