@@ -326,6 +326,14 @@
       background: #1b1b20;
     }
 
+    /* Marco de iPhone: isla en lugar de cámara circular */
+    .phone-mockup.is-iphone .phone-camera {
+      top: 18px;
+      width: 78px;
+      height: 22px;
+      border-radius: 999px;
+    }
+
     #previewCanvas {
       display: block;
       width: 100%;
@@ -434,6 +442,64 @@
       height: 48%;
     }
 
+    .ls-quick {
+      display: none;
+      position: absolute;
+      top: 91.2%;
+      transform: translate(-50%, -50%);
+      width: 12.8%;
+      aspect-ratio: 1 / 1;
+      border-radius: 50%;
+      background: rgba(0, 0, 0, 0.28);
+      color: #ffffff;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .ls-quick-left {
+      left: 18.2%;
+    }
+
+    .ls-quick-right {
+      left: 81.8%;
+    }
+
+    .ls-quick svg {
+      width: 50%;
+      height: 50%;
+    }
+
+    /* Pantalla de bloqueo de iPhone: fecha sobre el reloj, centrados, y botones abajo */
+    .is-iphone .ls-statusbar {
+      top: 3.6%;
+    }
+
+    .is-iphone .ls-date {
+      top: 11.6%;
+      left: 0;
+      right: 0;
+      text-align: center;
+      font-size: 13px;
+    }
+
+    .is-iphone .ls-clock {
+      top: 14.2%;
+      left: 0;
+      right: 0;
+      text-align: center;
+      font-size: 62px;
+      font-weight: 600;
+    }
+
+    .is-iphone .ls-fingerprint,
+    .is-iphone .ls-face-text {
+      display: none;
+    }
+
+    .is-iphone .ls-quick {
+      display: flex;
+    }
+
     .ls-face-text {
       position: absolute;
       left: 0;
@@ -480,6 +546,40 @@
       display: flex;
       flex-direction: column;
       gap: 8px;
+    }
+
+    .device-options {
+      display: flex;
+      gap: 4px;
+      padding: 4px;
+      border-radius: 999px;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+    }
+
+    .device-btn {
+      flex: 1;
+      padding: 8px 12px;
+      border-radius: 999px;
+      font-size: 12.5px;
+      font-weight: 500;
+      color: var(--text-muted);
+      transition: color 0.18s ease, background-color 0.18s ease;
+    }
+
+    .device-btn:hover {
+      color: var(--text-main);
+    }
+
+    .device-btn.is-active {
+      background: var(--solid-bg);
+      color: var(--solid-text);
+      font-weight: 600;
+    }
+
+    .toggle-btn:disabled {
+      opacity: 0.45;
+      cursor: default;
     }
 
     .toggle-btn {
@@ -1111,8 +1211,12 @@
       <!-- COLUMNA IZQUIERDA: PREVISUALIZACIÓN REALISTA -->
       <section class="preview-column" data-i18n-aria-label="previewRegion" aria-label="Wallpaper preview">
         <div class="preview-toggles">
+          <div class="device-options" id="deviceOptions" role="group" data-i18n-aria-label="previewDevice" aria-label="Preview device">
+            <button type="button" class="device-btn is-active" data-device="android" aria-pressed="true">Android</button>
+            <button type="button" class="device-btn" data-device="iphone" aria-pressed="false">iPhone</button>
+          </div>
           <button type="button" class="toggle-btn" id="lockscreenToggle" role="switch" aria-checked="true">
-            <span data-i18n="lockscreenToggle">Android lock screen</span>
+            <span id="lockscreenLabel">Android lock screen</span>
             <span class="switch-track"><span class="switch-thumb"></span></span>
           </button>
           <button type="button" class="toggle-btn" id="zoomToggle" role="switch" aria-checked="true">
@@ -1121,7 +1225,7 @@
           </button>
         </div>
 
-        <div class="phone-mockup">
+        <div class="phone-mockup" id="phoneMockup">
           <div class="phone-camera" aria-hidden="true"></div>
           <div class="phone-screen" id="previewFrame">
             <!-- Canvas ágil para vista previa en tiempo real -->
@@ -1133,11 +1237,23 @@
                 <span>5G</span>
                 <div class="ls-battery"><span>84</span></div>
               </div>
-              <div class="ls-clock">09 41</div>
+              <div class="ls-clock" id="lsClock">09 41</div>
               <div class="ls-date" id="lsDateLabel">Fri, 1 Jan</div>
               <div class="ls-fingerprint">
                 <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
                   <path stroke-linecap="round" stroke-linejoin="round" d="M8 11V7a4 4 0 118 0m-4 8v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2z" />
+                </svg>
+              </div>
+              <!-- Linterna y cámara (solo iPhone) -->
+              <div class="ls-quick ls-quick-left">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round">
+                  <path d="M7.5 3h9v3.5L14 10v10a1 1 0 0 1-1 1h-2a1 1 0 0 1-1-1V10L7.5 6.5zM7.5 6.5h9M12 13v2" />
+                </svg>
+              </div>
+              <div class="ls-quick ls-quick-right">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round">
+                  <path d="M3.5 8.5a1.5 1.5 0 0 1 1.5-1.5h2.8L9.3 5h5.4l1.5 2H19a1.5 1.5 0 0 1 1.5 1.5v9A1.5 1.5 0 0 1 19 19H5a1.5 1.5 0 0 1-1.5-1.5z" />
+                  <circle cx="12" cy="12.8" r="3.4" />
                 </svg>
               </div>
               <div class="ls-face-text" data-i18n="faceUnlock">Unlocked by face</div>
@@ -1201,6 +1317,10 @@
                 <span class="text-color-dot" style="background:#000000"></span>
                 <span data-i18n="textBlack">Black</span>
               </button>
+              <button type="button" class="text-color-btn" data-text-color="auto" aria-pressed="false" data-i18n-title="textAutoHint" title="Black on light months, white on dark months">
+                <span class="text-color-dot" style="background:linear-gradient(90deg, #FFFFFF 50%, #000000 50%)"></span>
+                <span data-i18n="textAuto">Auto</span>
+              </button>
             </div>
           </div>
         </div>
@@ -1208,6 +1328,12 @@
         <!-- 4. Descarga individual PNG 4K y colección completa ZIP -->
         <div class="panel-card">
           <h2 class="panel-label" data-i18n="exportHeading">Lossless export</h2>
+          <div class="control-field">
+            <div class="control-field-head">
+              <label for="sizeSelect" data-i18n="sizeLabel">Phone size</label>
+            </div>
+            <select id="sizeSelect" class="select-input"></select>
+          </div>
           <div class="actions-stack">
             <button type="button" class="btn-primary" id="downloadSingleBtn">
               <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
@@ -1259,16 +1385,6 @@
             </svg>
           </summary>
           <div class="settings-body">
-            <div class="control-field">
-              <div class="control-field-head">
-                <label for="resolutionSelect" data-i18n="resolutionLabel">Export resolution</label>
-              </div>
-              <select id="resolutionSelect" class="select-input">
-                <option value="2160x4820" data-i18n="resolution4k" selected>4K (2160 × 4820 px)</option>
-                <option value="1280x2856" data-i18n="resolutionNative">Standard (1280 × 2856 px)</option>
-              </select>
-            </div>
-
             <div class="control-field">
               <div class="control-field-head">
                 <label for="titleFontSelect" data-i18n="fontLabel">Month typeface</label>
@@ -1440,7 +1556,9 @@
         previewRegion: 'Wallpaper preview',
         controlsRegion: 'Customization and download',
         faceUnlock: 'Unlocked by face',
-        lockscreenToggle: 'Android lock screen',
+        previewDevice: 'Preview device',
+        lockscreenAndroid: 'Android lock screen',
+        lockscreenIphone: 'iPhone lock screen',
         zoomToggle: 'Simulate Android zoom (+10%)',
         monthHeading: 'Month of 2027',
         prevMonth: 'Previous month',
@@ -1452,15 +1570,17 @@
         textColorLabel: 'Text color',
         textWhite: 'White',
         textBlack: 'Black',
+        textAuto: 'Auto',
+        textAutoHint: 'Black on light months, white on dark months',
         exportHeading: 'Lossless export',
         downloadZip: 'Download all 12 months (.ZIP)',
         share: 'Save / Share to Photos',
         fallbackHint: "If the download didn't start, press and hold the image to save it.",
         fallbackAlt: 'Generated PNG wallpaper',
         settingsHeading: 'Fine-tuning (optional)',
-        resolutionLabel: 'Export resolution',
-        resolution4k: '4K (2160 × 4820 px)',
-        resolutionNative: 'Standard (1280 × 2856 px)',
+        sizeLabel: 'Phone size',
+        sizeAny: 'Any phone',
+        sizeStandard: 'Standard',
         fontLabel: 'Month typeface',
         fontDefault: 'Inter Tight (default)',
         marginLabel: 'Safe side margin',
@@ -1470,8 +1590,8 @@
         resetDone: 'Default settings restored',
         generatingPng: 'Generating PNG...',
         packingZip: 'Packing .ZIP file...',
-        errorPng: 'Could not generate the PNG. Try the standard resolution.',
-        errorZip: 'Could not generate the ZIP. Try the standard resolution.',
+        errorPng: 'Could not generate the PNG. Try a smaller phone size.',
+        errorZip: 'Could not generate the ZIP. Try a smaller phone size.',
         errorShare: 'Could not open the share menu.',
         swatches: ['Background', 'Tile', 'Text'],
         seasons: ['Winter', 'Spring', 'Summer', 'Autumn'],
@@ -1490,7 +1610,7 @@
           'Wine red',
         ],
         metaRows: (rows, days) => `${rows} rows · ${days} days`,
-        downloadSingle: (is4K, month) => `Download ${is4K ? '4K' : 'standard'} PNG (${month})`,
+        downloadSingle: (is4K, month) => `Download ${is4K ? '4K ' : ''}PNG (${month})`,
         generatingZip: (n) => `Generating ${n} / 12...`,
         downloaded: (name) => `Downloaded: ${name}`,
         zipReady: (size) => `ZIP ready (${size}): 12 months of ${YEAR}`,
@@ -1504,7 +1624,9 @@
         previewRegion: 'Previsualización del fondo de pantalla',
         controlsRegion: 'Personalización y descarga',
         faceUnlock: 'Desbloqueado con la cara',
-        lockscreenToggle: 'Pantalla de bloqueo Android',
+        previewDevice: 'Móvil de la vista previa',
+        lockscreenAndroid: 'Pantalla de bloqueo Android',
+        lockscreenIphone: 'Pantalla de bloqueo iPhone',
         zoomToggle: 'Simular zoom Android (+10%)',
         monthHeading: 'Mes de 2027',
         prevMonth: 'Mes anterior',
@@ -1516,15 +1638,17 @@
         textColorLabel: 'Color del texto',
         textWhite: 'Blanco',
         textBlack: 'Negro',
+        textAuto: 'Auto',
+        textAutoHint: 'Negro en los meses claros, blanco en los oscuros',
         exportHeading: 'Exportación sin pérdida',
         downloadZip: 'Descargar los 12 meses (.ZIP)',
         share: 'Guardar / Compartir en Fotos',
         fallbackHint: 'Si no se descargó automáticamente, mantén pulsada la imagen para guardarla.',
         fallbackAlt: 'Fondo de pantalla PNG generado',
         settingsHeading: 'Ajustes finos (opcional)',
-        resolutionLabel: 'Resolución de exportación',
-        resolution4k: '4K (2160 × 4820 px)',
-        resolutionNative: 'Estándar (1280 × 2856 px)',
+        sizeLabel: 'Tamaño del móvil',
+        sizeAny: 'Cualquier móvil',
+        sizeStandard: 'Estándar',
         fontLabel: 'Tipografía del mes',
         fontDefault: 'Inter Tight (predeterminada)',
         marginLabel: 'Margen lateral de seguridad',
@@ -1534,8 +1658,8 @@
         resetDone: 'Ajustes predeterminados restablecidos',
         generatingPng: 'Generando PNG...',
         packingZip: 'Empaquetando archivo .ZIP...',
-        errorPng: 'Error al generar el PNG. Prueba con resolución estándar.',
-        errorZip: 'Error al generar el ZIP. Prueba con resolución estándar.',
+        errorPng: 'Error al generar el PNG. Prueba con un tamaño más pequeño.',
+        errorZip: 'Error al generar el ZIP. Prueba con un tamaño más pequeño.',
         errorShare: 'No se pudo abrir el menú de compartir.',
         swatches: ['Fondo', 'Casilla', 'Texto'],
         seasons: ['Invierno', 'Primavera', 'Verano', 'Otoño'],
@@ -1554,7 +1678,7 @@
           'Rojo vino',
         ],
         metaRows: (rows, days) => `${rows} filas · ${days} días`,
-        downloadSingle: (is4K, month) => `Descargar PNG ${is4K ? '4K' : 'estándar'} (${month})`,
+        downloadSingle: (is4K, month) => `Descargar PNG ${is4K ? '4K ' : ''}(${month})`,
         generatingZip: (n) => `Generando ${n} / 12...`,
         downloaded: (name) => `Descargado: ${name}`,
         zipReady: (size) => `ZIP listo (${size}): 12 meses de ${YEAR}`,
@@ -1568,7 +1692,9 @@
         previewRegion: 'Previsualització del fons de pantalla',
         controlsRegion: 'Personalització i baixada',
         faceUnlock: 'Desbloquejat amb la cara',
-        lockscreenToggle: 'Pantalla de bloqueig Android',
+        previewDevice: 'Mòbil de la previsualització',
+        lockscreenAndroid: 'Pantalla de bloqueig Android',
+        lockscreenIphone: 'Pantalla de bloqueig iPhone',
         zoomToggle: 'Simula el zoom Android (+10%)',
         monthHeading: 'Mes del 2027',
         prevMonth: 'Mes anterior',
@@ -1580,15 +1706,17 @@
         textColorLabel: 'Color del text',
         textWhite: 'Blanc',
         textBlack: 'Negre',
+        textAuto: 'Auto',
+        textAutoHint: 'Negre en els mesos clars, blanc en els foscos',
         exportHeading: 'Exportació sense pèrdua',
         downloadZip: 'Baixa els 12 mesos (.ZIP)',
         share: 'Desa / Comparteix a Fotos',
         fallbackHint: "Si no s'ha baixat automàticament, mantén premuda la imatge per desar-la.",
         fallbackAlt: 'Fons de pantalla PNG generat',
         settingsHeading: 'Ajustos fins (opcional)',
-        resolutionLabel: "Resolució d'exportació",
-        resolution4k: '4K (2160 × 4820 px)',
-        resolutionNative: 'Estàndard (1280 × 2856 px)',
+        sizeLabel: 'Mida del mòbil',
+        sizeAny: 'Qualsevol mòbil',
+        sizeStandard: 'Estàndard',
         fontLabel: 'Tipografia del mes',
         fontDefault: 'Inter Tight (predeterminada)',
         marginLabel: 'Marge lateral de seguretat',
@@ -1598,8 +1726,8 @@
         resetDone: 'Ajustos predeterminats restablerts',
         generatingPng: 'Generant PNG...',
         packingZip: 'Empaquetant el fitxer .ZIP...',
-        errorPng: 'Error en generar el PNG. Prova amb la resolució estàndard.',
-        errorZip: 'Error en generar el ZIP. Prova amb la resolució estàndard.',
+        errorPng: 'Error en generar el PNG. Prova amb una mida més petita.',
+        errorZip: 'Error en generar el ZIP. Prova amb una mida més petita.',
         errorShare: "No s'ha pogut obrir el menú de compartir.",
         swatches: ['Fons', 'Casella', 'Text'],
         seasons: ['Hivern', 'Primavera', 'Estiu', 'Tardor'],
@@ -1618,7 +1746,7 @@
           'Vermell vi',
         ],
         metaRows: (rows, days) => `${rows} files · ${days} dies`,
-        downloadSingle: (is4K, month) => `Baixa el PNG ${is4K ? '4K' : 'natiu'} (${month})`,
+        downloadSingle: (is4K, month) => `Baixa el PNG ${is4K ? '4K ' : ''}(${month})`,
         generatingZip: (n) => `Generant ${n} / 12...`,
         downloaded: (name) => `Baixat: ${name}`,
         zipReady: (size) => `ZIP a punt (${size}): 12 mesos del ${YEAR}`,
@@ -1632,7 +1760,9 @@
         previewRegion: 'Vorschau des Hintergrundbilds',
         controlsRegion: 'Anpassung und Download',
         faceUnlock: 'Per Gesicht entsperrt',
-        lockscreenToggle: 'Android-Sperrbildschirm',
+        previewDevice: 'Gerät der Vorschau',
+        lockscreenAndroid: 'Android-Sperrbildschirm',
+        lockscreenIphone: 'iPhone-Sperrbildschirm',
         zoomToggle: 'Android-Zoom simulieren (+10 %)',
         monthHeading: 'Monat 2027',
         prevMonth: 'Vorheriger Monat',
@@ -1644,15 +1774,17 @@
         textColorLabel: 'Textfarbe',
         textWhite: 'Weiß',
         textBlack: 'Schwarz',
+        textAuto: 'Auto',
+        textAutoHint: 'Schwarz in hellen Monaten, Weiß in dunklen',
         exportHeading: 'Verlustfreier Export',
         downloadZip: 'Alle 12 Monate herunterladen (.ZIP)',
         share: 'In Fotos speichern / teilen',
         fallbackHint: 'Falls der Download nicht gestartet ist, halte das Bild gedrückt, um es zu speichern.',
         fallbackAlt: 'Erzeugtes PNG-Hintergrundbild',
         settingsHeading: 'Feinabstimmung (optional)',
-        resolutionLabel: 'Exportauflösung',
-        resolution4k: '4K (2160 × 4820 px)',
-        resolutionNative: 'Standard (1280 × 2856 px)',
+        sizeLabel: 'Handygröße',
+        sizeAny: 'Jedes Handy',
+        sizeStandard: 'Standard',
         fontLabel: 'Schriftart des Monats',
         fontDefault: 'Inter Tight (Standard)',
         marginLabel: 'Seitlicher Sicherheitsrand',
@@ -1662,8 +1794,8 @@
         resetDone: 'Standardeinstellungen wiederhergestellt',
         generatingPng: 'PNG wird erstellt...',
         packingZip: 'ZIP-Datei wird gepackt...',
-        errorPng: 'PNG konnte nicht erstellt werden. Versuche die Standardauflösung.',
-        errorZip: 'ZIP konnte nicht erstellt werden. Versuche die Standardauflösung.',
+        errorPng: 'PNG konnte nicht erstellt werden. Versuche eine kleinere Größe.',
+        errorZip: 'ZIP konnte nicht erstellt werden. Versuche eine kleinere Größe.',
         errorShare: 'Das Teilen-Menü konnte nicht geöffnet werden.',
         swatches: ['Hintergrund', 'Kachel', 'Text'],
         seasons: ['Winter', 'Frühling', 'Sommer', 'Herbst'],
@@ -1682,7 +1814,7 @@
           'Weinrot',
         ],
         metaRows: (rows, days) => `${rows} Zeilen · ${days} Tage`,
-        downloadSingle: (is4K, month) => `${is4K ? '4K-PNG' : 'Standard-PNG'} herunterladen (${month})`,
+        downloadSingle: (is4K, month) => `${is4K ? '4K-PNG' : 'PNG'} herunterladen (${month})`,
         generatingZip: (n) => `${n} / 12 wird erstellt...`,
         downloaded: (name) => `Heruntergeladen: ${name}`,
         zipReady: (size) => `ZIP fertig (${size}): 12 Monate ${YEAR}`,
@@ -1696,7 +1828,9 @@
         previewRegion: '壁紙のプレビュー',
         controlsRegion: 'カスタマイズとダウンロード',
         faceUnlock: '顔認証でロック解除しました',
-        lockscreenToggle: 'Androidのロック画面',
+        previewDevice: 'プレビューの機種',
+        lockscreenAndroid: 'Androidのロック画面',
+        lockscreenIphone: 'iPhoneのロック画面',
         zoomToggle: 'Androidのズームを再現 (+10%)',
         monthHeading: '2027年の月',
         prevMonth: '前の月',
@@ -1708,15 +1842,17 @@
         textColorLabel: '文字の色',
         textWhite: '白',
         textBlack: '黒',
+        textAuto: '自動',
+        textAutoHint: '明るい月は黒、暗い月は白',
         exportHeading: 'ロスレス書き出し',
         downloadZip: '12か月分をまとめてダウンロード (.ZIP)',
         share: '写真に保存 / 共有',
         fallbackHint: 'ダウンロードが始まらない場合は、画像を長押しして保存してください。',
         fallbackAlt: '生成されたPNG壁紙',
         settingsHeading: '微調整（任意）',
-        resolutionLabel: '書き出し解像度',
-        resolution4k: '4K (2160 × 4820 px)',
-        resolutionNative: '標準 (1280 × 2856 px)',
+        sizeLabel: '機種のサイズ',
+        sizeAny: 'すべての機種',
+        sizeStandard: '標準',
         fontLabel: '月名の書体',
         fontDefault: 'Inter Tight（標準）',
         marginLabel: '左右の安全マージン',
@@ -1726,8 +1862,8 @@
         resetDone: '初期設定に戻しました',
         generatingPng: 'PNGを生成中...',
         packingZip: 'ZIPファイルを作成中...',
-        errorPng: 'PNGを生成できませんでした。標準解像度をお試しください。',
-        errorZip: 'ZIPを生成できませんでした。標準解像度をお試しください。',
+        errorPng: 'PNGを生成できませんでした。小さいサイズをお試しください。',
+        errorZip: 'ZIPを生成できませんでした。小さいサイズをお試しください。',
         errorShare: '共有メニューを開けませんでした。',
         swatches: ['背景', 'マス', '文字'],
         seasons: ['冬', '春', '夏', '秋'],
@@ -1746,7 +1882,7 @@
           'ワインレッド',
         ],
         metaRows: (rows, days) => `${rows}行 · ${days}日`,
-        downloadSingle: (is4K, month) => `${is4K ? '4K' : '標準'} PNGをダウンロード (${month})`,
+        downloadSingle: (is4K, month) => `${is4K ? '4K ' : ''}PNGをダウンロード (${month})`,
         generatingZip: (n) => `生成中 ${n} / 12...`,
         downloaded: (name) => `ダウンロード完了: ${name}`,
         zipReady: (size) => `ZIPの準備ができました (${size}): ${YEAR}年の12か月分`,
@@ -1796,8 +1932,28 @@
       },
     ];
 
-    // Color de todo el texto del fondo de pantalla (elección global para los 12 meses)
+    // Color de todo el texto del fondo de pantalla (elección global: 'white', 'black' o 'auto')
     const TEXT_COLORS = { white: '#FFFFFF', black: '#000000' };
+
+    // Tamaños de pantalla en píxeles (fichas técnicas de Apple, Google y Samsung)
+    const PHONE_SIZES = [
+      { id: '4k', group: 'any', name: '4K', w: 2160, h: 4820 },
+      { id: 'standard', group: 'any', w: 1280, h: 2856 },
+      { id: 'ip-mini', group: 'iphone', name: 'iPhone 12 mini, 13 mini', w: 1080, h: 2340 },
+      { id: 'ip-1170', group: 'iphone', name: 'iPhone 12, 13, 14, 16e, 17e', w: 1170, h: 2532 },
+      { id: 'ip-1179', group: 'iphone', name: 'iPhone 14 Pro, 15, 15 Pro, 16', w: 1179, h: 2556 },
+      { id: 'ip-1206', group: 'iphone', name: 'iPhone 16 Pro, 17, 17 Pro, 18 Pro', w: 1206, h: 2622 },
+      { id: 'ip-air', group: 'iphone', name: 'iPhone Air', w: 1260, h: 2736 },
+      { id: 'ip-1284', group: 'iphone', name: 'iPhone 12 / 13 Pro Max, 14 Plus', w: 1284, h: 2778 },
+      { id: 'ip-1290', group: 'iphone', name: 'iPhone 14 / 15 Pro Max, 15 / 16 Plus', w: 1290, h: 2796 },
+      { id: 'ip-1320', group: 'iphone', name: 'iPhone 16 / 17 / 18 Pro Max', w: 1320, h: 2868 },
+      { id: 'gs', group: 'android', name: 'Galaxy S24, S25, S26', w: 1080, h: 2340 },
+      { id: 'gs-plus', group: 'android', name: 'Galaxy S24 / S25 / S26 Plus, Ultra', w: 1440, h: 3120 },
+      { id: 'px-8', group: 'android', name: 'Pixel 7, 8, 8a', w: 1080, h: 2400 },
+      { id: 'px', group: 'android', name: 'Pixel 9, 10, 11', w: 1080, h: 2424 },
+      { id: 'px-pro', group: 'android', name: 'Pixel 9 / 10 / 11 Pro', w: 1280, h: 2856 },
+      { id: 'px-xl', group: 'android', name: 'Pixel 9 / 10 / 11 Pro XL', w: 1344, h: 2992 },
+    ];
 
     const DEFAULTS = {
       width: 2160,
@@ -1814,6 +1970,8 @@
       showLockscreen: true,
       simulateZoom: true,
       textColor: 'white',
+      previewDevice: 'android', // 'android' | 'iphone' (solo vista previa)
+      sizeId: '4k',
       ...DEFAULTS,
     };
 
@@ -1834,6 +1992,23 @@
       }
 
       return { year, monthIndex, totalDays, startCol, rows, weekends, firstWeekdayJs: firstDate.getDay() };
+    }
+
+    /** Contraste WCAG del blanco sobre un color hexadecimal (1 a 21) */
+    function whiteContrast(hex) {
+      const [r, g, b] = [1, 3, 5].map((i) => {
+        const v = parseInt(hex.slice(i, i + 2), 16) / 255;
+        return v <= 0.04045 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4;
+      });
+      return 1.05 / (0.2126 * r + 0.7152 * g + 0.0722 * b + 0.05);
+    }
+
+    /** En 'auto', negro sobre los fondos donde el blanco se lee mal (contraste menor que 3) */
+    function getTextHex(mode, monthIndex) {
+      if (mode === 'auto') {
+        return whiteContrast(PALETTES[monthIndex].bg) < 3 ? TEXT_COLORS.black : TEXT_COLORS.white;
+      }
+      return TEXT_COLORS[mode] || TEXT_COLORS.white;
     }
 
     /* ==========================================================================
@@ -1890,7 +2065,7 @@
 
     function drawWallpaper(ctx, W, H, monthIndex, langCode, cfg) {
       const palette = PALETTES[monthIndex];
-      const textHex = TEXT_COLORS[cfg.textColor] || TEXT_COLORS.white;
+      const textHex = getTextHex(cfg.textColor, monthIndex);
       const lang = LANGUAGES[langCode];
       const cal = getMonthCalendarData(YEAR, monthIndex);
 
@@ -2208,7 +2383,12 @@
     const mobileFallbackBox = document.getElementById('mobileFallbackBox');
     const fallbackMeta = document.getElementById('fallbackMeta');
     const fallbackImage = document.getElementById('fallbackImage');
-    const resolutionSelect = document.getElementById('resolutionSelect');
+    const sizeSelect = document.getElementById('sizeSelect');
+    const deviceOptions = document.getElementById('deviceOptions');
+    const lockscreenLabel = document.getElementById('lockscreenLabel');
+    const phoneMockup = document.getElementById('phoneMockup');
+    const previewFrame = document.getElementById('previewFrame');
+    const lsClock = document.getElementById('lsClock');
     const titleFontSelect = document.getElementById('titleFontSelect');
     const marginSlider = document.getElementById('marginSlider');
     const marginValue = document.getElementById('marginValue');
@@ -2269,6 +2449,7 @@
       toastEl.classList.remove('is-visible');
       applyTranslations();
       buildMonthButtons();
+      buildSizeOptions();
       syncUI();
       waitForFontsSilently(); // Las fuentes japonesas se cargan al usarse por primera vez
     }
@@ -2322,6 +2503,21 @@
       }
     }
 
+    function buildSizeOptions() {
+      const t = ui();
+      const groups = { any: t.sizeAny, iphone: 'iPhone', android: 'Android' };
+      sizeSelect.innerHTML = '';
+      Object.entries(groups).forEach(([group, label]) => {
+        const optgroup = document.createElement('optgroup');
+        optgroup.label = label;
+        PHONE_SIZES.filter((size) => size.group === group).forEach((size) => {
+          optgroup.append(new Option(`${size.name || t.sizeStandard} · ${size.w} × ${size.h} px`, size.id));
+        });
+        sizeSelect.append(optgroup);
+      });
+      sizeSelect.value = state.sizeId;
+    }
+
     function buildLangPills() {
       langPills.innerHTML = '';
       Object.values(LANGUAGES).forEach((lang) => {
@@ -2349,7 +2545,7 @@
       const swatches = [
         { label: t.swatches[0], hex: p.bg },
         { label: t.swatches[1], hex: p.tile },
-        { label: t.swatches[2], hex: TEXT_COLORS[state.textColor] },
+        { label: t.swatches[2], hex: getTextHex(state.textColor, state.monthIndex) },
       ];
 
       paletteSwatches.innerHTML = swatches
@@ -2397,9 +2593,24 @@
         btn.setAttribute('aria-pressed', String(isActive));
       });
 
-      lockscreenOverlay.classList.toggle('is-dark-ink', state.textColor === 'black');
+      const isIphone = state.previewDevice === 'iphone';
+      deviceOptions.querySelectorAll('.device-btn').forEach((btn) => {
+        const isActive = btn.dataset.device === state.previewDevice;
+        btn.classList.toggle('is-active', isActive);
+        btn.setAttribute('aria-pressed', String(isActive));
+      });
+      phoneMockup.classList.toggle('is-iphone', isIphone);
+      previewFrame.style.aspectRatio = `${state.width} / ${state.height}`;
+      lockscreenLabel.textContent = isIphone ? ui().lockscreenIphone : ui().lockscreenAndroid;
+      lsClock.textContent = isIphone ? '9:41' : '09 41';
+      // El zoom del sistema solo se simula en Android
+      zoomToggle.disabled = isIphone;
+      zoomToggle.setAttribute('aria-checked', String(state.simulateZoom && !isIphone));
+
+      const isBlackText = getTextHex(state.textColor, state.monthIndex) === TEXT_COLORS.black;
+      lockscreenOverlay.classList.toggle('is-dark-ink', isBlackText);
       lockscreenOverlay.classList.toggle('is-hidden', !state.showLockscreen);
-      previewCanvas.classList.toggle('zoom-android', state.simulateZoom);
+      previewCanvas.classList.toggle('zoom-android', state.simulateZoom && !isIphone);
 
       const dayName = lang.weekdaysShortLock[cal.firstWeekdayJs];
       const monthAbbr = lang.monthsShort[state.monthIndex];
@@ -2550,7 +2761,6 @@
 
     zoomToggle.addEventListener('click', () => {
       state.simulateZoom = !state.simulateZoom;
-      zoomToggle.setAttribute('aria-checked', String(state.simulateZoom));
       syncUI();
     });
 
@@ -2565,10 +2775,19 @@
     downloadZipBtn.addEventListener('click', handleDownloadZip);
     shareBtn.addEventListener('click', handleShare);
 
-    resolutionSelect.addEventListener('change', (e) => {
-      const [w, h] = e.target.value.split('x').map(Number);
-      state.width = w;
-      state.height = h;
+    deviceOptions.addEventListener('click', (e) => {
+      const btn = e.target.closest('.device-btn');
+      if (!btn) return;
+      state.previewDevice = btn.dataset.device;
+      syncUI();
+    });
+
+    sizeSelect.addEventListener('change', () => {
+      const size = PHONE_SIZES.find((item) => item.id === sizeSelect.value);
+      state.sizeId = size.id;
+      state.width = size.w;
+      state.height = size.h;
+      if (size.group !== 'any') state.previewDevice = size.group; // La vista previa sigue al móvil elegido
       syncUI();
     });
 
@@ -2597,8 +2816,8 @@
     });
 
     resetSettingsBtn.addEventListener('click', () => {
-      Object.assign(state, DEFAULTS);
-      resolutionSelect.value = `${DEFAULTS.width}x${DEFAULTS.height}`;
+      const { width, height } = state; // El tamaño del móvil no forma parte de los ajustes finos
+      Object.assign(state, DEFAULTS, { width, height });
       titleFontSelect.value = DEFAULTS.titleFont;
       marginSlider.value = String(DEFAULTS.sideMarginPct);
       marginValue.textContent = `${DEFAULTS.sideMarginPct.toFixed(1)}%`;
