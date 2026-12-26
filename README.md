@@ -6,7 +6,7 @@
 A minimalist, in-browser studio for Android and iPhone lock screens.
 
 [![Live demo](https://img.shields.io/badge/Live_demo-open-621622?style=flat-square)](https://didi-gp.github.io/shibui-calendar/)
-[![Version](https://img.shields.io/badge/version-0.2.0-4C7394?style=flat-square)](https://github.com/didi-gp/shibui-calendar/releases)
+[![Version](https://img.shields.io/badge/version-0.3.0-4C7394?style=flat-square)](https://github.com/didi-gp/shibui-calendar/releases)
 [![License: MIT](https://img.shields.io/badge/license-MIT-6F8C7B?style=flat-square)](LICENSE)
 ![Dependencies: none](https://img.shields.io/badge/dependencies-none-A68E68?style=flat-square)
 ![Languages: 5](https://img.shields.io/badge/languages-EN_·_ES_·_CA_·_DE_·_JA-8E636A?style=flat-square)
@@ -27,18 +27,19 @@ Here, that means seasonal colors, clean editorial typography, no motivational qu
 
 - 📅 **Accurate 2027 calendars:** weeks start on Monday, and 6-row months (May and August) scale to fit.
 - 🎨 **12 seasonal palettes:** a vibrant, distinct color for every month, from January's winter blue to December's wine red.
-- 🔤 **White or black text:** switch the color of all the wallpaper text with one click.
+- 🔤 **White, black, or automatic text:** Auto uses black on the light months and white on the dark ones.
+- 📐 **Fits your phone:** pick your iPhone, Galaxy, or Pixel from the list, or export in 4K for any phone.
 - 🌍 **5 languages:** English, Español, Català, Deutsch, and 日本語, for both the wallpapers and the whole interface.
 - 🌗 **Dark and light studio:** switch with the sun / moon button. Your choice is remembered, and the wallpapers are unaffected.
-- 📱 **Realistic preview:** optional Android lock screen overlay and `+10%` Android zoom simulator.
+- 📱 **Realistic preview:** switch between Android and iPhone lock screens, with an optional `+10%` Android zoom simulator.
 - 📦 **Lossless export:** a single PNG, or all 12 months in one `.ZIP`.
 - 🔒 **Local and watermark-free:** every image is generated in your browser.
 
 ## 🚀 How to use
 
 1. **Open** the [studio](https://didi-gp.github.io/shibui-calendar/) on your computer or phone.
-2. **Choose** a language, a month, and white or black text. The <kbd>←</kbd> and <kbd>→</kbd> keys also change the month.
-3. **Download** the current month with **Download 4K PNG**, or the full year with **Download all 12 months (.ZIP)**.
+2. **Choose** a language, a month, a text color, and your phone size. The <kbd>←</kbd> and <kbd>→</kbd> keys also change the month.
+3. **Download** the current month with **Download PNG**, or the full year with **Download all 12 months (.ZIP)**.
 
 ## 🔍 More details
 
@@ -46,7 +47,7 @@ Here, that means seasonal colors, clean editorial typography, no motivational qu
 <summary><b>🎨 The 12 seasonal palettes</b></summary>
 <br>
 
-Seasons follow the Northern Hemisphere. Swatches show background and tile. Text is pure white by default, or pure black if you prefer.
+Seasons follow the Northern Hemisphere. Swatches show background and tile. Text is pure white by default. Choose Black, or Auto for black text from April to August and in February.
 
 | Month | Palette | Colors |
 | :--- | :--- | :--- |
@@ -73,7 +74,6 @@ The defaults should suit most modern Android phones and iPhones. If the clock, d
 
 | Setting | Default | Options |
 | :--- | :--- | :--- |
-| Export resolution | `2160 × 4820 px` (4K) | `1280 × 2856 px` (standard) |
 | Month typeface | Inter Tight | Playfair Display, Cormorant Garamond, Bodoni Moda |
 | Safe side margin | `13%` | `8–18%` |
 | Calendar vertical position | `29%` | `24–35%` |
