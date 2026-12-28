@@ -3,12 +3,12 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Shibui Calendar — 2027 Minimalist 4K Wallpapers</title>
+  <title>Shibui Calendar — Minimalist 4K Calendar Wallpapers</title>
 
   <!-- Metadatos SEO, tema y vistas previas para compartir el enlace -->
   <meta
     name="description"
-    content="Shibui Calendar: a minimalist studio for 2027 calendar wallpapers in lossless 4K PNG for Android and iPhone, inspired by the Japanese aesthetic of shibui. 12 seasonal palettes, 5 languages and ZIP download."
+    content="Shibui Calendar: a minimalist studio for calendar wallpapers in lossless 4K PNG for Android and iPhone, inspired by the Japanese aesthetic of shibui. 12 seasonal palettes, 5 languages and ZIP download."
   />
   <meta name="theme-color" content="#0a0a0c" />
 
@@ -23,18 +23,18 @@
 
   <!-- Open Graph -->
   <meta property="og:type" content="website" />
-  <meta property="og:title" content="Shibui Calendar — 2027 Minimalist 4K Wallpapers" />
+  <meta property="og:title" content="Shibui Calendar — Minimalist 4K Calendar Wallpapers" />
   <meta
     property="og:description"
-    content="Create and download 12 minimalist wallpapers for 2027 in 4K PNG (2160 × 4820 px), with seasonal palettes, 5 languages and a shibui aesthetic."
+    content="Create and download 12 minimalist calendar wallpapers in 4K PNG (2160 × 4820 px), with seasonal palettes, 5 languages and a shibui aesthetic."
   />
 
   <!-- Twitter Card -->
   <meta name="twitter:card" content="summary" />
-  <meta name="twitter:title" content="Shibui Calendar — 2027 Minimalist 4K Wallpapers" />
+  <meta name="twitter:title" content="Shibui Calendar — Minimalist 4K Calendar Wallpapers" />
   <meta
     name="twitter:description"
-    content="12 minimalist 2027 calendar wallpapers in lossless 4K PNG for Android and iPhone."
+    content="12 minimalist calendar wallpapers in lossless 4K PNG for Android and iPhone."
   />
 
   <!-- Favicon SVG minimalista en línea (granate #621622 con retícula de puntos crema) -->
@@ -696,6 +696,21 @@
       transform: scale(0.95);
     }
 
+    .nav-icon-btn:disabled {
+      opacity: 0.35;
+      cursor: default;
+      pointer-events: none;
+    }
+
+    .year-value {
+      min-width: 48px;
+      text-align: center;
+      font-size: 15px;
+      font-weight: 600;
+      font-variant-numeric: tabular-nums;
+      color: var(--text-strong);
+    }
+
     /* Cuadrícula de 12 meses */
     .months-grid {
       display: grid;
@@ -848,8 +863,8 @@
       color: var(--text-dim);
     }
 
-    /* Color del texto del fondo de pantalla: blanco o negro */
-    .text-color-row {
+    /* Fila de opciones en pastilla (color del texto, inicio de la semana) */
+    .option-row {
       display: flex;
       flex-wrap: wrap;
       align-items: center;
@@ -859,13 +874,13 @@
       border-top: 1px solid var(--border-subtle);
     }
 
-    .text-color-label {
+    .option-label {
       font-size: 13px;
       font-weight: 500;
       color: var(--text-main);
     }
 
-    .text-color-options {
+    .option-group {
       display: inline-flex;
       gap: 4px;
       padding: 4px;
@@ -874,7 +889,7 @@
       border: 1px solid var(--border-subtle);
     }
 
-    .text-color-btn {
+    .option-btn {
       display: inline-flex;
       align-items: center;
       gap: 7px;
@@ -886,11 +901,15 @@
       transition: color 0.18s ease, background-color 0.18s ease;
     }
 
-    .text-color-btn:hover {
+    .option-btn.is-plain {
+      padding-left: 14px;
+    }
+
+    .option-btn:hover {
       color: var(--text-main);
     }
 
-    .text-color-btn.is-active {
+    .option-btn.is-active {
       background: var(--solid-bg);
       color: var(--solid-text);
       font-weight: 600;
@@ -1199,11 +1218,11 @@
       </button>
       <h1 class="studio-title"><span class="title-kanji" lang="ja" aria-hidden="true">渋い</span>Shibui Calendar</h1>
       <p class="studio-subtitle" data-i18n="subtitle">
-        Minimalist 2027 wallpapers inspired by the Japanese aesthetic of shibui: quiet, serene, understated beauty.
+        Minimalist calendar wallpapers inspired by the Japanese aesthetic of shibui: quiet, serene, understated beauty.
       </p>
       <div class="badge-pill">
         <span class="badge-dot" id="headerAccentDot"></span>
-        <span data-i18n="badge">Shibui (渋い) · 2027 Collection · 4K PNG for Android and iPhone</span>
+        <span data-i18n="badge">Shibui (渋い) · 4K PNG for Android and iPhone</span>
       </div>
     </header>
 
@@ -1276,10 +1295,26 @@
           <div class="lang-pills" id="langPills"></div>
         </div>
 
-        <!-- 2. Selector de mes (cuadrícula + Anterior/Siguiente) -->
+        <!-- 2. Selector de año y mes, e inicio de la semana -->
         <div class="panel-card">
           <div class="panel-heading-row">
-            <h2 class="panel-label" data-i18n="monthHeading">Month of 2027</h2>
+            <h2 class="panel-label" data-i18n="yearHeading">Year</h2>
+            <div class="month-nav-group">
+              <button type="button" class="nav-icon-btn" id="prevYearBtn" data-i18n-aria-label="prevYear" data-i18n-title="prevYear" aria-label="Previous year" title="Previous year">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7" />
+                </svg>
+              </button>
+              <span class="year-value" id="yearValue" aria-live="polite"></span>
+              <button type="button" class="nav-icon-btn" id="nextYearBtn" data-i18n-aria-label="nextYear" data-i18n-title="nextYear" aria-label="Next year" title="Next year">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
+                </svg>
+              </button>
+            </div>
+          </div>
+          <div class="panel-heading-row">
+            <h2 class="panel-label" data-i18n="monthHeading">Month</h2>
             <div class="month-nav-group">
               <button type="button" class="nav-icon-btn" id="prevMonthBtn" data-i18n-aria-label="prevMonth" data-i18n-title="prevMonthHint" aria-label="Previous month" title="Previous month (←)">
                 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
@@ -1294,6 +1329,13 @@
             </div>
           </div>
           <div class="months-grid" id="monthsGrid"></div>
+          <div class="option-row">
+            <span class="option-label" id="weekStartLabel" data-i18n="weekStartLabel">Week starts on</span>
+            <div class="option-group" id="weekStartOptions" role="group" aria-labelledby="weekStartLabel">
+              <button type="button" class="option-btn is-plain is-active" data-week-start="monday" aria-pressed="true" data-i18n="weekMonday">Monday</button>
+              <button type="button" class="option-btn is-plain" data-week-start="sunday" aria-pressed="false" data-i18n="weekSunday">Sunday</button>
+            </div>
+          </div>
         </div>
 
         <!-- 3. Paleta estacional del mes activo -->
@@ -1306,18 +1348,18 @@
             </div>
             <div class="swatches-group" id="paletteSwatches"></div>
           </div>
-          <div class="text-color-row">
-            <span class="text-color-label" id="textColorLabel" data-i18n="textColorLabel">Text color</span>
-            <div class="text-color-options" id="textColorOptions" role="group" aria-labelledby="textColorLabel">
-              <button type="button" class="text-color-btn is-active" data-text-color="white" aria-pressed="true">
+          <div class="option-row">
+            <span class="option-label" id="textColorLabel" data-i18n="textColorLabel">Text color</span>
+            <div class="option-group" id="textColorOptions" role="group" aria-labelledby="textColorLabel">
+              <button type="button" class="option-btn is-active" data-text-color="white" aria-pressed="true">
                 <span class="text-color-dot" style="background:#FFFFFF"></span>
                 <span data-i18n="textWhite">White</span>
               </button>
-              <button type="button" class="text-color-btn" data-text-color="black" aria-pressed="false">
+              <button type="button" class="option-btn" data-text-color="black" aria-pressed="false">
                 <span class="text-color-dot" style="background:#000000"></span>
                 <span data-i18n="textBlack">Black</span>
               </button>
-              <button type="button" class="text-color-btn" data-text-color="auto" aria-pressed="false" data-i18n-title="textAutoHint" title="Black on light months, white on dark months">
+              <button type="button" class="option-btn" data-text-color="auto" aria-pressed="false" data-i18n-title="textAutoHint" title="Black on light months, white on dark months">
                 <span class="text-color-dot" style="background:linear-gradient(90deg, #FFFFFF 50%, #000000 50%)"></span>
                 <span data-i18n="textAuto">Auto</span>
               </button>
@@ -1463,9 +1505,12 @@
     }
 
     /* ==========================================================================
-       1. DATOS MAESTROS: IDIOMAS, PALETAS ESTACIONALES 2027 Y CONFIGURACIÓN
+       1. DATOS MAESTROS: IDIOMAS, PALETAS ESTACIONALES Y CONFIGURACIÓN
        ========================================================================== */
-    const YEAR = 2027;
+    const MIN_YEAR = 2027;
+    const MAX_YEAR = 2099;
+    // Se abre en el año en curso (2027 como mínimo), así no hay que actualizarlo a mano
+    const INITIAL_YEAR = Math.min(MAX_YEAR, Math.max(MIN_YEAR, new Date().getFullYear()));
 
     const LANGUAGES = {
       en: {
@@ -1548,9 +1593,9 @@
      */
     const UI_STRINGS = {
       en: {
-        docTitle: 'Shibui Calendar — 2027 Minimalist 4K Wallpapers',
-        badge: 'Shibui (渋い) · 2027 Collection · 4K PNG for Android and iPhone',
-        subtitle: 'Minimalist 2027 wallpapers inspired by the Japanese aesthetic of shibui: quiet, serene, understated beauty.',
+        docTitle: 'Shibui Calendar — {year} Minimalist 4K Wallpapers',
+        badge: 'Shibui (渋い) · {year} Collection · 4K PNG for Android and iPhone',
+        subtitle: 'Minimalist {year} wallpapers inspired by the Japanese aesthetic of shibui: quiet, serene, understated beauty.',
         themeToLight: 'Switch to light mode',
         themeToDark: 'Switch to dark mode',
         previewRegion: 'Wallpaper preview',
@@ -1560,7 +1605,13 @@
         lockscreenAndroid: 'Android lock screen',
         lockscreenIphone: 'iPhone lock screen',
         zoomToggle: 'Simulate Android zoom (+10%)',
-        monthHeading: 'Month of 2027',
+        yearHeading: 'Year',
+        prevYear: 'Previous year',
+        nextYear: 'Next year',
+        monthHeading: 'Month',
+        weekStartLabel: 'Week starts on',
+        weekMonday: 'Monday',
+        weekSunday: 'Sunday',
         prevMonth: 'Previous month',
         prevMonthHint: 'Previous month (←)',
         nextMonth: 'Next month',
@@ -1613,12 +1664,12 @@
         downloadSingle: (is4K, month) => `Download ${is4K ? '4K ' : ''}PNG (${month})`,
         generatingZip: (n) => `Generating ${n} / 12...`,
         downloaded: (name) => `Downloaded: ${name}`,
-        zipReady: (size) => `ZIP ready (${size}): 12 months of ${YEAR}`,
+        zipReady: (size, year) => `ZIP ready (${size}): 12 months of ${year}`,
       },
       es: {
-        docTitle: 'Shibui Calendar — Fondos de pantalla minimalistas 4K 2027',
-        badge: 'Shibui (渋い) · Colección 2027 · PNG 4K para Android y iPhone',
-        subtitle: 'Fondos de pantalla minimalistas de 2027 inspirados en la estética japonesa shibui: belleza discreta, serena y sin estridencias.',
+        docTitle: 'Shibui Calendar — Fondos de pantalla minimalistas 4K {year}',
+        badge: 'Shibui (渋い) · Colección {year} · PNG 4K para Android y iPhone',
+        subtitle: 'Fondos de pantalla minimalistas de {year} inspirados en la estética japonesa shibui: belleza discreta, serena y sin estridencias.',
         themeToLight: 'Cambiar a modo claro',
         themeToDark: 'Cambiar a modo oscuro',
         previewRegion: 'Previsualización del fondo de pantalla',
@@ -1628,7 +1679,13 @@
         lockscreenAndroid: 'Pantalla de bloqueo Android',
         lockscreenIphone: 'Pantalla de bloqueo iPhone',
         zoomToggle: 'Simular zoom Android (+10%)',
-        monthHeading: 'Mes de 2027',
+        yearHeading: 'Año',
+        prevYear: 'Año anterior',
+        nextYear: 'Año siguiente',
+        monthHeading: 'Mes',
+        weekStartLabel: 'La semana empieza el',
+        weekMonday: 'Lunes',
+        weekSunday: 'Domingo',
         prevMonth: 'Mes anterior',
         prevMonthHint: 'Mes anterior (←)',
         nextMonth: 'Mes siguiente',
@@ -1681,12 +1738,12 @@
         downloadSingle: (is4K, month) => `Descargar PNG ${is4K ? '4K ' : ''}(${month})`,
         generatingZip: (n) => `Generando ${n} / 12...`,
         downloaded: (name) => `Descargado: ${name}`,
-        zipReady: (size) => `ZIP listo (${size}): 12 meses de ${YEAR}`,
+        zipReady: (size, year) => `ZIP listo (${size}): 12 meses de ${year}`,
       },
       ca: {
-        docTitle: 'Shibui Calendar — Fons de pantalla minimalistes 4K 2027',
-        badge: 'Shibui (渋い) · Col·lecció 2027 · PNG 4K per a Android i iPhone',
-        subtitle: "Fons de pantalla minimalistes del 2027 inspirats en l'estètica japonesa shibui: bellesa discreta, serena i sense estridències.",
+        docTitle: 'Shibui Calendar — Fons de pantalla minimalistes 4K {year}',
+        badge: 'Shibui (渋い) · Col·lecció {year} · PNG 4K per a Android i iPhone',
+        subtitle: "Fons de pantalla minimalistes del {year} inspirats en l'estètica japonesa shibui: bellesa discreta, serena i sense estridències.",
         themeToLight: 'Canvia al mode clar',
         themeToDark: 'Canvia al mode fosc',
         previewRegion: 'Previsualització del fons de pantalla',
@@ -1696,7 +1753,13 @@
         lockscreenAndroid: 'Pantalla de bloqueig Android',
         lockscreenIphone: 'Pantalla de bloqueig iPhone',
         zoomToggle: 'Simula el zoom Android (+10%)',
-        monthHeading: 'Mes del 2027',
+        yearHeading: 'Any',
+        prevYear: 'Any anterior',
+        nextYear: 'Any següent',
+        monthHeading: 'Mes',
+        weekStartLabel: 'La setmana comença el',
+        weekMonday: 'Dilluns',
+        weekSunday: 'Diumenge',
         prevMonth: 'Mes anterior',
         prevMonthHint: 'Mes anterior (←)',
         nextMonth: 'Mes següent',
@@ -1749,12 +1812,12 @@
         downloadSingle: (is4K, month) => `Baixa el PNG ${is4K ? '4K ' : ''}(${month})`,
         generatingZip: (n) => `Generant ${n} / 12...`,
         downloaded: (name) => `Baixat: ${name}`,
-        zipReady: (size) => `ZIP a punt (${size}): 12 mesos del ${YEAR}`,
+        zipReady: (size, year) => `ZIP a punt (${size}): 12 mesos del ${year}`,
       },
       de: {
-        docTitle: 'Shibui Calendar — Minimalistische 4K-Hintergrundbilder 2027',
-        badge: 'Shibui (渋い) · Kollektion 2027 · 4K-PNG für Android und iPhone',
-        subtitle: 'Minimalistische Hintergrundbilder für 2027, inspiriert von der japanischen Ästhetik des Shibui: stille, zurückhaltende Schönheit.',
+        docTitle: 'Shibui Calendar — Minimalistische 4K-Hintergrundbilder {year}',
+        badge: 'Shibui (渋い) · Kollektion {year} · 4K-PNG für Android und iPhone',
+        subtitle: 'Minimalistische Hintergrundbilder für {year}, inspiriert von der japanischen Ästhetik des Shibui: stille, zurückhaltende Schönheit.',
         themeToLight: 'Zum hellen Modus wechseln',
         themeToDark: 'Zum dunklen Modus wechseln',
         previewRegion: 'Vorschau des Hintergrundbilds',
@@ -1764,7 +1827,13 @@
         lockscreenAndroid: 'Android-Sperrbildschirm',
         lockscreenIphone: 'iPhone-Sperrbildschirm',
         zoomToggle: 'Android-Zoom simulieren (+10 %)',
-        monthHeading: 'Monat 2027',
+        yearHeading: 'Jahr',
+        prevYear: 'Vorheriges Jahr',
+        nextYear: 'Nächstes Jahr',
+        monthHeading: 'Monat',
+        weekStartLabel: 'Woche beginnt am',
+        weekMonday: 'Montag',
+        weekSunday: 'Sonntag',
         prevMonth: 'Vorheriger Monat',
         prevMonthHint: 'Vorheriger Monat (←)',
         nextMonth: 'Nächster Monat',
@@ -1817,12 +1886,12 @@
         downloadSingle: (is4K, month) => `${is4K ? '4K-PNG' : 'PNG'} herunterladen (${month})`,
         generatingZip: (n) => `${n} / 12 wird erstellt...`,
         downloaded: (name) => `Heruntergeladen: ${name}`,
-        zipReady: (size) => `ZIP fertig (${size}): 12 Monate ${YEAR}`,
+        zipReady: (size, year) => `ZIP fertig (${size}): 12 Monate ${year}`,
       },
       ja: {
-        docTitle: 'Shibui Calendar — 2027年ミニマル4K壁紙',
-        badge: 'Shibui（渋い）· 2027年コレクション · Android・iPhone用 4K PNG',
-        subtitle: '日本の美意識「渋い」に着想を得た、2027年のミニマルなカレンダー壁紙。控えめで静かな美しさを。',
+        docTitle: 'Shibui Calendar — {year}年ミニマル4K壁紙',
+        badge: 'Shibui（渋い）· {year}年コレクション · Android・iPhone用 4K PNG',
+        subtitle: '日本の美意識「渋い」に着想を得た、{year}年のミニマルなカレンダー壁紙。控えめで静かな美しさを。',
         themeToLight: 'ライトモードに切り替え',
         themeToDark: 'ダークモードに切り替え',
         previewRegion: '壁紙のプレビュー',
@@ -1832,7 +1901,13 @@
         lockscreenAndroid: 'Androidのロック画面',
         lockscreenIphone: 'iPhoneのロック画面',
         zoomToggle: 'Androidのズームを再現 (+10%)',
-        monthHeading: '2027年の月',
+        yearHeading: '年',
+        prevYear: '前の年',
+        nextYear: '次の年',
+        monthHeading: '月',
+        weekStartLabel: '週の始まり',
+        weekMonday: '月曜日',
+        weekSunday: '日曜日',
         prevMonth: '前の月',
         prevMonthHint: '前の月 (←)',
         nextMonth: '次の月',
@@ -1885,7 +1960,7 @@
         downloadSingle: (is4K, month) => `${is4K ? '4K ' : ''}PNGをダウンロード (${month})`,
         generatingZip: (n) => `生成中 ${n} / 12...`,
         downloaded: (name) => `ダウンロード完了: ${name}`,
-        zipReady: (size) => `ZIPの準備ができました (${size}): ${YEAR}年の12か月分`,
+        zipReady: (size, year) => `ZIPの準備ができました (${size}): ${year}年の12か月分`,
       },
     };
 
@@ -1965,7 +2040,9 @@
     };
 
     const state = {
-      monthIndex: 0, // 0 = Enero 2027 ... 11 = Diciembre 2027
+      year: INITIAL_YEAR,
+      monthIndex: 0, // 0 = Enero ... 11 = Diciembre
+      weekStart: 'monday', // 'monday' | 'sunday'
       lang: 'en',
       showLockscreen: true,
       simulateZoom: true,
@@ -1976,12 +2053,13 @@
     };
 
     /* ==========================================================================
-       2. CÁLCULO EXACTO DEL CALENDARIO (JAVASCRIPT PURO, LUNES PRIMER DÍA)
+       2. CÁLCULO EXACTO DEL CALENDARIO (JAVASCRIPT PURO)
        ========================================================================== */
-    function getMonthCalendarData(year, monthIndex) {
+    function getMonthCalendarData(year, monthIndex, weekStart) {
       const firstDate = new Date(year, monthIndex, 1);
       const totalDays = new Date(year, monthIndex + 1, 0).getDate();
-      const startCol = (firstDate.getDay() + 6) % 7; // 0 = Lunes ... 6 = Domingo
+      // Columna del día 1: getDay() ya cuenta desde el domingo; con lunes primero se desplaza una
+      const startCol = weekStart === 'sunday' ? firstDate.getDay() : (firstDate.getDay() + 6) % 7;
       const rows = Math.ceil((startCol + totalDays) / 7);
 
       let weekends = 0;
@@ -2067,7 +2145,7 @@
       const palette = PALETTES[monthIndex];
       const textHex = getTextHex(cfg.textColor, monthIndex);
       const lang = LANGUAGES[langCode];
-      const cal = getMonthCalendarData(YEAR, monthIndex);
+      const cal = getMonthCalendarData(cfg.year, monthIndex, cfg.weekStart);
 
       ctx.imageSmoothingEnabled = true;
       ctx.imageSmoothingQuality = 'high';
@@ -2085,7 +2163,7 @@
       const weekdayY = H * (cfg.calendarYPct / 100);
       const gridStartY = weekdayY + H * 0.024;
 
-      // Adaptación automática para meses de 6 filas (Mayo y Agosto 2027)
+      // Adaptación automática para meses de 6 filas
       const maxGridBottomY = H * 0.655;
       const currentGridHeight = cal.rows * cellSize + (cal.rows - 1) * gap;
       if (gridStartY + currentGridHeight > maxGridBottomY) {
@@ -2098,7 +2176,7 @@
       const startX = (W - effectiveGridWidth) / 2;
       const cornerRadius = cellSize * 0.18;
 
-      // 3. Cabecera de días de la semana (lunes primero)
+      // 3. Cabecera de días de la semana (lunes o domingo primero)
       const sansFont = lang.isJapanese
         ? '"Noto Sans JP", "Inter", system-ui, sans-serif'
         : '"Inter", system-ui, -apple-system, sans-serif';
@@ -2108,9 +2186,13 @@
       ctx.fillStyle = textHex;
       ctx.textBaseline = 'alphabetic';
 
+      const weekdays = cfg.weekStart === 'sunday'
+        ? [lang.weekdays[6], ...lang.weekdays.slice(0, 6)]
+        : lang.weekdays;
+
       for (let col = 0; col < 7; col++) {
         const colCenterX = startX + col * (cellSize + gap) + cellSize / 2;
-        drawTrackedText(ctx, lang.weekdays[col], colCenterX, weekdayY, lang.isJapanese ? 0 : weekdayFontSize * 0.06);
+        drawTrackedText(ctx, weekdays[col], colCenterX, weekdayY, lang.isJapanese ? 0 : weekdayFontSize * 0.06);
       }
 
       // 4. Casillas cuadradas 1:1 y días de dos dígitos (01..31)
@@ -2286,11 +2368,11 @@
     /* ==========================================================================
        5. EXPORTACIÓN PNG Y NOMBRES DE ARCHIVO
        ========================================================================== */
-    function buildFilename(monthIndex, langCode) {
+    function buildFilename(monthIndex, langCode, year) {
       const lang = LANGUAGES[langCode];
       const mm = String(monthIndex + 1).padStart(2, '0');
       const rawMonth = lang.months[monthIndex].replace(/\.$/, '');
-      return `${YEAR}-${mm}-${rawMonth}-${lang.fileTag}.png`;
+      return `${year}-${mm}-${rawMonth}-${lang.fileTag}.png`;
     }
 
     function dataURLToBlob(dataUrl) {
@@ -2368,6 +2450,10 @@
     const langPills = document.getElementById('langPills');
     const prevMonthBtn = document.getElementById('prevMonthBtn');
     const nextMonthBtn = document.getElementById('nextMonthBtn');
+    const prevYearBtn = document.getElementById('prevYearBtn');
+    const nextYearBtn = document.getElementById('nextYearBtn');
+    const yearValue = document.getElementById('yearValue');
+    const weekStartOptions = document.getElementById('weekStartOptions');
     const paletteName = document.getElementById('paletteName');
     const paletteSeason = document.getElementById('paletteSeason');
     const textColorOptions = document.getElementById('textColorOptions');
@@ -2426,10 +2512,11 @@
     function applyTranslations() {
       const t = ui();
       document.documentElement.lang = state.lang;
-      document.title = t.docTitle;
+      const withYear = (text) => text.replace('{year}', state.year);
+      document.title = withYear(t.docTitle);
 
       document.querySelectorAll('[data-i18n]').forEach((el) => {
-        el.textContent = t[el.dataset.i18n];
+        el.textContent = withYear(t[el.dataset.i18n]);
       });
       ['aria-label', 'title', 'alt'].forEach((attr) => {
         document.querySelectorAll(`[data-i18n-${attr}]`).forEach((el) => {
@@ -2452,6 +2539,40 @@
       buildSizeOptions();
       syncUI();
       waitForFontsSilently(); // Las fuentes japonesas se cargan al usarse por primera vez
+    }
+
+    function changeYear(step) {
+      state.year = Math.min(MAX_YEAR, Math.max(MIN_YEAR, state.year + step));
+      applyTranslations(); // El año aparece en el título, el subtítulo y la insignia
+      syncUI();
+    }
+
+    function applyPhoneSize(id) {
+      const size = PHONE_SIZES.find((item) => item.id === id);
+      if (!size) return;
+      state.sizeId = size.id;
+      state.width = size.w;
+      state.height = size.h;
+      if (size.group !== 'any') state.previewDevice = size.group; // La vista previa sigue al móvil elegido
+    }
+
+    /* Preferencias recordadas en este navegador (el idioma y el año no se guardan) */
+    const SETTINGS_KEY = 'shibui-settings';
+
+    function saveSettings() {
+      const { sizeId, textColor, weekStart } = state;
+      try {
+        localStorage.setItem(SETTINGS_KEY, JSON.stringify({ sizeId, textColor, weekStart }));
+      } catch (_) {}
+    }
+
+    function loadSettings() {
+      try {
+        const saved = JSON.parse(localStorage.getItem(SETTINGS_KEY)) || {};
+        applyPhoneSize(saved.sizeId);
+        if (['white', 'black', 'auto'].includes(saved.textColor)) state.textColor = saved.textColor;
+        if (['monday', 'sunday'].includes(saved.weekStart)) state.weekStart = saved.weekStart;
+      } catch (_) {}
     }
 
     /* Tema claro / oscuro (solo interfaz web, nunca el fondo de pantalla) */
@@ -2579,15 +2700,24 @@
     }
 
     function syncUI() {
-      const cal = getMonthCalendarData(YEAR, state.monthIndex);
+      const cal = getMonthCalendarData(state.year, state.monthIndex, state.weekStart);
       const lang = LANGUAGES[state.lang];
 
       monthsGrid.querySelectorAll('.month-btn').forEach((btn) => {
         btn.classList.toggle('is-active', Number(btn.dataset.month) === state.monthIndex);
       });
 
+      yearValue.textContent = state.year;
+      prevYearBtn.disabled = state.year <= MIN_YEAR;
+      nextYearBtn.disabled = state.year >= MAX_YEAR;
+      weekStartOptions.querySelectorAll('.option-btn').forEach((btn) => {
+        const isActive = btn.dataset.weekStart === state.weekStart;
+        btn.classList.toggle('is-active', isActive);
+        btn.setAttribute('aria-pressed', String(isActive));
+      });
+
       updatePaletteCard();
-      textColorOptions.querySelectorAll('.text-color-btn').forEach((btn) => {
+      textColorOptions.querySelectorAll('.option-btn').forEach((btn) => {
         const isActive = btn.dataset.textColor === state.textColor;
         btn.classList.toggle('is-active', isActive);
         btn.setAttribute('aria-pressed', String(isActive));
@@ -2639,7 +2769,7 @@
       try {
         await new Promise((r) => setTimeout(r, 30));
         const blob = await renderMonthToPNGBlob(monthIndex, langCode, cfg);
-        const filename = buildFilename(monthIndex, langCode);
+        const filename = buildFilename(monthIndex, langCode, cfg.year);
 
         lastSingleBlob = blob;
         lastSingleFilename = filename;
@@ -2693,7 +2823,7 @@
           const blob = await renderMonthToPNGBlob(m, langCode, cfg);
           const buffer = await blob.arrayBuffer();
           files.push({
-            name: buildFilename(m, langCode),
+            name: buildFilename(m, langCode, cfg.year),
             data: new Uint8Array(buffer),
           });
         }
@@ -2702,9 +2832,9 @@
         await new Promise((r) => setTimeout(r, 30));
 
         const zipBlob = createZipBlob(files);
-        const zipName = `shibui-calendar-${YEAR}-${LANGUAGES[langCode].fileTag}.zip`;
+        const zipName = `shibui-calendar-${cfg.year}-${LANGUAGES[langCode].fileTag}.zip`;
         triggerDownload(zipBlob, zipName);
-        showToast(ui().zipReady(formatFileSize(zipBlob.size)));
+        showToast(ui().zipReady(formatFileSize(zipBlob.size), cfg.year));
       } catch (err) {
         console.error(err);
         showToast(ui().errorZip);
@@ -2765,11 +2895,23 @@
     });
 
     textColorOptions.addEventListener('click', (e) => {
-      const btn = e.target.closest('.text-color-btn');
+      const btn = e.target.closest('.option-btn');
       if (!btn) return;
       state.textColor = btn.dataset.textColor;
+      saveSettings();
       syncUI();
     });
+
+    weekStartOptions.addEventListener('click', (e) => {
+      const btn = e.target.closest('.option-btn');
+      if (!btn) return;
+      state.weekStart = btn.dataset.weekStart;
+      saveSettings();
+      syncUI();
+    });
+
+    prevYearBtn.addEventListener('click', () => changeYear(-1));
+    nextYearBtn.addEventListener('click', () => changeYear(1));
 
     downloadSingleBtn.addEventListener('click', handleDownloadSingle);
     downloadZipBtn.addEventListener('click', handleDownloadZip);
@@ -2783,11 +2925,8 @@
     });
 
     sizeSelect.addEventListener('change', () => {
-      const size = PHONE_SIZES.find((item) => item.id === sizeSelect.value);
-      state.sizeId = size.id;
-      state.width = size.w;
-      state.height = size.h;
-      if (size.group !== 'any') state.previewDevice = size.group; // La vista previa sigue al móvil elegido
+      applyPhoneSize(sizeSelect.value);
+      saveSettings();
       syncUI();
     });
 
@@ -2843,6 +2982,7 @@
     document.addEventListener('DOMContentLoaded', () => {
       initAuthorAttribution();
       buildLangPills();
+      loadSettings();
       setLanguage(state.lang);
     });
   </script>
