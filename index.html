@@ -74,6 +74,7 @@
       --ring-active: rgba(255, 255, 255, 0.18);
       --swatch-border: rgba(255, 255, 255, 0.24);
       --solid-bg: #ffffff;
+      --select-arrow: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23a6a6b0' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M19 9l-7 7-7-7'/%3E%3C/svg%3E");
       --solid-bg-hover: #e9e9ee;
       --solid-text: #0b0b0e;
       --switch-off: #2f2f38;
@@ -111,6 +112,7 @@
       --ring-active: rgba(40, 32, 26, 0.16);
       --swatch-border: rgba(40, 32, 26, 0.2);
       --solid-bg: #232024;
+      --select-arrow: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%235f5962' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M19 9l-7 7-7-7'/%3E%3C/svg%3E");
       --solid-bg-hover: #3a363c;
       --solid-text: #fdfcfa;
       --switch-off: #c9c3ba;
@@ -1134,11 +1136,16 @@
 
     .select-input {
       width: 100%;
-      padding: 10px 12px;
+      padding: 10px 40px 10px 14px;
       border-radius: var(--radius-sm);
-      background: var(--bg-page);
+      /* Flecha propia: la del navegador queda pegada al borde */
+      appearance: none;
+      -webkit-appearance: none;
+      background: var(--bg-page) var(--select-arrow) no-repeat right 14px center / 16px 16px;
       border: 1px solid var(--border-subtle);
       font-size: 13.5px;
+      text-overflow: ellipsis;
+      cursor: pointer;
       color: var(--text-main);
     }
 
