@@ -206,17 +206,22 @@
     }
 
     .badge-pill {
-      display: inline-flex;
+      display: flex;
       align-items: center;
-      gap: 8px;
-      margin-top: 8px;
-      padding: 6px 13px;
-      border-radius: 999px;
+      gap: 12px;
+      padding: 9px 14px;
+      border-radius: var(--radius-md);
       background: var(--bg-surface);
       border: 1px solid var(--border-subtle);
       font-size: 12px;
       font-weight: 500;
+      line-height: 1.4;
       color: var(--text-muted);
+    }
+
+    .badge-text {
+      display: flex;
+      flex-direction: column;
     }
 
     .badge-dot {
@@ -1218,12 +1223,8 @@
       </button>
       <h1 class="studio-title"><span class="title-kanji" lang="ja" aria-hidden="true">渋い</span>Shibui Calendar</h1>
       <p class="studio-subtitle" data-i18n="subtitle">
-        Minimalist calendar wallpapers inspired by the Japanese aesthetic of shibui: quiet, serene, understated beauty.
+        Minimalist wallpapers inspired by the Japanese aesthetic of shibui: quiet, serene, understated beauty.
       </p>
-      <div class="badge-pill">
-        <span class="badge-dot" id="headerAccentDot"></span>
-        <span data-i18n="badge">Shibui (渋い) · 4K PNG for Android and iPhone</span>
-      </div>
     </header>
 
     <div class="studio-grid">
@@ -1233,6 +1234,13 @@
           <div class="device-options" id="deviceOptions" role="group" data-i18n-aria-label="previewDevice" aria-label="Preview device">
             <button type="button" class="device-btn is-active" data-device="android" aria-pressed="true">Android</button>
             <button type="button" class="device-btn" data-device="iphone" aria-pressed="false">iPhone</button>
+          </div>
+          <div class="badge-pill">
+            <span class="badge-dot" id="headerAccentDot"></span>
+            <div class="badge-text">
+              <span data-i18n="badge">Shibui (渋い)</span>
+              <span data-i18n="badgeDetail">4K PNG for Android and iPhone</span>
+            </div>
           </div>
           <button type="button" class="toggle-btn" id="lockscreenToggle" role="switch" aria-checked="true">
             <span id="lockscreenLabel">Android lock screen</span>
@@ -1594,8 +1602,9 @@
     const UI_STRINGS = {
       en: {
         docTitle: 'Shibui Calendar — {year} Minimalist 4K Wallpapers',
-        badge: 'Shibui (渋い) · {year} Collection · 4K PNG for Android and iPhone',
-        subtitle: 'Minimalist {year} wallpapers inspired by the Japanese aesthetic of shibui: quiet, serene, understated beauty.',
+        badge: 'Shibui (渋い) · {year} Collection',
+        badgeDetail: '4K PNG for Android and iPhone',
+        subtitle: 'Minimalist wallpapers inspired by the Japanese aesthetic of shibui: quiet, serene, understated beauty.',
         themeToLight: 'Switch to light mode',
         themeToDark: 'Switch to dark mode',
         previewRegion: 'Wallpaper preview',
@@ -1668,8 +1677,9 @@
       },
       es: {
         docTitle: 'Shibui Calendar — Fondos de pantalla minimalistas 4K {year}',
-        badge: 'Shibui (渋い) · Colección {year} · PNG 4K para Android y iPhone',
-        subtitle: 'Fondos de pantalla minimalistas de {year} inspirados en la estética japonesa shibui: belleza discreta, serena y sin estridencias.',
+        badge: 'Shibui (渋い) · Colección {year}',
+        badgeDetail: 'PNG 4K para Android y iPhone',
+        subtitle: 'Fondos de pantalla minimalistas inspirados en la estética japonesa shibui: belleza discreta, serena y sin estridencias.',
         themeToLight: 'Cambiar a modo claro',
         themeToDark: 'Cambiar a modo oscuro',
         previewRegion: 'Previsualización del fondo de pantalla',
@@ -1742,8 +1752,9 @@
       },
       ca: {
         docTitle: 'Shibui Calendar — Fons de pantalla minimalistes 4K {year}',
-        badge: 'Shibui (渋い) · Col·lecció {year} · PNG 4K per a Android i iPhone',
-        subtitle: "Fons de pantalla minimalistes del {year} inspirats en l'estètica japonesa shibui: bellesa discreta, serena i sense estridències.",
+        badge: 'Shibui (渋い) · Col·lecció {year}',
+        badgeDetail: 'PNG 4K per a Android i iPhone',
+        subtitle: "Fons de pantalla minimalistes inspirats en l'estètica japonesa shibui: bellesa discreta, serena i sense estridències.",
         themeToLight: 'Canvia al mode clar',
         themeToDark: 'Canvia al mode fosc',
         previewRegion: 'Previsualització del fons de pantalla',
@@ -1816,8 +1827,9 @@
       },
       de: {
         docTitle: 'Shibui Calendar — Minimalistische 4K-Hintergrundbilder {year}',
-        badge: 'Shibui (渋い) · Kollektion {year} · 4K-PNG für Android und iPhone',
-        subtitle: 'Minimalistische Hintergrundbilder für {year}, inspiriert von der japanischen Ästhetik des Shibui: stille, zurückhaltende Schönheit.',
+        badge: 'Shibui (渋い) · Kollektion {year}',
+        badgeDetail: '4K-PNG für Android und iPhone',
+        subtitle: 'Minimalistische Hintergrundbilder, inspiriert von der japanischen Ästhetik des Shibui: stille, zurückhaltende Schönheit.',
         themeToLight: 'Zum hellen Modus wechseln',
         themeToDark: 'Zum dunklen Modus wechseln',
         previewRegion: 'Vorschau des Hintergrundbilds',
@@ -1890,8 +1902,9 @@
       },
       ja: {
         docTitle: 'Shibui Calendar — {year}年ミニマル4K壁紙',
-        badge: 'Shibui（渋い）· {year}年コレクション · Android・iPhone用 4K PNG',
-        subtitle: '日本の美意識「渋い」に着想を得た、{year}年のミニマルなカレンダー壁紙。控えめで静かな美しさを。',
+        badge: 'Shibui（渋い）· {year}年コレクション',
+        badgeDetail: 'Android・iPhone用 4K PNG',
+        subtitle: '日本の美意識「渋い」に着想を得た、ミニマルなカレンダー壁紙。控えめで静かな美しさを。',
         themeToLight: 'ライトモードに切り替え',
         themeToDark: 'ダークモードに切り替え',
         previewRegion: '壁紙のプレビュー',
@@ -2543,7 +2556,7 @@
 
     function changeYear(step) {
       state.year = Math.min(MAX_YEAR, Math.max(MIN_YEAR, state.year + step));
-      applyTranslations(); // El año aparece en el título, el subtítulo y la insignia
+      applyTranslations(); // El año aparece en el título de la página y en la insignia
       syncUI();
     }
 
