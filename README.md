@@ -6,7 +6,7 @@
 A minimalist, in-browser studio for Android and iPhone lock screens.
 
 [![Live demo](https://img.shields.io/badge/Live_demo-open-621622?style=flat-square)](https://didi-gp.github.io/shibui-calendar/)
-[![Version](https://img.shields.io/badge/version-0.4.0-4C7394?style=flat-square)](https://github.com/didi-gp/shibui-calendar/releases)
+[![Version](https://img.shields.io/badge/version-0.4.1-4C7394?style=flat-square)](https://github.com/didi-gp/shibui-calendar/releases)
 [![License: MIT](https://img.shields.io/badge/license-MIT-6F8C7B?style=flat-square)](LICENSE)
 ![Dependencies: none](https://img.shields.io/badge/dependencies-none-A68E68?style=flat-square)
 ![Languages: 5](https://img.shields.io/badge/languages-EN_·_ES_·_CA_·_DE_·_JA-8E636A?style=flat-square)
@@ -72,7 +72,7 @@ Seasons follow the Northern Hemisphere. Swatches show background and tile. Text 
 <summary><b>🎌 Public holidays</b></summary>
 <br>
 
-Choose a place under **Public holidays** in the month card. It is off by default.
+Changing the language selects its holidays: Spain for Español, Catalonia for Català, Germany for Deutsch, and Japan for 日本語. English selects none. You can choose a different place at any time under **Public holidays** in the month card.
 
 | Place | Included | Checked against |
 | :--- | :--- | :--- |
