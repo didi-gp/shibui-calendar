@@ -1551,6 +1551,7 @@
         code: 'en',
         label: 'English',
         fileTag: 'English',
+        holidays: 'none', // festivos que se seleccionan con este idioma
         isJapanese: false,
         months: [
           'January.', 'February.', 'March.', 'April.', 'May.', 'June.',
@@ -1566,6 +1567,7 @@
         code: 'es',
         label: 'Español',
         fileTag: 'Espanol',
+        holidays: 'es',
         isJapanese: false,
         months: [
           'Enero.', 'Febrero.', 'Marzo.', 'Abril.', 'Mayo.', 'Junio.',
@@ -1581,6 +1583,7 @@
         code: 'ca',
         label: 'Català',
         fileTag: 'Catala',
+        holidays: 'ct',
         isJapanese: false,
         months: [
           'Gener.', 'Febrer.', 'Març.', 'Abril.', 'Maig.', 'Juny.',
@@ -1596,6 +1599,7 @@
         code: 'de',
         label: 'Deutsch',
         fileTag: 'Deutsch',
+        holidays: 'de',
         isJapanese: false,
         months: [
           'Januar.', 'Februar.', 'März.', 'April.', 'Mai.', 'Juni.',
@@ -1611,6 +1615,7 @@
         code: 'ja',
         label: '日本語',
         fileTag: 'Japanese',
+        holidays: 'jp',
         isJapanese: true,
         months: ['1月', '2月', '3月', '4月', '5月', '6月', '7月', '8月', '9月', '10月', '11月', '12月'],
         monthsShort: ['1月', '2月', '3月', '4月', '5月', '6月', '7月', '8月', '9月', '10月', '11月', '12月'],
@@ -2698,6 +2703,8 @@
     }
 
     function setLanguage(code) {
+      // Al cambiar de idioma se seleccionan sus festivos; después se pueden cambiar a mano
+      if (code !== state.lang) state.holidays = LANGUAGES[code].holidays;
       state.lang = code;
       langPills.querySelectorAll('.lang-pill').forEach((btn) => {
         const isActive = btn.dataset.lang === code;
@@ -2730,11 +2737,12 @@
 
     /* Preferencias recordadas en este navegador (el idioma y el año no se guardan) */
     const SETTINGS_KEY = 'shibui-settings';
+    let chosenHolidays = state.holidays; // Solo se recuerda lo elegido a mano, no lo que selecciona el idioma
 
     function saveSettings() {
-      const { sizeId, textColor, weekStart, holidays } = state;
+      const { sizeId, textColor, weekStart } = state;
       try {
-        localStorage.setItem(SETTINGS_KEY, JSON.stringify({ sizeId, textColor, weekStart, holidays }));
+        localStorage.setItem(SETTINGS_KEY, JSON.stringify({ sizeId, textColor, weekStart, holidays: chosenHolidays }));
       } catch (_) {}
     }
 
@@ -2744,7 +2752,10 @@
         applyPhoneSize(saved.sizeId);
         if (['white', 'black', 'auto'].includes(saved.textColor)) state.textColor = saved.textColor;
         if (['monday', 'sunday'].includes(saved.weekStart)) state.weekStart = saved.weekStart;
-        if (Object.keys(HOLIDAY_REGIONS).includes(saved.holidays)) state.holidays = saved.holidays;
+        if (Object.keys(HOLIDAY_REGIONS).includes(saved.holidays)) {
+          state.holidays = saved.holidays;
+          chosenHolidays = saved.holidays;
+        }
       } catch (_) {}
     }
 
@@ -3099,6 +3110,7 @@
 
     holidaySelect.addEventListener('change', () => {
       state.holidays = holidaySelect.value;
+      chosenHolidays = state.holidays;
       saveSettings();
       syncUI();
     });
